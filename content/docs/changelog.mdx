@@ -11,6 +11,28 @@ Le format suit librement [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/
 
 ---
 
+## Décembre 2026
+
+<Callout>
+  Cette livraison est validée sur l'instance de référence. Les établissements la reçoivent progressivement, après les contrôles de recette.
+</Callout>
+
+### Améliorations
+
+- **Encaissement plus stable, sur ordinateur et téléphone** — la recherche par fragments de nom ou matricule conserve les filtres et les dettes des années passées. En cas de surcharge, un message distingue l'indisponibilité temporaire d'une liste vide et permet de réessayer. Seule la variante d'écran utilisée se charge initialement ; la saisie est conservée lors du changement de taille de fenêtre.
+- **Reçus A4 : deux exemplaires lisibles sur une feuille** — le bandeau institutionnel est conservé, le montant est mieux mis en évidence et une bande centrale de découpe sépare les copies. Les paramètres d'impression permettent d'ajuster les polices et espacements, de vérifier un aperçu fictif et de garder les préférences de l'école ; l'ajustement au contenu est commun à l'aperçu et à l'impression.
+- **Recherche globale et rendez-vous** — la recherche attend la fin de la saisie, ignore les réponses devenues obsolètes et ne relance pas automatiquement les demandes en cas de surcharge. La navigation et les actualisations de la barre supérieure sollicitent moins de requêtes ; l'historique des rendez-vous résiste mieux aux filtres invalides.
+- **Inscriptions et réinscriptions groupées** — les actualisations préservent le défilement et avertissent en cas de surcharge. La liste des étudiants à réinscrire se charge à l'ouverture de la fenêtre, avec un état de chargement et la possibilité de réessayer.
+
+### Corrections
+
+- **Réinscriptions : filtre financier** — les dossiers soldés et ceux qui restent impayés sont distingués correctement.
+- **Résultats BTS : rang de la cohorte** — le rang se rapporte à l'effectif réel de la cohorte classée, y compris sur les pages suivantes et dans la vue toutes classes.
+
+### Sécurité
+
+- **Connexion plus robuste** — le renouvellement du jeton de protection des formulaires se fait sur l'onglet visible ou à la soumission, sans solliciter inutilement le serveur en arrière-plan. L'attente réseau du renouvellement est bornée.
+
 ## Novembre 2026
 
 ### Ajouts
