@@ -24,11 +24,19 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.
 - **Global search and appointments** — search waits for typing to finish, ignores outdated responses and does not automatically retry overloaded requests. Navigation and top-bar updates require fewer requests; appointment history handles invalid filters more reliably.
 - **Enrolments and bulk re-enrolments** — refreshes preserve scrolling and display a warning during overload. The list of students eligible for re-enrolment loads when the dialog opens, with a loading state and a retry option.
 
-- **Local authority sponsorship payments** — authorised staff can record payments from municipal or regional authorities. Net amounts are distinguished in outstanding balances, class financial statements and PDF and Excel exports.
+- **Payments covered by your own sponsors**: NGO, company, foundation, town hall or regional council, the school keeps its own list of the organizations that pay fees for its students. At the cash desk, on a computer or a phone, the agent picks "Prise en charge" and then the organization. The receipt carries its name, and the financial overview, past balances and exports show how much each one has paid, net of credit notes. During admission, the payment waits for a second agent to validate it.
+
+  ![At the cash desk on a phone, the agent picks the organization that paid](/img/changelog/2026-12/prise-en-charge-caisse-apres.webp)
+
+- **Manage an organization without leaving the page**: adding, editing or archiving happens in a window, and the list stays in place. On a phone, the Back button closes the window and your input is kept.
+
+  !["New organization" window on a phone: the code is suggested from the name](/img/changelog/2026-12/organisme-fenetre-apres.webp)
+
 - **Admissions and optional fees** — available payment methods follow staff permissions; optional fees retain their reason and receipt number. The admissions queue supports filters without full-page reloads and a Load more button.
 
 ### Fixed
 
+- **Cash desk on a phone**: after a payment, the receipt shows right away; the screen no longer stays stuck on "Enregistrement…" (saving).
 - **Re-enrolments: financial filter** — settled accounts and accounts with outstanding balances are correctly distinguished.
 - **BTS results: cohort ranking** — rank uses the actual ranked cohort size, including subsequent pages and the all-classes view.
 
