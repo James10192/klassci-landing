@@ -22,6 +22,18 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.
 - **Student records: quick editing without leaving the list** — use the same fields as the full record, view enrolment history and edit enrolments in a single window. Unsaved changes are flagged before switching forms. Parent search covers the entire directory. Personal information is arranged to fit the screen; drop-downs in dialogs support accent-insensitive search, and enrolment history is presented as readable cards.
 - **Enrol and re-enrol on a phone** — class selection shows cards with available places, transfer confirmation opens in a bottom sheet, and duplicate checks, exports and bulk re-enrolment use space adapted to the phone. On phones and tablets, class cards show available places, and full classes cannot be selected. On desktop, the class table remains available. Class search also works without accents; transfer choices and potential duplicate matches are easier to read.
 
+  *Automated acceptance-test screenshots — demo data, on a phone. The same fictitious record is shown before and after; the other images show the resulting interface only.*
+
+  <AvantApres avant="/img/changelog/2026-12/reinscription-selection-telephone-avant-ci-c0718f3.webp" apres="/img/changelog/2026-12/reinscription-selection-telephone-apres-ci-0929082.webp" alt="Selecting students for bulk re-enrolment" legende="Selection and the analysis button remain accessible on a phone; the diagnostic comes next." libelleAvant="Before" libelleApres="After" />
+
+  ![Accent-insensitive class search and available places — demo](/img/changelog/2026-12/classe-telephone-apres-ci-0929082.webp)
+
+  ![Potential duplicates before confirmation — demo](/img/changelog/2026-12/doublons-telephone-apres-ci-0929082.webp)
+
+  ![Re-enrolment diagnostic and proposed decision — demo](/img/changelog/2026-12/reinscription-diagnostic-telephone-apres-ci-0929082.webp)
+
+  ![Selecting programmes to export — demo](/img/changelog/2026-12/export-etudiants-telephone-apres-ci-0929082.webp)
+
 - **More reliable payment collection on desktop and mobile** — searching by name fragments or student number preserves filters and debts from previous years. If the service is overloaded, a message distinguishes temporary unavailability from an empty list and offers a retry. Only the screen variant in use loads initially; input is preserved when the window is resized.
 - **A4 receipts: two readable copies on one sheet** — the institutional header is retained, the amount is more prominent and a central cutting strip separates the copies. Print settings let schools adjust font sizes and spacing, check a sample preview and retain their preferences; preview and printing share the same content-fitting logic.
 - **Global search and appointments** — search waits for typing to finish, ignores outdated responses and does not automatically retry overloaded requests. Navigation and top-bar updates require fewer requests; appointment history handles invalid filters more reliably.
