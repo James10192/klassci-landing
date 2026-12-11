@@ -47,12 +47,12 @@ export function LmsPage() {
       />
 
       <main className="min-h-screen bg-bg pt-[57px] text-text">
-        <section className="container grid min-h-[calc(100vh-57px)] gap-10 py-20 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-          <div>
+        <section className="container grid grid-cols-1 min-h-[calc(100vh-57px)] gap-10 py-12 md:py-20 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center">
+          <div className="min-w-0">
             <p className="mb-5 inline-flex rounded border border-border bg-bg-card px-3 py-1 text-sm text-text-secondary">
               {t("badge")}
             </p>
-            <h1 className="max-w-[12ch] font-serif text-[clamp(2.8rem,7vw,5.2rem)] font-light leading-none">
+            <h1 className="max-w-[15ch] font-serif text-[clamp(2rem,6vw,4.8rem)] font-light leading-tight [overflow-wrap:anywhere]">
               {t("title")}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
@@ -67,7 +67,7 @@ export function LmsPage() {
             </a>
           </div>
 
-          <div className="grid gap-4">
+          <div className="grid min-w-0 gap-4">
             {items.map((item, index) => {
               const Icon = ICONS[index] ?? Layers;
               return (

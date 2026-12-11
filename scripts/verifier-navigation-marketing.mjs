@@ -38,7 +38,8 @@ try{
       await toggle.click();
       await menu.waitFor({state:"hidden"});
      }
-     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" overflow");
+     const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll("body *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,12).map(e=>({tag:e.tagName,className:String(e.className).slice(0,120),right:e.getBoundingClientRect().right}))}));
+     assert.ok(overflow.scroll<=overflow.width,id+" overflow "+JSON.stringify(overflow));
      console.log("PASS",id);
     }finally{await page.close()}
    }
