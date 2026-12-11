@@ -1,8 +1,8 @@
 {
   "lms": {
     "meta": {
-      "title": "KLASSCI LMS, learning space in preparation",
-      "description": "KLASSCI LMS prepares online courses, assignments and assessments to extend school management into digital learning."
+      "title": "KLASSCI LMS — digital learning and interactive preview",
+      "description": "Explore planned use cases for institutions, training centres, independent trainers and learners. Free simulation, product in development."
     },
     "badge": "KLASSCI LMS",
     "title": "Digital learning is coming to KLASSCI.",
@@ -10,9 +10,18 @@
     "cta": "Stay informed",
     "docs": "Docs",
     "items": [
-      { "title": "Structured courses", "description": "Modules, resources and progress by class or cohort." },
-      { "title": "Assignments and assessments", "description": "Submissions, grading and feedback in one place." },
-      { "title": "Connected to the SIS", "description": "Learners, classes and teachers stay synchronized with KLASSCI." }
+      {
+        "title": "Structured courses",
+        "description": "Modules, resources and progress by class or cohort."
+      },
+      {
+        "title": "Assignments and assessments",
+        "description": "Submissions, grading and feedback in one place."
+      },
+      {
+        "title": "Connected to the SIS",
+        "description": "Learners, classes and teachers stay synchronized with KLASSCI."
+      }
     ]
   }
 }

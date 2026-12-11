@@ -45,9 +45,9 @@
       "compatibleUniversity": "Enseignement supérieur",
       "compatibleCollege": "Enseignement secondaire",
       "virtualTag": "En préparation",
-      "virtualTitle": "Classe virtuelle pour prolonger votre univers",
-      "virtualText": "Découvrez notre projet de cours en ligne, devoirs, évaluations et suivi pédagogique.",
-      "virtualPrimary": "Explorer la classe virtuelle"
+      "virtualTitle": "KLASSCI LMS : découvrez la formation numérique",
+      "virtualText": "Établissement, centre, formateur ou apprenant : explorez les parcours envisagés et essayez une leçon interactive.",
+      "virtualPrimary": "Explorer le LMS"
     },
     "demo": {
       "pilotage": "Pilotage LMD, notes et bulletins",
