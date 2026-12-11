@@ -78,6 +78,10 @@ export function Footer() {
       );
     }
 
+    if (link.href === "/grande-ecole") {
+      return <a href={`/${locale}${link.href}`} onClick={onLinkClick} className="text-footer-link hover:text-footer-text transition-colors text-[0.875rem] [overflow-wrap:anywhere]">{link.label}</a>;
+    }
+
     return (
       <Link
         href={link.href}

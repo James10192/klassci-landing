@@ -196,6 +196,9 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
           {mainDoors.map(({ key, href, Icon, image, tone, accent }) => {
             const isActive = activeDoor === key;
             const isMuted = activeDoor !== null && !isActive;
+            // Native navigation for the dedicated school route: avoid stale
+            // canonical tags observed during early App Router transitions.
+            const DoorLink = key === "grande-ecole" ? "a" : Link;
 
             return (
               <m.article
@@ -250,14 +253,14 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
                       {key === "college" ? t("selector.compatibleCollege") : t("selector.compatibleUniversity")}
                     </span>
                   </div>
-                  <Link
-                    href={href}
+                  <DoorLink
+                    href={key === "grande-ecole" ? `/${locale}${href}` : href}
                     className="mt-7 inline-flex min-h-11 w-fit items-center gap-2 rounded border border-white/28 bg-white px-4 text-sm font-semibold text-[#08152d] transition-all group-hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     style={{ boxShadow: `0 16px 35px ${accent}2d` }}
                   >
                     {t(`doors.${key}.cta`)}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                  </Link>
+                  </DoorLink>
                 </div>
               </m.article>
             );
