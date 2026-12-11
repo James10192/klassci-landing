@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {revenue,workload,validInteger} from "../lib/marketing/tools.ts";
+assert.deepEqual(revenue(500,350000,75,85),{billed:175000000,collected:131250000,outstanding:43750000,projected:148750000,delta:17500000});
+assert.equal(revenue(100,1000,90,80).delta,-10000);
+assert.equal(revenue(1,1,50,0).collected,1);
+assert.equal(revenue(1000000,100000000,100,100).billed,100000000000000);
+assert.equal(revenue(1,0,0,100).delta,0);
+for(const args of [[0,100,50,60],[1,-1,50,60],[1,1,101,60],[1,1,50,-1],[1.1,1,1,1],[1,1,NaN,1],[1,1,1,Infinity]])assert.equal(revenue(...args),null);
+assert.deepEqual(workload(3,45,5,40,25),{annualMinutes:27000,savedMinutes:6750,remainingMinutes:20250});
+assert.equal(workload(1,60,5,40,100).remainingMinutes,0);
+assert.equal(workload(1,0,5,40,50).savedMinutes,0);
+for(const args of [[0,60,5,40,20],[1,1441,5,40,20],[1,60,0,40,20],[1,60,5,53,20],[1,60,5,40,101]])assert.equal(workload(...args),null);
+assert.equal(validInteger(NaN,0,100),false);
+console.log("PASS free tool calculations, boundaries and invalid inputs");

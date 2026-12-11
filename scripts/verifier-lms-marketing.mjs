@@ -33,10 +33,12 @@ try{
     assert.equal(await page.getByTestId("lms-stage").getByRole("status").count(),1);
     await page.getByTestId("lms-answer-1").click();
     assert.equal(await page.locator("progress").getAttribute("value"),"100");
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
     await page.screenshot({path:"audit-lms/"+id+"-complete.png",fullPage:true,animations:"disabled"});
     await page.getByTestId("lms-reset").click();
     assert.equal(await page.locator("progress").getAttribute("value"),"0");
     await page.getByTestId("lms-role-formateur").click();
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
     await page.screenshot({path:"audit-lms/"+id+"-discovery.png",fullPage:true,animations:"disabled"});
     assert.equal(errors.length,0,errors.join("; "));
     console.log("PASS LMS",id);
