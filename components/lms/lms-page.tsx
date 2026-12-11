@@ -10,14 +10,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { Footer } from "@/components/sections/footer";
 import { SiteNav } from "@/components/sections/site-nav";
 import { Logo } from "@/components/ui/logo";
-import { groupeEntreprise } from "@/lib/navigation";
+import { navigationMarketing } from "@/lib/navigation";
 
 const ICONS = [PlayCircle, Layers, Clock];
 
 export function LmsPage() {
   const t = useTranslations("lms");
   const nav = useTranslations("nav");
-  const accueil = useTranslations("welcome");
   const locale = useLocale() as "fr" | "en";
   const docsHref = `/${locale}/docs/lms`;
   const items = t.raw("items") as Array<{ title: string; description: string }>;
@@ -30,13 +29,8 @@ export function LmsPage() {
       <SiteNav
         logo={<Logo />}
         libelles={{ ouvrirMenu: nav("menuOpen"), fermerMenu: nav("menuClose") }}
-        liens={[
-          { cle: "accueil", libelle: nav("home"), href: `/${locale}` },
-          { cle: "universite", libelle: accueil("doors.universite.name"), href: "/universite", interne: true },
-          { cle: "college", libelle: accueil("doors.college.name"), href: "/college", interne: true },
-          { cle: "docs", libelle: nav("docs"), href: docsHref, icone: BookOpen, iconeDansLaBarre: true },
-          groupeEntreprise(locale, nav("entreprise")),
-        ]}
+        seuilLiens="xl"
+        liens={navigationMarketing(locale, [{ cle: "docs-lms", libelle: nav("docs"), href: docsHref, icone: BookOpen }])}
         action={({ fermerMenu, contexte }) => (
           <a
             href="mailto:klassci@africandigitconsulting.com?subject=KLASSCI%20LMS"
@@ -53,12 +47,12 @@ export function LmsPage() {
       />
 
       <main className="min-h-screen bg-bg pt-[57px] text-text">
-        <section className="container grid min-h-[calc(100vh-57px)] gap-10 py-20 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-          <div>
+        <section className="container grid grid-cols-1 min-h-[calc(100vh-57px)] gap-10 py-12 md:py-20 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center">
+          <div className="min-w-0">
             <p className="mb-5 inline-flex rounded border border-border bg-bg-card px-3 py-1 text-sm text-text-secondary">
               {t("badge")}
             </p>
-            <h1 className="max-w-[12ch] font-serif text-[clamp(2.8rem,7vw,5.2rem)] font-light leading-none">
+            <h1 className="max-w-[15ch] font-serif text-[clamp(2rem,6vw,4.8rem)] font-light leading-tight [overflow-wrap:anywhere]">
               {t("title")}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
@@ -73,7 +67,7 @@ export function LmsPage() {
             </a>
           </div>
 
-          <div className="grid gap-4">
+          <div className="grid min-w-0 gap-4">
             {items.map((item, index) => {
               const Icon = ICONS[index] ?? Layers;
               return (

@@ -1,4 +1,4 @@
-import type { GroupeNav } from "@/components/sections/site-nav";
+import type { EntreeNav, GroupeNav, LienNav } from "@/components/sections/site-nav";
 import {
   cheminInstitutionnel,
   PAGES_INSTITUTIONNELLES,
@@ -75,4 +75,31 @@ export function groupeEntreprise(locale: string, intitule: string): GroupeNav {
       interne: true,
     })),
   };
+}
+
+/** Catalogue unique de la vitrine. Aucun lien vers une offre non publiée.
+ * Les ancres métier restent propres à chaque page, dans un groupe distinct.
+ * La documentation et les portails transactionnels gardent leurs URL.
+ */
+export function navigationMarketing(locale: string, contexte: LienNav[] = []): EntreeNav[] {
+  const en = locale === "en";
+  const groupe = (cle: string, libelle: string, liens: LienNav[]): GroupeNav =>
+    ({ cle, libelle, groupe: true, liens });
+  const page = (cle: string, libelle: string, href: string, description?: string): LienNav =>
+    ({ cle, libelle, href, interne: true, description });
+
+  return [
+    groupe("produits", en ? "Products" : "Produits", [
+      page("universite", en ? "Universities & higher education" : "Université & Grandes écoles", "/universite", en ? "Academic operations, finance and LMD" : "Scolarité, finance et cursus LMD"),
+      page("college", en ? "Secondary schools" : "Collège & Lycée", "/college", en ? "School operations and family access" : "Gestion scolaire et lien avec les familles"),
+      page("lms", "KLASSCI LMS", "/lms", en ? "Online learning — in development" : "Formation en ligne — en préparation"),
+    ]),
+    ...(contexte.length ? [groupe("sur-cette-page", en ? "On this page" : "Sur cette page", contexte)] : []),
+    groupe("ressources", en ? "Resources" : "Ressources", [
+      { cle: "docs", libelle: en ? "Documentation" : "Documentation", href: `/${locale}/docs` },
+      { cle: "blog", libelle: en ? "Guides & articles (French)" : "Guides & articles", href: "/fr/blog" },
+    ]),
+    groupeEntreprise(locale, en ? "Company" : "L’entreprise"),
+    { cle: "inscription", libelle: en ? "Students" : "Étudiants", href: `/${locale}/inscription`, enAvant: true },
+  ];
 }

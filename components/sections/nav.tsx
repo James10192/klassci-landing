@@ -6,6 +6,7 @@ import { useCallback } from "react";
 
 import { SiteNav, type LienNav } from "@/components/sections/site-nav";
 import { Logo } from "@/components/ui/logo";
+import { navigationMarketing } from "@/lib/navigation";
 import type { CtaLocation } from "@/lib/analytics/events";
 import { track } from "@/lib/analytics/track";
 
@@ -31,7 +32,6 @@ export function Nav() {
   );
 
   const liens: LienNav[] = [
-    { cle: "home", libelle: t("home"), href: `/${locale}` },
     { cle: "features", libelle: t("features"), href: "#fonctionnalites" },
     { cle: "pricing", libelle: t("pricing"), href: "#tarifs" },
     { cle: "faq", libelle: t("faq"), href: "#faq" },
@@ -43,19 +43,13 @@ export function Nav() {
       iconeDansLaBarre: true,
       onClick: suivre("nav_docs"),
     },
-    {
-      cle: "inscription",
-      libelle: t("inscription"),
-      href: `/${locale}/inscription`,
-      enAvant: true,
-      onClick: suivre("nav_inscription"),
-    },
   ];
 
   return (
     <SiteNav
       logo={<Logo />}
-      liens={liens}
+      liens={navigationMarketing(locale, liens)}
+      seuilLiens="xl"
       libelles={{ ouvrirMenu: t("menuOpen"), fermerMenu: t("menuClose") }}
       action={({ fermerMenu, contexte }) => (
         <a
@@ -66,11 +60,11 @@ export function Nav() {
           }}
           className={
             contexte === "barre"
-              ? "hidden min-h-11 items-center gap-2 rounded border border-accent bg-accent px-3.5 text-[0.875rem] font-medium text-white transition-all hover:bg-accent-hover sm:inline-flex"
+              ? "inline-flex min-h-11 items-center gap-2 rounded border border-accent bg-accent px-3 text-sm font-medium text-white transition-all hover:bg-accent-hover"
               : "min-h-11 font-serif text-[1.75rem] font-light text-accent"
           }
         >
-          {t("contact")}
+          {locale === "en" ? "Demo" : "Démo"}
         </a>
       )}
     />

@@ -70,7 +70,7 @@ const verifier = (nom, ok) => { console.log(`  ${ok ? 'ok  ' : 'X   '} ${nom}`);
 // ── Bureau : le panneau ──
 let page = await nav.newPage({ viewport: { width: 1440, height: 900 } });
 await page.goto(`${SITE}/fr/securite`, { waitUntil: 'networkidle' });
-const bouton = page.locator('nav button[data-menu-groupe]').first();
+const bouton = page.locator('nav button[data-menu-groupe=entreprise]').first();
 
 verifier('le panneau est ferme au chargement', await page.locator('nav [data-menu-groupe] + div').count() === 0);
 await bouton.click(); await page.waitForTimeout(300);
@@ -90,7 +90,7 @@ await page.locator('nav a[href$="/confidentialite"]').first().click();
 await page.waitForTimeout(1200);
 verifier('un lien du panneau navigue', page.url().includes('/confidentialite'));
 verifier('la barre est encore la sur la page suivante', await page.locator('nav[aria-label="Principale"]').count() === 1);
-verifier('le panneau ne reste pas ouvert', await page.locator('nav button[data-menu-groupe]').first().getAttribute('aria-expanded') === 'false');
+verifier('le panneau ne reste pas ouvert', await page.locator('nav button[data-menu-groupe=entreprise]').first().getAttribute('aria-expanded') === 'false');
 await page.close();
 
 // ── Mobile : le hamburger ──

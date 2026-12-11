@@ -19,6 +19,8 @@ try {
     assert.ok(await page.locator("#benefices-kl").count());
     assert.ok(await page.locator('a[href="/'+locale+'/inscription"]').count());
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"horizontal overflow");
+    const navAction=page.locator("nav button").filter({hasText:locale==="fr"?"Démo":"Demo"});
+    assert.ok(await navAction.first().isVisible(),"demo nav CTA hidden");
     await hero.click();
     const dialog=page.locator("dialog[open]");
     await dialog.waitFor({state:"visible"});

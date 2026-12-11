@@ -43,6 +43,7 @@ import { Link } from "@/i18n/navigation";
 export type LienNav = {
   cle: string;
   libelle: string;
+  description?: string;
   /** Chemin sans locale (« /universite ») si `interne`, sinon URL ou ancre. */
   href: string;
   interne?: boolean;
@@ -115,13 +116,13 @@ const SEUILS = {
     liens: "hidden items-center gap-1 lg:flex",
     bascule:
       "inline-flex h-11 w-11 items-center justify-center rounded border border-border text-text lg:hidden",
-    menu: "fixed inset-0 z-[99] flex flex-col items-center justify-center gap-7 overflow-y-auto bg-bg px-6 py-24 lg:hidden",
+    menu: "fixed inset-0 z-[99] flex flex-col items-stretch justify-start gap-5 overflow-y-auto bg-bg px-6 pt-20 pb-8 lg:hidden",
   },
   xl: {
     liens: "hidden items-center gap-1 xl:flex",
     bascule:
       "inline-flex h-11 w-11 items-center justify-center rounded border border-border text-text xl:hidden",
-    menu: "fixed inset-0 z-[99] flex flex-col items-center justify-center gap-7 overflow-y-auto bg-bg px-6 py-24 xl:hidden",
+    menu: "fixed inset-0 z-[99] flex flex-col items-stretch justify-start gap-5 overflow-y-auto bg-bg px-6 pt-20 pb-8 xl:hidden",
   },
 } as const;
 
@@ -164,7 +165,7 @@ const CLASSES_PAR_TAILLE: Record<Taille, (lien: LienNav) => string> = {
   // voie sans qu'on ait à la lire. Reste au-dessus de la cible tactile de 44
   // pixels grâce au `py-1`.
   menuGroupe: (lien) =>
-    `inline-flex items-center gap-2.5 py-1 font-serif text-[1.15rem] font-light transition-colors ${
+    `inline-flex min-h-11 items-center gap-2.5 py-2 font-serif text-[1.15rem] font-light transition-colors ${
       lien.enAvant
         ? "text-accent hover:text-accent-hover"
         : "text-text-secondary hover:text-accent"
@@ -247,7 +248,7 @@ function GroupeDeroulant({
       {ouvert && (
         <div
           id={idPanneau}
-          className="absolute right-0 top-full z-[101] mt-2 min-w-[15rem] rounded-lg border border-border bg-bg-card py-2 shadow-lg"
+          className="absolute right-0 top-full z-[101] mt-2 w-max min-w-[15rem] max-w-[22rem] rounded-lg border border-border bg-bg-card p-2 shadow-lg"
         >
           {groupe.liens.map((lien) => (
             <div key={lien.cle} onClick={() => setOuvert(false)}>
@@ -306,7 +307,10 @@ export function SiteNav({
             aria-hidden
           />
         ) : null}
-        {lien.libelle}
+        <span className="min-w-0">
+          <span className="block">{lien.libelle}</span>
+          {lien.description && (taille === "panneau" || taille === "menuGroupe") && <span className="mt-1 block font-sans text-xs leading-relaxed text-text-secondary">{lien.description}</span>}
+        </span>
       </>
     );
   }
@@ -342,7 +346,7 @@ export function SiteNav({
         className="fixed left-0 right-0 top-0 z-[100] flex h-[57px] items-center border-b border-border bg-[var(--nav-bg)] backdrop-blur-md backdrop-saturate-150 transition-colors"
         aria-label="Principale"
       >
-        <div className="container flex items-center justify-between gap-6">
+        <div className="container flex items-center justify-between gap-2 md:gap-4">
           {/* shrink-0 : sans lui, le logo est la premiere victime quand la
               rangee de liens se serre, et il se retrouve rogne. */}
           <span className="shrink-0">{logo}</span>
@@ -389,13 +393,14 @@ export function SiteNav({
           className={seuil.menu}
           role="dialog"
           aria-modal="true"
+          aria-label={libelles.ouvrirMenu}
         >
           {liens.map((entree) =>
             estGroupe(entree) ? (
               // À plat, sous un intitulé. Un sous-menu imbriqué dans un menu
               // déjà en plein écran demanderait deux gestes pour atteindre un
               // lien, et refermerait tout si l'on rate la cible.
-              <div key={entree.cle} className="flex flex-col items-center gap-4">
+              <div key={entree.cle} className="flex flex-col items-stretch gap-1 border-b border-border pb-3">
                 <span className="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-text-muted">
                   {entree.libelle}
                 </span>
