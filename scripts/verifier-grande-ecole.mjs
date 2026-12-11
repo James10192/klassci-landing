@@ -16,8 +16,10 @@ try{
     await entry.click();
     await page.waitForURL("**/"+locale+"/grande-ecole");
     assert.equal(await page.locator("h1").count(),1);
-    assert.ok((await page.locator("link[rel=canonical]").getAttribute("href"))?.endsWith("/"+locale+"/grande-ecole"));
-    assert.equal(await page.locator('link[rel=alternate][hreflang=en]').count(),1);
+    // Next streams metadata during client navigation. Require the final state,
+    // including removal of the previous route canonical, not merely a match.
+    await page.waitForFunction(({locale})=>{const canon=[...document.querySelectorAll("link[rel=canonical]")];const alternates=[...document.querySelectorAll("link[rel=alternate][hreflang=en]")];return canon.length===1&&canon[0].href.endsWith("/"+locale+"/grande-ecole")&&alternates.length===1&&alternates[0].href.endsWith("/en/grande-ecole")},{locale});
+    assert.equal(await page.locator("link[rel=canonical]").count(),1);
     await page.waitForFunction(()=>{const img=document.querySelector("[data-testid=grande-ecole-image]");return img?.complete&&img.naturalWidth>0});
     await page.evaluate(()=>document.fonts.ready);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" overflow");
