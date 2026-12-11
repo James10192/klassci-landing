@@ -1,5 +1,7 @@
 import type { EntreeNav, GroupeNav, LienNav } from "@/components/sections/site-nav";
 import { solutions, solutionKeys, solutionPath } from "@/lib/marketing/solutions";
+import { toolKeys, toolPath } from "@/lib/marketing/tools";
+import { toolContent } from "@/lib/marketing/tool-content";
 import {
   cheminInstitutionnel,
   PAGES_INSTITUTIONNELLES,
@@ -100,6 +102,7 @@ export function navigationMarketing(locale: string, contexte: LienNav[] = []): E
     ...(contexte.length ? [groupe("sur-cette-page", en ? "On this page" : "Sur cette page", contexte)] : []),
     groupe("ressources", en ? "Resources" : "Ressources", [
       page("diagnostic", en ? "Free digital readiness assessment" : "Diagnostic numérique gratuit", "/diagnostic"),
+      ...toolKeys.map(key=>({ ...page(key,toolContent[key][en?"en":"fr"].title,`/${locale}${toolPath(key)}`),interne:false })),
       { cle: "docs", libelle: en ? "Documentation" : "Documentation", href: `/${locale}/docs` },
       { cle: "blog", libelle: en ? "Guides & articles (French)" : "Guides & articles", href: "/fr/blog" },
     ]),

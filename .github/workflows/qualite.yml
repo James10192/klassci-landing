@@ -46,6 +46,9 @@ jobs:
       - name: Calcul diagnostic numérique
         run: node --experimental-strip-types scripts/verifier-diagnostic-calcul.mjs
 
+      - name: Calcul des outils gratuits
+        run: node --experimental-strip-types scripts/verifier-outils-calcul.mjs
+
       - name: Amortisseur du relais
         run: node --experimental-strip-types --conditions=react-server scripts/verifier-amortisseur.mjs
 
@@ -158,6 +161,9 @@ jobs:
       - name: Recette diagnostic numérique FR/EN
         run: node scripts/verifier-diagnostic.mjs
 
+      - name: Recette outils gratuits FR/EN
+        run: node scripts/verifier-outils.mjs
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -169,6 +175,7 @@ jobs:
             audit-grande-ecole/
             audit-lms/
             audit-diagnostic/
+            audit-outils/
           retention-days: 7
 
   # Séparé du portail : ce contrôle dépend du réseau et de sites tiers. Une

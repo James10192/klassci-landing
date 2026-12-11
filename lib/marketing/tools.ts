@@ -1,4 +1,4 @@
-// Integer XOF amounts, percentages expressed in basis points, minutes and weeks.
+// Integer XOF amounts, percentages expressed as whole percentages, minutes and weeks.
 // No data persistence; no assumed performance uplift.
 export const toolKeys = ["recettes","charge-administrative"] as const;
 export type ToolKey = typeof toolKeys[number];
