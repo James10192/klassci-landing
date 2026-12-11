@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback } from "react";
 
@@ -104,7 +103,7 @@ export function Hero() {
         <p className="mt-6 text-center text-[0.78rem] font-mono uppercase tracking-[0.08em] text-text-muted">
           {t("note")}
         </p>
-        <div className="mt-5 text-center"><Link href="/grande-ecole" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">{locale === "en" ? "Running a higher education school? Explore our dedicated page" : "Vous dirigez une grande école ? Découvrez votre parcours dédié"} →</Link></div>
+        <div className="mt-5 text-center"><a href={`/${locale}/grande-ecole`} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">{locale === "en" ? "Running a higher education school? Explore our dedicated page" : "Vous dirigez une grande école ? Découvrez votre parcours dédié"} →</a></div>
       </div>
 
       {/* Marquee — 9 screenshots scrolling horizontally, paused on hover */}
