@@ -19,6 +19,9 @@ try{
      assert.ok(canonical?.endsWith("/"+locale+"/solutions/"+key));
      assert.equal(await page.locator('link[rel=alternate][hreflang=en]').count(),1);
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" overflow");
+     await page.getByTestId("solution-hero-image").waitFor({state:"visible"});
+     await page.waitForFunction(()=>{const img=document.querySelector("[data-testid=solution-hero-image]");return img?.complete && img.naturalWidth>0});
+     await page.evaluate(()=>document.fonts.ready);
      await page.getByTestId("solution-demo").click();
      await page.locator("dialog[open]").waitFor({state:"visible"});
      await page.keyboard.press("Escape");
