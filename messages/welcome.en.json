@@ -45,9 +45,9 @@
       "compatibleUniversity": "Higher education",
       "compatibleCollege": "Secondary education",
       "virtualTag": "In development",
-      "virtualTitle": "Virtual classroom to extend your universe",
-      "virtualText": "Explore our planned online courses, assignments, assessments and learning follow-up.",
-      "virtualPrimary": "Explore virtual classroom"
+      "virtualTitle": "KLASSCI LMS: explore digital learning",
+      "virtualText": "Institution, training centre, trainer or learner: explore planned pathways and try an interactive lesson.",
+      "virtualPrimary": "Explore the LMS"
     },
     "demo": {
       "pilotage": "LMD tracking, grades and report cards",
