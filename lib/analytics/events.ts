@@ -39,6 +39,9 @@ export type AnalyticsEventMap = {
   lms_interest_click: { role: "etablissement" | "centre" | "formateur" | "apprenant"; locale: "fr" | "en" };
   lms_preview_start: { locale: "fr" | "en" };
   lms_preview_complete: { locale: "fr" | "en" };
+  diagnostic_start: { locale: "fr" | "en" };
+  diagnostic_complete: { locale: "fr" | "en" };
+  diagnostic_contact_click: { locale: "fr" | "en" };
   feature_modal_open: {
     feature: "notes" | "finance" | "planning" | "presences" | "lmd" | "personnel" | "accessibilite";
     locale: "fr" | "en";
