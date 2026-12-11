@@ -10,14 +10,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { Footer } from "@/components/sections/footer";
 import { SiteNav } from "@/components/sections/site-nav";
 import { Logo } from "@/components/ui/logo";
-import { groupeEntreprise } from "@/lib/navigation";
+import { navigationMarketing } from "@/lib/navigation";
 
 const ICONS = [PlayCircle, Layers, Clock];
 
 export function LmsPage() {
   const t = useTranslations("lms");
   const nav = useTranslations("nav");
-  const accueil = useTranslations("welcome");
   const locale = useLocale() as "fr" | "en";
   const docsHref = `/${locale}/docs/lms`;
   const items = t.raw("items") as Array<{ title: string; description: string }>;
@@ -30,13 +29,8 @@ export function LmsPage() {
       <SiteNav
         logo={<Logo />}
         libelles={{ ouvrirMenu: nav("menuOpen"), fermerMenu: nav("menuClose") }}
-        liens={[
-          { cle: "accueil", libelle: nav("home"), href: `/${locale}` },
-          { cle: "universite", libelle: accueil("doors.universite.name"), href: "/universite", interne: true },
-          { cle: "college", libelle: accueil("doors.college.name"), href: "/college", interne: true },
-          { cle: "docs", libelle: nav("docs"), href: docsHref, icone: BookOpen, iconeDansLaBarre: true },
-          groupeEntreprise(locale, nav("entreprise")),
-        ]}
+        seuilLiens="xl"
+        liens={navigationMarketing(locale, [{ cle: "docs-lms", libelle: nav("docs"), href: docsHref, icone: BookOpen }])}
         action={({ fermerMenu, contexte }) => (
           <a
             href="mailto:klassci@africandigitconsulting.com?subject=KLASSCI%20LMS"

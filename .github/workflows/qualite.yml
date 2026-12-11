@@ -140,11 +140,16 @@ jobs:
       - name: Parcours commerciaux accueil FR/EN et captures
         run: node scripts/verifier-accueil-commercial.mjs
 
+      - name: Navigation marketing commune FR/EN
+        run: node scripts/verifier-navigation-marketing.mjs
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: accueil-commercial
-          path: audit-accueil/
+          path: |
+            audit-accueil/
+            audit-navigation/
           retention-days: 7
 
   # Séparé du portail : ce contrôle dépend du réseau et de sites tiers. Une

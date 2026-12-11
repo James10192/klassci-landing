@@ -1,12 +1,10 @@
 "use client";
 
-import BookOpen from "lucide-react/dist/esm/icons/book-open";
 import { useTranslations } from "next-intl";
 
 import { SiteNav } from "@/components/sections/site-nav";
 import { Logo } from "@/components/ui/logo";
-import { Link } from "@/i18n/navigation";
-import { groupeEntreprise } from "@/lib/navigation";
+import { navigationMarketing } from "@/lib/navigation";
 
 /**
  * La barre de navigation des quatre pages institutionnelles.
@@ -29,35 +27,13 @@ import { groupeEntreprise } from "@/lib/navigation";
  */
 export function NavInstitutionnelle({ locale }: { locale: string }) {
   const nav = useTranslations("nav");
-  const t = useTranslations("welcome");
 
   return (
     <SiteNav
       logo={<Logo className="[&_img]:h-9" />}
       libelles={{ ouvrirMenu: nav("menuOpen"), fermerMenu: nav("menuClose") }}
-      liens={[
-        { cle: "accueil", libelle: nav("home"), href: `/${locale}`, interne: false },
-        {
-          cle: "universite",
-          libelle: t("doors.universite.name"),
-          href: "/universite",
-          interne: true,
-        },
-        {
-          cle: "college",
-          libelle: t("doors.college.name"),
-          href: "/college",
-          interne: true,
-        },
-        {
-          cle: "docs",
-          libelle: nav("docs"),
-          href: `/${locale}/docs`,
-          icone: BookOpen,
-          iconeDansLaBarre: true,
-        },
-        groupeEntreprise(locale, nav("entreprise")),
-      ]}
+      seuilLiens="xl"
+      liens={navigationMarketing(locale)}
     />
   );
 }

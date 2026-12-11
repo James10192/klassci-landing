@@ -1,0 +1,47 @@
+
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+import {mkdir} from "node:fs/promises";
+const site=process.env.SITE_URL||"http://127.0.0.1:3100";
+const browser=await chromium.launch({args:["--no-sandbox"]});
+await mkdir("audit-navigation",{recursive:true});
+try{
+ for(const locale of ["fr","en"]){
+  for(const route of ["","/universite","/college","/lms","/securite"]){
+   for(const [name,width,height] of [["desktop",1440,900],["mobile",390,844],["small",320,700]]){
+    const page=await browser.newPage({viewport:{width,height},reducedMotion:"reduce"});
+    const id=locale+"-"+(route.slice(1)||"home")+"-"+name;
+    try{
+     const response=await page.goto(site+"/"+locale+route,{waitUntil:"domcontentloaded"});
+     assert.equal(response.status(),200);
+     const nav=page.locator("nav[aria-label=Principale]");
+     await nav.waitFor({state:"visible"});
+     if(name==="desktop"){
+      for(const [group,links] of [["produits",["/universite","/college","/lms"]],["ressources",["/docs","/blog"]],["entreprise",["/securite"]]]){
+       const trigger=nav.locator("button[data-menu-groupe="+group+"]");
+       await trigger.click();
+       for(const link of links) assert.ok(await nav.locator('a[href$="'+link+'"]').first().isVisible(),id+" "+link);
+       if(group==="produits") await page.screenshot({path:"audit-navigation/"+id+".png",animations:"disabled"});
+       await page.keyboard.press("Escape");
+       assert.equal(await trigger.getAttribute("aria-expanded"),"false");
+      }
+      assert.ok(await nav.locator('a[href$="/inscription"]').isVisible());
+     }else{
+      const toggle=nav.locator("button[aria-expanded]:not([data-menu-groupe])");
+      await toggle.click();
+      const menu=page.locator('[role="dialog"][aria-modal=true]');
+      await menu.waitFor({state:"visible"});
+      for(const link of ["/universite","/college","/lms","/docs","/blog","/securite","/inscription"]){
+       assert.ok(await menu.locator('a[href$="'+link+'"]').first().isVisible(),id+" "+link);
+      }
+      await page.screenshot({path:"audit-navigation/"+id+".png",animations:"disabled"});
+      await toggle.click();
+      await menu.waitFor({state:"hidden"});
+     }
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" overflow");
+     console.log("PASS",id);
+    }finally{await page.close()}
+   }
+  }
+ }
+}finally{await browser.close()}

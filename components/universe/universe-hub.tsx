@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
-import BookOpen from "lucide-react/dist/esm/icons/book-open";
 import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
 import GraduationCap from "lucide-react/dist/esm/icons/graduation-cap";
 import Laptop from "lucide-react/dist/esm/icons/laptop";
@@ -17,7 +16,7 @@ import { UniverseContactDialog } from "@/components/universe/universe-contact-di
 import { SceneProduit } from "@/components/vitrine/scene-produit";
 import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/analytics/track";
-import { groupeEntreprise } from "@/lib/navigation";
+import { navigationMarketing } from "@/lib/navigation";
 
 type DoorKey = "universite" | "college" | "lms";
 type DoorIcon = typeof GraduationCap;
@@ -67,8 +66,6 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
   const locale = useLocale() as "fr" | "en";
   const [contactOpen, setContactOpen] = useState(false);
   const [activeDoor, setActiveDoor] = useState<DoorKey | null>(null);
-  const docsHref = `/${locale}/docs`;
-  const homeHref = `/${locale}`;
   const mainDoors = DOORS.filter((door) => door.key !== "lms");
   const virtualDoor = DOORS.find((door) => door.key === "lms");
   const ouvrirContact = useCallback((location: "hub_nav_contact" | "hub_hero_demo" | "hub_benefits_demo" = "hub_nav_contact") => {
@@ -82,25 +79,7 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
         logo={<Logo className="[&_img]:h-9" />}
         libelles={{ ouvrirMenu: nav("menuOpen"), fermerMenu: nav("menuClose") }}
         seuilLiens="xl"
-        liens={[
-          { cle: "accueil", libelle: nav("home"), href: homeHref },
-          ...DOORS.map(({ key, href, Icon }) => ({
-            cle: key,
-            libelle: t(`doors.${key}.name`),
-            href,
-            interne: true,
-            icone: Icon,
-          })),
-          { cle: "docs", libelle: nav("docs"), href: docsHref, icone: BookOpen, iconeDansLaBarre: true },
-          {
-            cle: "inscription",
-            libelle: nav("inscription"),
-            href: `/${locale}/inscription`,
-            enAvant: true,
-            onClick: () => track("cta_click", { location: "hub_inscription", locale }),
-          },
-          groupeEntreprise(locale, nav("entreprise")),
-        ]}
+        liens={navigationMarketing(locale)}
         action={({ fermerMenu, contexte }) => (
           <button
             type="button"
@@ -121,7 +100,7 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
 
       <UniverseContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      <section className="relative flex items-center pt-24 lg:min-h-[85vh]">
+      <section className="relative flex items-center pt-20 lg:min-h-[78vh]">
         <div className="absolute inset-0 opacity-70" aria-hidden>
           <div className="hub-grid absolute inset-0" />
           <div className="hub-stage absolute inset-x-0 top-20 mx-auto h-[42rem] max-w-5xl" />
@@ -129,21 +108,13 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
 
         <div className="container relative z-10 grid gap-8 py-10 lg:gap-12 lg:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div className="animate-fade-up">
-            <Image
-              src="/img/logo-klassci-full.png"
-              alt="KLASSCI"
-              width={469}
-              height={179}
-              priority
-              className="mb-5 h-11 w-auto"
-            />
             <p className="mb-5 inline-flex rounded border border-border bg-bg-card px-3 py-1 text-xs font-medium text-text-secondary shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
               {t("kicker")}
             </p>
-            <h1 className="max-w-[16ch] font-serif text-[clamp(2.55rem,6vw,4.8rem)] font-light leading-[1.06] text-text">
+            <h1 className="max-w-[17ch] font-serif text-[clamp(2.2rem,5.7vw,4.5rem)] font-light leading-[1.06] text-text">
               {t("title")}
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-text-secondary md:text-lg">
               {t("subtitle")}
             </p>
             <p className="mt-4 max-w-md text-sm text-text-secondary">
