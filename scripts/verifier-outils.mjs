@@ -29,6 +29,7 @@ try{for(const locale of ["fr","en"]){for(const key of ["recettes","charge-admini
   assert.equal(await output(0),key==="recettes"?"175000000":"450");
   await page.evaluate(()=>document.fonts.ready);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" overflow");
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
   await page.screenshot({path:"audit-outils/"+id+".png",fullPage:true,animations:"disabled"});
   await page.getByTestId("tool-contact").click();await page.locator("dialog[open]").waitFor({state:"visible"});await page.keyboard.press("Escape");await page.locator("dialog[open]").waitFor({state:"hidden"});
   assert.equal(errors.length,0,errors.join("; "));console.log("PASS outils",id);

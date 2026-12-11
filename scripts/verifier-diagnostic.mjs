@@ -13,6 +13,7 @@ try{for(const locale of ["fr","en"]){for(const width of [320,390,768,1440]){
   assert.equal(await page.locator("h1").count(),1);
   assert.ok((await page.locator("link[rel=canonical]").getAttribute("href"))?.endsWith("/"+locale+"/diagnostic"));
   await page.evaluate(()=>document.fonts.ready);
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
   await page.screenshot({path:"audit-diagnostic/"+id+"-intro.png",fullPage:true,animations:"disabled"});
   assert.equal(await page.locator(".ph-no-capture").getByTestId("diagnostic-start").count(),1);
   await page.getByTestId("diagnostic-start").click();
@@ -23,10 +24,11 @@ try{for(const locale of ["fr","en"]){for(const width of [320,390,768,1440]){
   assert.ok(await page.getByTestId("diagnostic-answer-1").isChecked());
   await page.getByTestId("diagnostic-answer-0").check();
   await page.getByTestId("diagnostic-next").click();
-  for(let i=1;i<12;i++){await page.getByTestId("diagnostic-answer-0").check();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" question "+i+" overflow");if(i===3)await page.screenshot({path:"audit-diagnostic/"+id+"-question.png",fullPage:true,animations:"disabled"});await page.getByTestId("diagnostic-next").click();}
+  for(let i=1;i<12;i++){await page.getByTestId("diagnostic-answer-0").check();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" question "+i+" overflow");if(i===3)await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));await page.screenshot({path:"audit-diagnostic/"+id+"-question.png",fullPage:true,animations:"disabled"});await page.getByTestId("diagnostic-next").click();}
   assert.equal(await page.getByTestId("diagnostic-score").innerText(),"0/100");
   assert.equal(await page.getByTestId("diagnostic-priorities").locator("article").count(),3);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
   await page.screenshot({path:"audit-diagnostic/"+id+"-result.png",fullPage:true,animations:"disabled"});
   await page.getByTestId("diagnostic-contact").click();await page.locator("dialog[open]").waitFor({state:"visible"});await page.keyboard.press("Escape");await page.locator("dialog[open]").waitFor({state:"hidden"});
   await page.getByTestId("diagnostic-reset").click();await page.getByTestId("diagnostic-start").click();assert.ok(await page.getByTestId("diagnostic-next").isDisabled());
