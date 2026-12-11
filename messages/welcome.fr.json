@@ -1,11 +1,11 @@
 {
   "welcome": {
     "metaTitle": "KLASSCI, le logiciel de gestion scolaire",
-    "metaDescription": "KLASSCI équipe chaque niveau d'enseignement : universités et grandes écoles, collèges et lycées, apprentissage en ligne. Choisissez votre univers.",
+    "metaDescription": "KLASSCI centralise la scolarité, les inscriptions et les finances des universités, grandes écoles, collèges et lycées. Découvrez la solution adaptée à votre établissement.",
     "badge": "Bienvenue dans KLASSCI",
-    "title": "Quel établissement gérez-vous ?",
+    "title": "Pilotez votre établissement avec des informations fiables.",
     "kicker": "Le SaaS éducatif africain tout-en-un, né en Côte d'Ivoire.",
-    "subtitle": "KLASSCI équipe chaque niveau d'enseignement. Choisissez votre univers pour découvrir l'outil pensé pour vous.",
+    "subtitle": "Suivez les inscriptions, les finances et la scolarité dans un même environnement. KLASSCI accompagne les équipes éducatives, de la direction à la salle de classe.",
     "doors": {
       "universite": {
         "tag": "Enseignement supérieur",
@@ -34,11 +34,11 @@
       "eyebrow": "Univers KLASSCI",
       "title": "Choisissez votre univers de pilotage",
       "intro": "Deux expériences métier, une même ambition : donner aux établissements africains une plateforme qui inspire confiance dès le premier écran.",
-      "compatibleUniversity": "Classe virtuelle compatible",
-      "compatibleCollege": "Classe virtuelle compatible",
-      "virtualTag": "Capacité connectée",
+      "compatibleUniversity": "Enseignement supérieur",
+      "compatibleCollege": "Enseignement secondaire",
+      "virtualTag": "En préparation",
       "virtualTitle": "Classe virtuelle pour prolonger votre univers",
-      "virtualText": "Cours, devoirs, évaluations et suivi pédagogique peuvent accompagner votre établissement, que vous pilotiez une université ou un collège.",
+      "virtualText": "Découvrez notre projet de cours en ligne, devoirs, évaluations et suivi pédagogique.",
       "virtualPrimary": "Explorer la classe virtuelle"
     },
     "demo": {
@@ -46,7 +46,33 @@
       "caisse": "Caisse, paiements et relances",
       "mobile": "Parents et élèves sur mobile"
     },
-    "footNote": "Un compte, une école. Hébergé, sauvegardé, sécurisé.",
-    "docs": "Documentation"
+    "footNote": "Conçu en Côte d’Ivoire, adapté aux réalités des établissements africains.",
+    "docs": "Documentation",
+    "conversion": {
+      "nav": "Démo",
+      "primary": "Demander une démonstration",
+      "explore": "Explorer les solutions",
+      "student": "Étudiant ? S’inscrire"
+    },
+    "benefits": {
+      "eyebrow": "Vos enjeux, notre métier",
+      "title": "Moins de ressaisie. Plus de maîtrise.",
+      "intro": "Un établissement fonctionne mieux lorsque ses équipes partagent les bonnes informations, au bon moment.",
+      "finance": {
+        "title": "Maîtriser les encaissements",
+        "description": "Retrouvez les paiements, les échéances et les soldes sans multiplier les fichiers de suivi.",
+        "outcome": "Une situation financière plus lisible."
+      },
+      "academic": {
+        "title": "Fiabiliser la scolarité",
+        "description": "Organisez les inscriptions, les notes, les présences et les documents académiques au sein de votre établissement.",
+        "outcome": "Des équipes qui travaillent sur les mêmes dossiers."
+      },
+      "governance": {
+        "title": "Garder la maîtrise des accès",
+        "description": "Attribuez des responsabilités adaptées à chaque rôle et suivez les opérations selon les droits de chacun.",
+        "outcome": "Une organisation plus claire et traçable."
+      }
+    }
   }
 }

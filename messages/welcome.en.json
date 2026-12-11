@@ -1,11 +1,11 @@
 {
   "welcome": {
     "metaTitle": "KLASSCI, school management software",
-    "metaDescription": "KLASSCI supports universities, colleges, high schools and digital learning. Choose the product built for your institution.",
+    "metaDescription": "KLASSCI centralises academic operations, enrolment and finance for universities, higher education schools and secondary schools. Discover the solution for your institution.",
     "badge": "Welcome to KLASSCI",
-    "title": "Which institution do you run?",
+    "title": "Run your institution with reliable information.",
     "kicker": "The all-in-one African education SaaS, born in Côte d'Ivoire.",
-    "subtitle": "KLASSCI brings every school workflow into one clear platform. Choose your universe and see the version designed for your team.",
+    "subtitle": "Bring admissions, finance and academic operations into one environment. KLASSCI supports education teams from leadership to the classroom.",
     "doors": {
       "universite": {
         "tag": "Higher education",
@@ -34,11 +34,11 @@
       "eyebrow": "KLASSCI universes",
       "title": "Choose your operating universe",
       "intro": "Two business experiences, one ambition: give African institutions a platform that feels trusted from the first screen.",
-      "compatibleUniversity": "Virtual classroom compatible",
-      "compatibleCollege": "Virtual classroom compatible",
-      "virtualTag": "Connected capability",
+      "compatibleUniversity": "Higher education",
+      "compatibleCollege": "Secondary education",
+      "virtualTag": "In development",
       "virtualTitle": "Virtual classroom to extend your universe",
-      "virtualText": "Courses, assignments, assessments and learning follow-up can support your institution, whether you run a university or a school.",
+      "virtualText": "Explore our planned online courses, assignments, assessments and learning follow-up.",
       "virtualPrimary": "Explore virtual classroom"
     },
     "demo": {
@@ -46,7 +46,33 @@
       "caisse": "Cash desk, payments and reminders",
       "mobile": "Parents and students on mobile"
     },
-    "footNote": "One account, one school. Hosted, backed up and secured.",
-    "docs": "Docs"
+    "footNote": "Built in Côte d’Ivoire for the realities of African institutions.",
+    "docs": "Docs",
+    "conversion": {
+      "nav": "Demo",
+      "primary": "Request a demo",
+      "explore": "Explore solutions",
+      "student": "Student? Apply"
+    },
+    "benefits": {
+      "eyebrow": "Your challenges, our focus",
+      "title": "Less duplicate work. More control.",
+      "intro": "An institution works better when teams share the right information at the right time.",
+      "finance": {
+        "title": "Keep track of collections",
+        "description": "Find payments, instalments and outstanding balances without juggling spreadsheets.",
+        "outcome": "A clearer view of your finances."
+      },
+      "academic": {
+        "title": "Make academic operations reliable",
+        "description": "Organise enrolment, grades, attendance and academic documents across your institution.",
+        "outcome": "Teams working from the same records."
+      },
+      "governance": {
+        "title": "Stay in control of access",
+        "description": "Assign responsibilities to each role and track operations according to user permissions.",
+        "outcome": "Clearer and more traceable operations."
+      }
+    }
   }
 }

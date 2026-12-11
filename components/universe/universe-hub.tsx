@@ -71,9 +71,9 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
   const homeHref = `/${locale}`;
   const mainDoors = DOORS.filter((door) => door.key !== "lms");
   const virtualDoor = DOORS.find((door) => door.key === "lms");
-  const ouvrirContact = useCallback(() => {
+  const ouvrirContact = useCallback((location: "hub_nav_contact" | "hub_hero_demo" | "hub_benefits_demo" = "hub_nav_contact") => {
     setContactOpen(true);
-    track("cta_click", { location: "hub_nav_contact", locale });
+    track("cta_click", { location, locale });
   }, [locale]);
 
   return (
@@ -110,24 +110,24 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
             }}
             className={
               contexte === "barre"
-                ? "hidden min-h-11 items-center rounded border border-accent bg-accent px-3.5 text-sm font-medium text-white transition-all hover:bg-accent-hover sm:inline-flex"
+                ? "inline-flex min-h-11 items-center whitespace-nowrap rounded border border-accent bg-accent px-3 text-sm font-medium text-white transition-all hover:bg-accent-hover"
                 : "min-h-11 font-serif text-[1.75rem] font-light text-accent"
             }
           >
-            {contexte === "barre" ? nav("contact") : nav("contactCta")}
+            {t("conversion.nav")}
           </button>
         )}
       />
 
       <UniverseContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      <section className="relative flex min-h-screen items-center pt-20">
+      <section className="relative flex items-center pt-24 lg:min-h-[85vh]">
         <div className="absolute inset-0 opacity-70" aria-hidden>
           <div className="hub-grid absolute inset-0" />
           <div className="hub-stage absolute inset-x-0 top-20 mx-auto h-[42rem] max-w-5xl" />
         </div>
 
-        <div className="container relative z-10 grid gap-12 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <div className="container relative z-10 grid gap-8 py-10 lg:gap-12 lg:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <div className="animate-fade-up">
             <Image
               src="/img/logo-klassci-full.png"
@@ -135,27 +135,26 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
               width={469}
               height={179}
               priority
-              className="mb-7 h-16 w-auto"
+              className="mb-5 h-11 w-auto"
             />
             <p className="mb-5 inline-flex rounded border border-border bg-bg-card px-3 py-1 text-xs font-medium text-text-secondary shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
               {t("kicker")}
             </p>
-            <h1 className="max-w-[11ch] font-serif text-[clamp(3rem,8vw,5.8rem)] font-light leading-none text-text">
+            <h1 className="max-w-[16ch] font-serif text-[clamp(2.55rem,6vw,4.8rem)] font-light leading-[1.06] text-text">
               {t("title")}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
               {t("subtitle")}
             </p>
-            <p className="mt-8 max-w-md text-sm text-text-muted">
+            <p className="mt-4 max-w-md text-sm text-text-secondary">
               {t("footNote")}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#univers"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-[#f58220] px-5 text-sm font-semibold text-white shadow-[0_16px_38px_rgba(245,130,32,0.28)] transition-transform hover:-translate-y-0.5"
-              >
-                Voir les univers
-                <ChevronDown className="h-4 w-4" aria-hidden />
+              <button type="button" data-testid="home-demo" onClick={() => ouvrirContact("hub_hero_demo")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-accent px-5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">
+                {t("conversion.primary")} <ArrowRight className="h-4 w-4" aria-hidden />
+              </button>
+              <a href="#univers" className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-border-strong bg-bg-card px-5 text-sm font-semibold text-text hover:border-accent">
+                {t("conversion.explore")} <ChevronDown className="h-4 w-4" aria-hidden />
               </a>
               {/* La porte des familles. Elle ne vivait que dans la barre de
                   navigation, c'est-a-dire nulle part sur mobile tant que le
@@ -164,10 +163,10 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
                 href={`/${locale}/inscription`}
                 onClick={() => track("cta_click", { location: "hub_inscription", locale })}
                 aria-label={nav("inscriptionAria")}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-accent px-5 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline-offset-4 hover:underline"
               >
                 <GraduationCap className="h-4 w-4" aria-hidden />
-                {nav("inscription")}
+                {t("conversion.student")}
               </a>
             </div>
           </div>
@@ -183,6 +182,25 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
       </section>
 
       {bandeauEtablissements}
+
+      <section aria-labelledby="benefices-kl" className="container py-14 md:py-20">
+        <div className="max-w-3xl">
+          <p className="font-mono text-xs uppercase tracking-widest text-accent">{t("benefits.eyebrow")}</p>
+          <h2 id="benefices-kl" className="mt-3 font-serif text-3xl font-light leading-tight md:text-5xl">{t("benefits.title")}</h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-secondary">{t("benefits.intro")}</p>
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {(["finance", "academic", "governance"] as const).map((key, index) => (
+            <article key={key} className="flex flex-col rounded-lg border border-border bg-bg-card p-6 md:p-7">
+              <span aria-hidden className="font-mono text-sm text-accent">0{index + 1}</span>
+              <h3 className="mt-5 font-serif text-2xl font-light leading-tight">{t(`benefits.${key}.title`)}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-text-secondary">{t(`benefits.${key}.description`)}</p>
+              <p className="mt-5 border-t border-border pt-4 text-sm font-medium text-text">{t(`benefits.${key}.outcome`)}</p>
+            </article>
+          ))}
+        </div>
+        <button type="button" onClick={() => ouvrirContact("hub_benefits_demo")} className="mt-7 inline-flex min-h-11 items-center gap-2 rounded border border-accent px-4 text-sm font-semibold text-accent hover:bg-accent hover:text-white">{t("conversion.primary")} <ArrowRight className="h-4 w-4" aria-hidden /></button>
+      </section>
 
       <section id="univers" className="relative z-10 scroll-mt-20 px-4 pb-20 md:px-6">
         <div className="container mb-7 flex items-end justify-between gap-6">
