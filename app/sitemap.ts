@@ -12,6 +12,7 @@ import {
 import { LANGUE_BLOG, source } from "@/lib/source";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site-url";
+import { solutionKeys, solutionPath } from "@/lib/marketing/solutions";
 
 /**
  * Le plan du site.
@@ -69,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const maintenant = new Date();
   const liste = articles();
 
-  const pagesVitrine = ["", "/universite", "/college", "/lms"];
+  const pagesVitrine = ["", "/universite", "/college", "/lms", ...solutionKeys.map(solutionPath)];
 
   const vitrine: MetadataRoute.Sitemap = routing.locales.flatMap((locale) =>
     pagesVitrine.map((chemin) => ({
