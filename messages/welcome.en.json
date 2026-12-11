@@ -9,7 +9,7 @@
     "doors": {
       "universite": {
         "tag": "Higher education",
-        "name": "University & Grandes écoles",
+        "name": "University",
         "desc": "LMD, semesters, credits, accounting and administration for higher education.",
         "cta": "Discover",
         "power": "Higher-ed command",
@@ -28,12 +28,20 @@
         "name": "Virtual classroom",
         "desc": "Online courses, assignments, assessments and learning follow-up connected to your institution.",
         "cta": "Stay informed"
+      },
+      "grande-ecole": {
+        "tag": "Higher education",
+        "name": "Higher education school",
+        "desc": "BTS, vocational programmes and LMD pathways. Cohort and results tracking.",
+        "cta": "Discover",
+        "power": "Professional education",
+        "metric": "BTS · LMD · cohorts"
       }
     },
     "selector": {
       "eyebrow": "KLASSCI universes",
       "title": "Choose your operating universe",
-      "intro": "Two business experiences, one ambition: give African institutions a platform that feels trusted from the first screen.",
+      "intro": "Pathways tailored to your institution, with a shared foundation for education teams.",
       "compatibleUniversity": "Higher education",
       "compatibleCollege": "Secondary education",
       "virtualTag": "In development",
