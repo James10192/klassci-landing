@@ -46,7 +46,12 @@ export function Footer() {
   // traduction que personne ne lit ne produit aucune erreur.
   const columns = Object.values(
     t.raw("columns") as Record<string, FooterColumn>,
-  );
+  ).map(column => ({...column, links:[...column.links]}));
+  // Dedicated school segment while preserving existing footer translations.
+  const produit = columns.find(column => column.links.some(link => link.href === "/universite"));
+  if (produit) {
+    produit.links = produit.links.flatMap(link => link.href === "/universite" ? [{...link,label:locale === "en" ? "University" : "Université"},{label:locale === "en" ? "Higher education schools" : "Grande École",href:"/grande-ecole"}] : [link]);
+  }
   const social = t.raw("social") as Record<string, string>;
 
   const onLinkClick = useCallback(() => {

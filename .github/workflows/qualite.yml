@@ -146,6 +146,9 @@ jobs:
       - name: Recette des pages solutions
         run: node scripts/verifier-solutions.mjs
 
+      - name: Recette Grande Ecole FR/EN
+        run: node scripts/verifier-grande-ecole.mjs
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -154,6 +157,7 @@ jobs:
             audit-accueil/
             audit-navigation/
             audit-solutions/
+            audit-grande-ecole/
           retention-days: 7
 
   # Séparé du portail : ce contrôle dépend du réseau et de sites tiers. Une

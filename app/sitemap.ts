@@ -70,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const maintenant = new Date();
   const liste = articles();
 
-  const pagesVitrine = ["", "/universite", "/college", "/lms", ...solutionKeys.map(solutionPath)];
+  const pagesVitrine = ["", "/universite", "/grande-ecole", "/college", "/lms", ...solutionKeys.map(solutionPath)];
 
   const vitrine: MetadataRoute.Sitemap = routing.locales.flatMap((locale) =>
     pagesVitrine.map((chemin) => ({

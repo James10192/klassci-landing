@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback } from "react";
 
@@ -82,8 +83,7 @@ export function Hero() {
             className="relative inline-flex items-center gap-2 bg-accent text-white px-5 py-2.5 rounded text-[0.875rem] font-medium border border-accent transition-all duration-200 ease-klassci hover:bg-accent-hover hover:border-accent-hover hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(4,83,203,0.25)]"
             style={{ letterSpacing: "-0.02em" }}
           >
-            <span>{t("primaryCta")}</span>
-            <span className="opacity-60 text-[0.7rem]">{t("primaryCtaSub")}</span>
+            <span>{locale === "en" ? "Request a demo" : "Demander une démonstration"}</span>
             <span
               aria-hidden
               className="absolute -inset-[3px] rounded-[6px] bg-accent opacity-0 -z-10 animate-btn-pulse"
@@ -104,6 +104,7 @@ export function Hero() {
         <p className="mt-6 text-center text-[0.78rem] font-mono uppercase tracking-[0.08em] text-text-muted">
           {t("note")}
         </p>
+        <div className="mt-5 text-center"><Link href="/grande-ecole" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">{locale === "en" ? "Running a higher education school? Explore our dedicated page" : "Vous dirigez une grande école ? Découvrez votre parcours dédié"} →</Link></div>
       </div>
 
       {/* Marquee — 9 screenshots scrolling horizontally, paused on hover */}

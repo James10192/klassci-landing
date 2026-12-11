@@ -9,7 +9,7 @@
     "doors": {
       "universite": {
         "tag": "Enseignement supérieur",
-        "name": "Université & Grandes écoles",
+        "name": "Université",
         "desc": "LMD, semestres, crédits, comptabilité. Le système complet pour le supérieur.",
         "cta": "Découvrir",
         "power": "Pilotage supérieur",
@@ -28,12 +28,20 @@
         "name": "Classe virtuelle",
         "desc": "Cours en ligne, devoirs, évaluations et suivi pédagogique connectés à votre établissement.",
         "cta": "Être informé"
+      },
+      "grande-ecole": {
+        "tag": "Enseignement supérieur",
+        "name": "Grande École",
+        "desc": "Filières BTS, formations professionnelles et cursus LMD. Suivi des promotions et résultats.",
+        "cta": "Découvrir",
+        "power": "Formation et professionnalisation",
+        "metric": "BTS · LMD · promotions"
       }
     },
     "selector": {
       "eyebrow": "Univers KLASSCI",
       "title": "Choisissez votre univers de pilotage",
-      "intro": "Deux expériences métier, une même ambition : donner aux établissements africains une plateforme qui inspire confiance dès le premier écran.",
+      "intro": "Des parcours adaptés à votre établissement, un socle commun pour les équipes éducatives.",
       "compatibleUniversity": "Enseignement supérieur",
       "compatibleCollege": "Enseignement secondaire",
       "virtualTag": "En préparation",

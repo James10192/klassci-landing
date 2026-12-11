@@ -19,12 +19,12 @@ import { track } from "@/lib/analytics/track";
 import { navigationMarketing } from "@/lib/navigation";
 import { solutionPath } from "@/lib/marketing/solutions";
 
-type DoorKey = "universite" | "college" | "lms";
+type DoorKey = "universite" | "grande-ecole" | "college" | "lms";
 type DoorIcon = typeof GraduationCap;
 
 const DOORS: Array<{
   key: DoorKey;
-  href: "/universite" | "/college" | "/lms";
+  href: "/universite" | "/grande-ecole" | "/college" | "/lms";
   Icon: DoorIcon;
   image: string;
   tone: string;
@@ -36,6 +36,14 @@ const DOORS: Array<{
     Icon: GraduationCap,
     image: "/img/dashboard/01-dashboard.png",
     tone: "from-[#0453cb]/70 to-[#0b1f45]/55",
+    accent: "#0453cb",
+  },
+  {
+    key: "grande-ecole",
+    href: "/grande-ecole",
+    Icon: GraduationCap,
+    image: "/img/dashboard/04-results.png",
+    tone: "from-[#0b1f45]/70 to-[#0453cb]/40",
     accent: "#0453cb",
   },
   {
@@ -184,11 +192,10 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
           <p className="hidden max-w-sm text-sm leading-relaxed text-text-secondary md:block">{t("selector.intro")}</p>
         </div>
 
-        <div className="mx-auto flex max-w-[118rem] flex-col gap-3 md:h-[58vh] md:min-h-[30rem] md:flex-row">
+        <div className="mx-auto grid max-w-[118rem] grid-cols-1 gap-3 lg:grid-cols-3">
           {mainDoors.map(({ key, href, Icon, image, tone, accent }) => {
             const isActive = activeDoor === key;
             const isMuted = activeDoor !== null && !isActive;
-            const panelFlex = activeDoor === null ? "1 1 0%" : isActive ? "1.46 1 0%" : "0.74 1 0%";
 
             return (
               <m.article
@@ -197,9 +204,7 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
                 onMouseLeave={() => setActiveDoor(null)}
                 onFocus={() => setActiveDoor(key)}
                 onBlur={() => setActiveDoor(null)}
-                animate={{ flex: panelFlex }}
-                transition={{ type: "spring", stiffness: 170, damping: 26 }}
-                className="group relative min-h-[28rem] overflow-hidden rounded-lg border border-border bg-[#08152d] shadow-[0_24px_75px_rgba(4,83,203,0.14)] outline-none [transform-style:preserve-3d] md:min-h-0"
+                className="group relative min-h-[28rem] overflow-hidden rounded-lg border border-border bg-[#08152d] shadow-[0_24px_75px_rgba(4,83,203,0.14)] outline-none [transform-style:preserve-3d] min-w-0"
               >
                 {/* Le parent porte deja `relative overflow-hidden` : `fill`
                     fonctionne sans changer le balisage, et l'image passe enfin
@@ -208,7 +213,7 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
                   src={image}
                   alt=""
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 100vw, 33vw"
                   quality={70}
                   className={[
                     "object-cover object-top transition duration-700",
@@ -227,11 +232,11 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
                   </span>
                 </div>
 
-                <div className="relative flex h-full min-h-[28rem] flex-col justify-end p-5 text-white md:min-h-0 md:p-7 lg:p-9">
+                <div className="relative flex h-full min-h-[28rem] flex-col justify-end p-5 text-white md:p-6">
                   <p className="mb-3 max-w-sm font-mono text-[0.72rem] uppercase tracking-[0.08em] text-white/70">
                     {t(`doors.${key}.power`)}
                   </p>
-                  <h2 className="max-w-[12ch] font-serif text-4xl font-light leading-none text-white md:text-5xl">
+                  <h2 className="max-w-[14ch] font-serif text-3xl font-light leading-tight text-white xl:text-4xl">
                     {t(`doors.${key}.name`)}
                   </h2>
                   <p className="mt-5 max-w-xl text-sm font-medium leading-relaxed text-white/90 md:text-base">
@@ -242,7 +247,7 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
                       {t(`doors.${key}.metric`)}
                     </span>
                     <span className="rounded border border-white/22 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-sm">
-                      {key === "universite" ? t("selector.compatibleUniversity") : t("selector.compatibleCollege")}
+                      {key === "college" ? t("selector.compatibleCollege") : t("selector.compatibleUniversity")}
                     </span>
                   </div>
                   <Link
