@@ -99,6 +99,7 @@ export function navigationMarketing(locale: string, contexte: LienNav[] = []): E
     groupe("solutions", "Solutions", solutionKeys.map(key => page(key, solutions[key][en ? "en" : "fr"].label, solutionPath(key)))),
     ...(contexte.length ? [groupe("sur-cette-page", en ? "On this page" : "Sur cette page", contexte)] : []),
     groupe("ressources", en ? "Resources" : "Ressources", [
+      page("diagnostic", en ? "Free digital readiness assessment" : "Diagnostic numérique gratuit", "/diagnostic"),
       { cle: "docs", libelle: en ? "Documentation" : "Documentation", href: `/${locale}/docs` },
       { cle: "blog", libelle: en ? "Guides & articles (French)" : "Guides & articles", href: "/fr/blog" },
     ]),

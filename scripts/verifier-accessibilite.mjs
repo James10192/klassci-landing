@@ -70,6 +70,8 @@ const PAGES = [
   ['/en/grande-ecole', 'Higher education schools EN'],
   ['/fr/lms','LMS FR'],
   ['/en/lms','LMS EN'],
+  ['/fr/diagnostic','Diagnostic FR'],
+  ['/en/diagnostic','Diagnostic EN'],
   ...['finance','scolarite','gouvernance'].flatMap(key=>['fr','en'].map(locale=>['/'+locale+'/solutions/'+key,locale+' '+key])),
 ];
 
