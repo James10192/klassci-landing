@@ -14,6 +14,7 @@ try{for(const locale of ["fr","en"]){for(const width of [320,390,768,1440]){
   assert.ok((await page.locator("link[rel=canonical]").getAttribute("href"))?.endsWith("/"+locale+"/diagnostic"));
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:"audit-diagnostic/"+id+"-intro.png",fullPage:true,animations:"disabled"});
+  assert.equal(await page.locator(".ph-no-capture").getByTestId("diagnostic-start").count(),1);
   await page.getByTestId("diagnostic-start").click();
   assert.ok(await page.getByTestId("diagnostic-next").isDisabled());
   await page.getByTestId("diagnostic-answer-1").check();
