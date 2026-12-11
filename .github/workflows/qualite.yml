@@ -49,6 +49,9 @@ jobs:
       - name: Calcul des outils gratuits
         run: node --experimental-strip-types scripts/verifier-outils-calcul.mjs
 
+      - name: Contrat acquisition serveur
+        run: node --experimental-strip-types scripts/verifier-acquisition.mjs
+
       - name: Amortisseur du relais
         run: node --experimental-strip-types --conditions=react-server scripts/verifier-amortisseur.mjs
 
@@ -164,6 +167,9 @@ jobs:
       - name: Recette outils gratuits FR/EN
         run: node scripts/verifier-outils.mjs
 
+      - name: Recette parcours démonstration désactivé FR/EN
+        run: node scripts/verifier-demonstration.mjs
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -176,6 +182,7 @@ jobs:
             audit-lms/
             audit-diagnostic/
             audit-outils/
+            audit-demonstration/
           retention-days: 7
 
   # Séparé du portail : ce contrôle dépend du réseau et de sites tiers. Une

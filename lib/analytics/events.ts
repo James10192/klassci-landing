@@ -43,6 +43,8 @@ export type AnalyticsEventMap = {
   diagnostic_complete: { locale: "fr" | "en" };
   diagnostic_contact_click: { locale: "fr" | "en" };
   free_tool_contact_click: { tool: "recettes" | "charge-administrative"; locale: "fr" | "en" };
+  demo_started: { locale: "fr" | "en" };
+  demo_requested: { locale: "fr" | "en" };
   feature_modal_open: {
     feature: "notes" | "finance" | "planning" | "presences" | "lmd" | "personnel" | "accessibilite";
     locale: "fr" | "en";
