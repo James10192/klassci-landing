@@ -33,6 +33,7 @@ export type AnalyticsEventMap = {
     location: CtaLocation;
     locale: "fr" | "en";
   };
+  solution_demo_click: { solution: "finance" | "scolarite" | "gouvernance"; locale: "fr" | "en" };
   feature_modal_open: {
     feature: "notes" | "finance" | "planning" | "presences" | "lmd" | "personnel" | "accessibilite";
     locale: "fr" | "en";

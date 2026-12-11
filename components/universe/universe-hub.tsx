@@ -17,6 +17,7 @@ import { SceneProduit } from "@/components/vitrine/scene-produit";
 import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/analytics/track";
 import { navigationMarketing } from "@/lib/navigation";
+import { solutionPath } from "@/lib/marketing/solutions";
 
 type DoorKey = "universite" | "college" | "lms";
 type DoorIcon = typeof GraduationCap;
@@ -167,6 +168,7 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
               <h3 className="mt-5 font-serif text-2xl font-light leading-tight">{t(`benefits.${key}.title`)}</h3>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-text-secondary">{t(`benefits.${key}.description`)}</p>
               <p className="mt-5 border-t border-border pt-4 text-sm font-medium text-text">{t(`benefits.${key}.outcome`)}</p>
+              <Link href={solutionPath(key === "academic" ? "scolarite" : key === "governance" ? "gouvernance" : "finance")} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">{locale === "en" ? "Explore this solution" : "Découvrir cette solution"} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
             </article>
           ))}
         </div>

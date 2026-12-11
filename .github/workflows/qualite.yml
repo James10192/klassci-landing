@@ -143,6 +143,9 @@ jobs:
       - name: Navigation marketing commune FR/EN
         run: node scripts/verifier-navigation-marketing.mjs
 
+      - name: Recette des pages solutions
+        run: node scripts/verifier-solutions.mjs
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -150,6 +153,7 @@ jobs:
           path: |
             audit-accueil/
             audit-navigation/
+            audit-solutions/
           retention-days: 7
 
   # Séparé du portail : ce contrôle dépend du réseau et de sites tiers. Une
