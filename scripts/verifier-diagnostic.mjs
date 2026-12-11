@@ -24,7 +24,7 @@ try{for(const locale of ["fr","en"]){for(const width of [320,390,768,1440]){
   assert.ok(await page.getByTestId("diagnostic-answer-1").isChecked());
   await page.getByTestId("diagnostic-answer-0").check();
   await page.getByTestId("diagnostic-next").click();
-  for(let i=1;i<12;i++){await page.getByTestId("diagnostic-answer-0").check();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" question "+i+" overflow");if(i===3)await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));await page.screenshot({path:"audit-diagnostic/"+id+"-question.png",fullPage:true,animations:"disabled"});await page.getByTestId("diagnostic-next").click();}
+  for(let i=1;i<12;i++){await page.getByTestId("diagnostic-answer-0").check();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" question "+i+" overflow");if(i===3){await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));await page.screenshot({path:"audit-diagnostic/"+id+"-question.png",fullPage:true,animations:"disabled"});}await page.getByTestId("diagnostic-next").click();}
   assert.equal(await page.getByTestId("diagnostic-score").innerText(),"0/100");
   assert.equal(await page.getByTestId("diagnostic-priorities").locator("article").count(),3);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
