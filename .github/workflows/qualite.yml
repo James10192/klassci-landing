@@ -137,6 +137,16 @@ jobs:
       - name: La navigation se comporte-t-elle comme prevu ?
         run: node scripts/verifier-navigation.mjs
 
+      - name: Parcours commerciaux accueil FR/EN et captures
+        run: node scripts/verifier-accueil-commercial.mjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accueil-commercial
+          path: audit-accueil/
+          retention-days: 7
+
   # Séparé du portail : ce contrôle dépend du réseau et de sites tiers. Une
   # panne chez le CAMES ou un pare-feu qui refuse un centre de données ne doit
   # pas empêcher un déploiement. Il tourne donc seul, chaque lundi, et son

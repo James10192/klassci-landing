@@ -15,6 +15,8 @@ export type CtaLocation =
   | "nav_inscription"
   | "hub_inscription"
   | "hub_nav_contact"
+  | "hub_hero_demo"
+  | "hub_benefits_demo"
   | "hero_primary"
   | "hero_secondary"
   | "letter"
