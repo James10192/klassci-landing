@@ -19,6 +19,16 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ### Improved
 
+- **Choose the right enrolment for an attendance letter.** Check the year, class and validation status before requesting approval. The preview and download use the same enrolment. A completed year with missing evidence is flagged for review. School certificates list years in chronological order.
+
+  **Demonstration data from automated browser tests.**
+
+  <AvantApres avant="/img/changelog/2026-12/attestation-telephone-avant-ci-ceb6726.webp" apres="/img/changelog/2026-12/attestation-telephone-apres-ci-9c28972.webp" alt="Selecting an enrolment on a phone" legende="Selecting an enrolment on a phone." libelleAvant="Before" libelleApres="After" />
+
+  <AvantApres avant="/img/changelog/2026-12/attestation-bureau-avant-ci-ceb6726.webp" apres="/img/changelog/2026-12/attestation-bureau-apres-ci-9c28972.webp" alt="Reviewing attendance records on a computer" legende="Reviewing attendance records on a computer." libelleAvant="Before" libelleApres="After" />
+
+- **Working year.** The institution’s configured year takes priority, even after classes end. Without one, only a single open period covering today can be suggested.
+
 - **Student records: quick editing without leaving the list** — use the same fields as the full record, view enrolment history and edit enrolments in a single window. Unsaved changes are flagged before switching forms. Parent search covers the entire directory. Personal information is arranged to fit the screen; drop-downs in dialogs support accent-insensitive search, and enrolment history is presented as readable cards. The student number has room to remain readable; level, programme and class choices follow the BTS or LMD cascade. Lists avoid duplicate display values, indicate when no results match and remain keyboard-accessible. Save and remove-parent actions are better arranged on mobile.
 - **Enrol and re-enrol on a phone** — class selection shows cards with available places, transfer confirmation opens in a bottom sheet, and duplicate checks, exports and bulk re-enrolment use space adapted to the phone. On phones and tablets, class cards show available places, and full classes cannot be selected. On desktop, the class table remains available. Class search also works without accents; transfer choices and potential duplicate matches are easier to read.
 
