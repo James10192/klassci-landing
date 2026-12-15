@@ -19,6 +19,60 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ### Improved
 
+- **Payments from an enrolment record.** The confirmation shows the payment reference and status. If the connection drops, check the payment history before entering the payment again. Correct invalid fields and resubmit without leaving the record.
+
+- **New enrolments.** The form blocks repeat submissions while processing. The server recognises a previously saved request.
+
+- **Class lists.** PDF lists use landscape A4. Excel workbooks show the enrolment date recorded on file. Full class lists use the city and municipality of residence and the personal email entered at enrolment. Missing contact details are clearly marked rather than substituted with the login email address.
+
+- Re-enrolment records without an average now open in the list. Missing averages are labelled as unavailable, while recorded zeros remain numeric.
+
+  <AvantApres avant="/img/changelog/2026-12/avant-resultat-390.webp" apres="/img/changelog/2026-12/apres-resultat-390.webp" alt="Re-enrolment on mobile using test data" legende="Re-enrolment on mobile using test data." libelleAvant="Before" libelleApres="After" />
+
+  <AvantApres avant="/img/changelog/2026-12/avant-resultat-1440.webp" apres="/img/changelog/2026-12/apres-resultat-1440.webp" alt="Re-enrolment on desktop using test data" legende="Re-enrolment on desktop using test data." libelleAvant="Before" libelleApres="After" />
+
+- **Fees and class lists.** Missing fee subscriptions are flagged. Refresh fees in place, preview the PDF and export classes with the current filters.
+
+- **Corrections to completed enrolments.** Authorised staff can correct completed enrolments without reopening them. The grade sheet starts with four columns even when there are no assessments.
+
+- **Expected fees.** Class, category and enrolment totals include active subscriptions. Records with no amount due no longer inflate the count of students up to date. Missing compulsory fees are flagged separately.
+
+- **School documents.** Attendance letters use the past tense once the academic year ends. Check the place of issue, the photo or avatar and any provisional status in the PDF. Preparation and printing require separate permissions. For both school and attendance certificates, check the enrolment record, then preview or download the PDF according to your permissions. Missing validation or authorisation is explained before issuance. The dialog and loading state adapt to the screen.
+
+  *Automated browser tests on the same fictional student record before and after the change. These illustrations are not from a live institution.*
+
+  <AvantApres avant="/img/changelog/2026-12/documents-bureau-avant-ci-675a8c3.webp" apres="/img/changelog/2026-12/documents-bureau-apres-ci-8f7a099.webp" alt="Checking the record on desktop" legende="The reason for the block and document actions are explicit." libelleAvant="Before" libelleApres="After" />
+
+  <AvantApres avant="/img/changelog/2026-12/documents-telephone-avant-ci-675a8c3.webp" apres="/img/changelog/2026-12/documents-telephone-apres-ci-8f7a099.webp" alt="Checking the record on mobile" legende="The dialog keeps its margins and actions remain accessible." libelleAvant="Before" libelleApres="After" />
+
+  ![Attendance certificate ready to preview or download — demonstration](/img/changelog/2026-12/documents-bureau-pret-apres-ci-8f7a099.webp)
+
+  ![Document preparation loading state — demonstration](/img/changelog/2026-12/documents-bureau-chargement-apres-ci-8f7a099.webp)
+
+- **LMD adjustments.** Concurrent changes are checked in sequence. Conflicting periods are flagged and a failed recalculation rolls back removal of the average. Credits follow the applicable compensation rule.
+
+- **Assessments and timetables.** Linked marks are checked when an assessment is moved, changed or deleted. Outdated proposals are rejected.
+
+- **Entering and importing marks.** Individual, bulk and imported marks are checked against the enrolment and period before saving. Concurrent edits are taken into account.
+
+- **Access and recalculation.** Staff can access grade tracking directly. Viewing grade progress and forcing recalculation are separate actions. Removing averages without marks protects published or signed reports.
+
+- **Attendance by semester.** Hours follow the session’s semester. Merged attendance replaces the initial roll call and manual corrections take precedence.
+
+- **LMD reports.** Select an approved reference for one report or a batch. The selection is retained on retry and incompatible cohorts are rejected.
+
+- **Board checks.** The board checks the records underlying marks, averages and credits. Changes may require a fresh review.
+
+- **Annual board decisions.** The board reviews both semesters, identifies missing reports and renews outdated votes. Corrections preserve the previous minutes and update the affected reports.
+
+- **References and minutes.** Authorised staff can review references and approvals. Minutes distinguish recorded rules from settings observed at issue time.
+
+- **BTS averages.** Entered zeros remain visible. Bulk editing preserves existing weights. Duplicates, ambiguous periods and missing weights are flagged.
+
+- **Academic record review.** Review semester, annual and decision averages separately with their sources. Missing marks are distinct from zeros. Conflicts remain flagged when a student returns to class.
+
+- **Bulk re-enrolment.** Track records by class and semester without displaying individual marks. Institutional rules and reasons for exceptions remain available for review.
+
 - **Choose the right enrolment for an attendance letter.** Check the year, class and validation status before requesting approval. The preview and download use the same enrolment. A completed year with missing evidence is flagged for review. School certificates list years in chronological order.
 
   **Demonstration data from automated browser tests.**
