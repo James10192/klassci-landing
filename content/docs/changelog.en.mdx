@@ -17,7 +17,39 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.
   This release is being rolled out progressively. Availability depends on the version installed at each institution. Illustrations will be supplemented with acceptance-test screenshots.
 </Callout>
 
+### Added
+
+- **LMD diplomas and examination boards.** From a student’s record, find requests, prepare board minutes or enter a historical decision. The register flags discrepancies between student details, the approved identity and the minutes. Students can track requests and download originals with a verification QR code.
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-registre-avant.webp" apres="/img/changelog/2026-12/dec19-registre-apres.webp" alt="Diploma register" legende="Requests, templates and batch issuance are grouped at the top of the register. Fictional CI test data." libelleAvant="Before" libelleApres="After" />
+
+- **Two certificate templates.** In the LMD register, prepare a degree certificate and a certificate of authenticity. Use your institution’s name, logo, subtitle and colours. Adjust wording, section order, borders, watermark, signature and the position of the visible electronic seal (CEV). Preview certificate and board minutes PDFs on screen. The QR verification page uses your institution’s branding.
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-modeles-avant.webp" apres="/img/changelog/2026-12/dec19-modeles-apres.webp" alt="LMD document templates" legende="A guide walks staff through LMD template setup. Fictional CI test data." libelleAvant="Before" libelleApres="After" />
+
+- **Diploma approval.** A second person checks each record by default. In general settings, administrators can let authorised staff confirm their own entries or enable automatic approval of complete records entered by authorised staff. The history shows how each decision was approved. Reopen the issued PDF from the student’s record.
+
 ### Improved
+
+- **Start-of-year and annual reports.** At the start of the year, filter classes to compare enrolments, teachers and timetables. The annual report reconciles headcounts and groups results with entries that need checking. Both PDFs use the institution’s letterhead.
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-annuel-avant.webp" apres="/img/changelog/2026-12/dec19-annuel-apres.webp" alt="Annual report" legende="The report brings enrolment and assessment counts together for the selected year. Fictional CI test data." libelleAvant="Before" libelleApres="After" />
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-rentree-avant.webp" apres="/img/changelog/2026-12/dec19-rentree-apres.webp" alt="Start-of-year report" legende="The report separates completed enrolments from classes awaiting scheduling. Fictional CI test data." libelleAvant="Before" libelleApres="After" />
+
+- **End-of-semester report.** Choose a semester to identify classes that need follow-up. Filter subjects by class, entry status, average or absence. Review past assessments, missing marks, averages out of 20, the distribution of marks and the share reaching 10/20. Headcounts appear at the top of the report to leave more room for items that need attention. Annual figures appear separately. The PDF uses the school’s letterhead and long subject lists remain readable on phones and in print. Existing links still work.
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-semestre-avant.webp" apres="/img/changelog/2026-12/dec19-semestre-apres.webp" alt="End-of-semester report" legende="Filter by semester to find assessments with missing marks. Fictional CI test data." libelleAvant="Before" libelleApres="After" />
+
+- **Timetables and sessions.** Select the year and search by class, level or programme. The LMD timetable shows subjects for the semester and lets you track hours from a session. The list distinguishes filtered sessions from school-wide conflicts. Active timetables also show their effective dates.
+
+- **Classes, marks and report cards.** Summary cards show the selected year. Headcounts and results default to approved enrolments, with other statuses available on request. Where no report card exists, the assessment average is marked as provisional. Decisions without results remain flagged for review. Students can view their published report cards.
+
+- **Excel marks.** When an older sheet contains a single average out of 20, the import suggests an assessment called “Moyenne transmise”. The preview flags duplicates. A duplicate or a mark that conflicts with an existing one blocks the entire file. Matching marks stay unchanged.
+
+- **Enrolments and fees.** On phones, the six filters appear in two columns. The register retains filters when you switch years or academic systems. Staff can review applicable fees and balances by subscription. A missing fee schedule is flagged during enrolment. Re-enrolment distinguishes an unavailable balance from a settled account.
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-inscriptions-avant.webp" apres="/img/changelog/2026-12/dec19-inscriptions-apres.webp" alt="Mobile enrolment" legende="All six filters fit into two columns on mobile. Fictional CI test data." libelleAvant="Before" libelleApres="After" />
 
 - **Payments from an enrolment record.** The confirmation shows the payment reference and status. If the connection drops, check the payment history before entering the payment again. Correct invalid fields and resubmit without leaving the record.
 
@@ -122,6 +154,12 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.
 - **Admissions and optional fees** — available payment methods follow staff permissions; optional fees retain their reason and receipt number. The admissions queue supports filters without full-page reloads and a Load more button.
 
 ### Fixed
+
+- **Diploma requests and issuance.** Correcting a student ID preserves the student’s requests and staff replies. Duplicates are flagged. Two staff members can issue first certificates for different records at the same time.
+
+- **Availability and late arrivals.** Teacher availability reflects the selected time slot regardless of school opening hours. Attendance reports group both legacy late-arrival codes together and new late arrivals can be recorded without changing past entries.
+
+- **Mark entry.** Mark entry assignments reflect the selected year. Summary cards exclude inactive assignments without assessments. Mark thresholds respect decimal grading scales.
 
 - **Editing an enrolment** — when the placement status or remarks are not submitted, their existing values are preserved.
 
