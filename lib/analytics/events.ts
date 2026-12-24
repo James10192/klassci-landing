@@ -15,6 +15,9 @@ export type CtaLocation =
   | "nav_inscription"
   | "hub_inscription"
   | "hub_nav_contact"
+  | "hub_hero_demo"
+  | "hub_benefits_demo"
+  | "grande_ecole_demo"
   | "hero_primary"
   | "hero_secondary"
   | "letter"
@@ -31,6 +34,17 @@ export type AnalyticsEventMap = {
     location: CtaLocation;
     locale: "fr" | "en";
   };
+  solution_demo_click: { solution: "finance" | "scolarite" | "gouvernance"; locale: "fr" | "en" };
+  lms_profile_select: { role: "etablissement" | "centre" | "formateur" | "apprenant"; locale: "fr" | "en" };
+  lms_interest_click: { role: "etablissement" | "centre" | "formateur" | "apprenant"; locale: "fr" | "en" };
+  lms_preview_start: { locale: "fr" | "en" };
+  lms_preview_complete: { locale: "fr" | "en" };
+  diagnostic_start: { locale: "fr" | "en" };
+  diagnostic_complete: { locale: "fr" | "en" };
+  diagnostic_contact_click: { locale: "fr" | "en" };
+  free_tool_contact_click: { tool: "recettes" | "charge-administrative"; locale: "fr" | "en" };
+  demo_started: { locale: "fr" | "en" };
+  demo_requested: { locale: "fr" | "en" };
   feature_modal_open: {
     feature: "notes" | "finance" | "planning" | "presences" | "lmd" | "personnel" | "accessibilite";
     locale: "fr" | "en";

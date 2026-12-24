@@ -43,6 +43,18 @@ jobs:
       - name: Typage
         run: pnpm tsc
 
+      - name: Calcul diagnostic numérique
+        run: node --experimental-strip-types scripts/verifier-diagnostic-calcul.mjs
+
+      - name: Calcul des outils gratuits
+        run: node --experimental-strip-types scripts/verifier-outils-calcul.mjs
+
+      - name: Lien public de réservation
+        run: node --experimental-strip-types scripts/verifier-demo-booking.mjs
+
+      - name: Contrat acquisition serveur
+        run: node --experimental-strip-types scripts/verifier-acquisition.mjs
+
       - name: Amortisseur du relais
         run: node --experimental-strip-types --conditions=react-server scripts/verifier-amortisseur.mjs
 
@@ -136,6 +148,54 @@ jobs:
 
       - name: La navigation se comporte-t-elle comme prevu ?
         run: node scripts/verifier-navigation.mjs
+
+      - name: Parcours commerciaux accueil FR/EN et captures
+        run: node scripts/verifier-accueil-commercial.mjs
+
+      - name: Navigation marketing commune FR/EN
+        run: node scripts/verifier-navigation-marketing.mjs
+
+      - name: Recette des pages solutions
+        run: node scripts/verifier-solutions.mjs
+
+      - name: Recette Grande Ecole FR/EN
+        run: node scripts/verifier-grande-ecole.mjs
+
+      - name: Recette LMS interactive FR/EN
+        run: node scripts/verifier-lms-marketing.mjs
+
+      - name: Recette diagnostic numérique FR/EN
+        run: node scripts/verifier-diagnostic.mjs
+
+      - name: Recette outils gratuits FR/EN
+        run: node scripts/verifier-outils.mjs
+
+      - name: Recette parcours démonstration désactivé FR/EN
+        run: node scripts/verifier-demonstration.mjs
+
+      - name: Réservation Google activée (redirection sans demande réelle)
+        run: |
+          DEMO_BOOKING_URL=https://calendar.app.google/KLASSCI_TEST_ONLY pnpm start -p 3101 &
+          for i in $(seq 1 40); do
+            curl -s -o /dev/null http://127.0.0.1:3101/fr && break
+            sleep 2
+          done
+          SITE_URL=http://127.0.0.1:3101 node scripts/verifier-demo-booking-live.mjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accueil-commercial
+          path: |
+            audit-accueil/
+            audit-navigation/
+            audit-solutions/
+            audit-grande-ecole/
+            audit-lms/
+            audit-diagnostic/
+            audit-outils/
+            audit-demonstration/
+          retention-days: 7
 
   # Séparé du portail : ce contrôle dépend du réseau et de sites tiers. Une
   # panne chez le CAMES ou un pare-feu qui refuse un centre de données ne doit

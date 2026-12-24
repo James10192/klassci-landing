@@ -32,7 +32,7 @@ export function LetterCta() {
         </p>
 
         <a
-          href="#contact"
+          href={`/${locale}/demonstration`}
           onClick={onCtaClick}
           className={[
             "inline-flex items-center justify-center gap-2",

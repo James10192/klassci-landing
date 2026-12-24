@@ -20,7 +20,7 @@ import { SdgImpactGrid } from "@/components/universe/sdg-impact-grid";
 import { Link } from "@/i18n/navigation";
 import type { CollegePlanKey } from "@/lib/college-pricing";
 import Image from "next/image";
-import { groupeEntreprise } from "@/lib/navigation";
+import { navigationMarketing } from "@/lib/navigation";
 
 interface RoleItem {
   title: string;
@@ -87,7 +87,6 @@ function CollegeLogo({
 
 export function CollegeLanding() {
   const t = useTranslations("college");
-  const nav = useTranslations("nav");
   const locale = useLocale() as "fr" | "en";
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quotePlan, setQuotePlan] = useState<CollegePlanKey | null>(null);
@@ -96,7 +95,6 @@ export function CollegeLanding() {
   const modules = t.raw("modules.items") as ModuleItem[];
   const shots = t.raw("showcase.items") as ShotItem[];
   const sdgs = t.raw("impact.items") as SdgItem[];
-  const homeHref = `/${locale}`;
   const docsHref = `/${locale}/docs/college`;
   const openQuote = useCallback((plan: CollegePlanKey | null, studentCount: number) => {
     setQuotePlan(plan);
@@ -114,14 +112,13 @@ export function CollegeLanding() {
             </Link>
           }
           libelles={{ ouvrirMenu: t("nav.menuOpen"), fermerMenu: t("nav.menuClose") }}
-          liens={[
-            { cle: "home", libelle: t("nav.home"), href: homeHref },
+          seuilLiens="xl"
+          liens={navigationMarketing(locale, [
             { cle: "features", libelle: t("nav.features"), href: "#fonctionnalites" },
             { cle: "interfaces", libelle: t("nav.interfaces"), href: "#interfaces" },
             { cle: "quote", libelle: t("nav.quote"), href: "#tarifs" },
             { cle: "docs", libelle: t("nav.docs"), href: docsHref, icone: BookOpen, iconeDansLaBarre: true },
-            groupeEntreprise(locale, nav("entreprise")),
-          ]}
+          ])}
           action={({ fermerMenu, contexte }) => (
             <button
               type="button"
@@ -131,11 +128,11 @@ export function CollegeLanding() {
               }}
               className={
                 contexte === "barre"
-                  ? "hidden min-h-11 items-center rounded border border-accent bg-accent px-3.5 text-[0.875rem] font-medium text-white transition-colors hover:bg-accent-hover sm:inline-flex"
+                  ? "inline-flex min-h-11 items-center rounded border border-accent bg-accent px-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
                   : "min-h-11 font-serif text-[1.75rem] font-light text-accent"
               }
             >
-              {t("nav.contact")}
+              {locale === "en" ? "Quote" : "Devis"}
             </button>
           )}
         />
@@ -176,7 +173,7 @@ export function CollegeLanding() {
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
                 {t("hero.subtitle")}
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
                 <button
                   type="button"
                   onClick={() => openQuote(null, 600)}
@@ -185,6 +182,9 @@ export function CollegeLanding() {
                   {t("hero.primaryCta")}
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </button>
+                <a href={`/${locale}/demonstration`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-accent bg-bg-card px-5 text-sm font-semibold text-accent hover:underline">
+                  {locale === "en" ? "Book a demonstration" : "Réserver une démonstration"}
+                </a>
                 <a
                   href="#interfaces"
                   className="inline-flex min-h-11 items-center justify-center rounded border border-border bg-bg-card px-5 text-sm font-medium text-text hover:border-border-strong"

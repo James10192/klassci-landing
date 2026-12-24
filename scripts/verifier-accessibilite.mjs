@@ -66,6 +66,16 @@ const PAGES = [
   ['/fr/confidentialite', 'la politique de confidentialité'],
   ['/fr/securite', 'la page Sécurité'],
   ['/en', 'the English home page'],
+  ['/fr/grande-ecole', 'Grande École FR'],
+  ['/en/grande-ecole', 'Higher education schools EN'],
+  ['/fr/lms','LMS FR'],
+  ['/en/lms','LMS EN'],
+  ['/fr/diagnostic','Diagnostic FR'],
+  ['/en/diagnostic','Diagnostic EN'],
+  ['/fr/demonstration','Démonstration FR'],
+  ['/en/demonstration','Demonstration EN'],
+  ...['recettes','charge-administrative'].flatMap(key=>['fr','en'].map(locale=>['/'+locale+'/outils/'+key,locale+' '+key])),
+  ...['finance','scolarite','gouvernance'].flatMap(key=>['fr','en'].map(locale=>['/'+locale+'/solutions/'+key,locale+' '+key])),
 ];
 
 /**
