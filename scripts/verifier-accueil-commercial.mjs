@@ -14,6 +14,11 @@ try {
     assert.equal(response.status(),200);
     const hero=page.getByTestId("home-demo");
     await hero.waitFor({state:"visible"});
+    await page.getByTestId("problem-bento").locator("img").evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+    assert.equal(await page.locator("h1").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)","hero headline remains legible on navy");
+    assert.equal(await page.getByTestId("problem-bento").locator("img").count(),4);
+    assert.ok(await page.getByTestId("problem-bento").locator("img").evaluateAll(images=>images.every(img=>img.naturalWidth>0)),"all hero context photos loaded");
+    assert.ok((await page.getByTestId("home-scene-finance").boundingBox()).height>=140,"hero tiles retain useful image area");
     await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-hero.png",animations:"disabled"});
     assert.equal(await page.locator("h1").count(),1);
     assert.ok(await page.locator("#benefices-kl").count());

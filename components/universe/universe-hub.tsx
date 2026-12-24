@@ -67,12 +67,12 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
         action={({fermerMenu,contexte})=><a href={demo} onClick={()=>{fermerMenu();trackDemo("hub_nav_contact")}}
           className={contexte==="barre"?"inline-flex min-h-11 items-center whitespace-nowrap rounded border border-accent bg-accent px-3 text-sm font-medium text-white hover:bg-accent-hover":"min-h-11 font-serif text-[1.75rem] font-light text-accent"}>{t("conversion.nav")}</a>}/>
 
-      <section className="relative isolate overflow-hidden bg-[#08152d] pt-24 text-white">
+      <section className="relative isolate overflow-hidden bg-[#08152d] pt-16 text-white lg:pt-24">
         <HeroAtmosphere/>
-        <div className={wide+" relative grid min-h-[calc(88svh-6rem)] items-center gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-16"}>
+        <div className={wide+" relative grid min-h-[calc(88svh-6rem)] items-center gap-8 py-12 md:py-16 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-16"}>
           <Reveal className="min-w-0">
             <p className="mb-5 font-mono text-xs uppercase tracking-[0.13em] text-[#b5d2ff]">{s.kicker}</p>
-            <h1 className="max-w-[18ch] font-serif text-[clamp(2.55rem,4.7vw,4.75rem)] font-light leading-[1.02] tracking-tight [overflow-wrap:anywhere]">{s.title}</h1>
+            <h1 className="max-w-[18ch] font-serif text-[clamp(2.55rem,4.7vw,4.75rem)] font-light leading-[1.02] tracking-tight text-white [overflow-wrap:anywhere]" style={{color:"#fff"}}>{s.title}</h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 md:text-lg">{s.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={demo} data-testid="home-demo" onClick={()=>trackDemo("hub_hero_demo")} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#08152d] hover:bg-blue-100">{s.demo}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
@@ -89,7 +89,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
                 return <button type="button" data-testid={`home-scene-${key}`} data-featured={expanded?"true":"false"} aria-pressed={selected===key} onClick={()=>{setSelected(key);track("home_situation_select",{situation:key,locale});}}
                   className={"group relative isolate flex h-full w-full min-w-0 flex-col justify-end overflow-hidden rounded-2xl border-2 p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:p-4 "+(selected===key?"border-white":"border-white/20 hover:border-white/80")}>
                   <m.span className="absolute inset-0 -z-10 block bg-[#142d58]" aria-hidden initial={false} animate={{scale:expanded?1:1.05}} transition={{duration:.36}}>
-                    <Image src={visual.photo} alt="" fill sizes="(max-width:1023px) 48vw, 35vw" quality={75} priority={i===0}
+                    <Image src={visual.photo} alt="" fill sizes="(max-width:1023px) 48vw, 35vw" quality={75} priority={i===0} loading={i===0?undefined:"eager"}
                       style={{objectPosition:visual.position}} className="object-cover"/>
                   </m.span>
                   <span aria-hidden className="absolute inset-0 -z-[5] bg-gradient-to-t from-[#08152d] via-[#08152d]/40 to-transparent"/>
