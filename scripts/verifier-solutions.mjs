@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {mkdir} from "node:fs/promises";
 const site=process.env.SITE_URL||"http://127.0.0.1:3100";
 await mkdir("audit-solutions",{recursive:true});
-const browser=await chromium.launch({args:["--no-sandbox"]});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:["--no-sandbox"]});
 try{
  for(const locale of ["fr","en"]){
   for(const key of ["finance","scolarite","gouvernance"]){
@@ -22,10 +22,7 @@ try{
      await page.getByTestId("solution-hero-image").waitFor({state:"visible"});
      await page.waitForFunction(()=>{const img=document.querySelector("[data-testid=solution-hero-image]");return img?.complete && img.naturalWidth>0});
      await page.evaluate(()=>document.fonts.ready);
-     await page.getByTestId("solution-demo").click();
-     await page.locator("dialog[open]").waitFor({state:"visible"});
-     await page.keyboard.press("Escape");
-     await page.locator("dialog[open]").waitFor({state:"hidden"});
+     assert.equal(await page.getByTestId("solution-demo").getAttribute("href"),"/"+locale+"/demonstration");
      assert.equal(errors.length,0,errors.join("; "));
      await page.screenshot({path:"audit-solutions/"+id+".png",fullPage:true,animations:"disabled"});
      console.log("PASS",id);

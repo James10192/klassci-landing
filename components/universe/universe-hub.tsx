@@ -8,12 +8,12 @@ import Laptop from "lucide-react/dist/esm/icons/laptop";
 import School from "lucide-react/dist/esm/icons/school";
 import { m } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 import { Logo } from "@/components/ui/logo";
 import { SiteNav } from "@/components/sections/site-nav";
-import { UniverseContactDialog } from "@/components/universe/universe-contact-dialog";
-import { SceneProduit } from "@/components/vitrine/scene-produit";
+import { HeroBento } from "@/components/universe/hero-bento";
+import { demoPath } from "@/lib/marketing/demo-booking";
 import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/analytics/track";
 import { navigationMarketing } from "@/lib/navigation";
@@ -73,14 +73,11 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
   const t = useTranslations("welcome");
   const nav = useTranslations("nav");
   const locale = useLocale() as "fr" | "en";
-  const [contactOpen, setContactOpen] = useState(false);
   const [activeDoor, setActiveDoor] = useState<DoorKey | null>(null);
   const mainDoors = DOORS.filter((door) => door.key !== "lms");
   const virtualDoor = DOORS.find((door) => door.key === "lms");
-  const ouvrirContact = useCallback((location: "hub_nav_contact" | "hub_hero_demo" | "hub_benefits_demo" = "hub_nav_contact") => {
-    setContactOpen(true);
-    track("cta_click", { location, locale });
-  }, [locale]);
+  const demo = demoPath(locale);
+  const trackDemo = (location: "hub_nav_contact" | "hub_hero_demo" | "hub_benefits_demo") => track("cta_click", { location, locale });
 
   return (
     <main className="min-h-screen overflow-hidden scroll-smooth bg-bg text-text">
@@ -90,11 +87,11 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
         seuilLiens="xl"
         liens={navigationMarketing(locale)}
         action={({ fermerMenu, contexte }) => (
-          <button
-            type="button"
+          <a
+            href={demo}
             onClick={() => {
               fermerMenu();
-              ouvrirContact();
+              trackDemo("hub_nav_contact");
             }}
             className={
               contexte === "barre"
@@ -103,11 +100,10 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
             }
           >
             {t("conversion.nav")}
-          </button>
+          </a>
         )}
       />
 
-      <UniverseContactDialog open={contactOpen} onClose={() => setContactOpen(false)} />
 
       <section className="relative flex items-center pt-20 lg:min-h-[78vh]">
         <div className="absolute inset-0 opacity-70" aria-hidden>
@@ -130,9 +126,9 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
               {t("footNote")}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <button type="button" data-testid="home-demo" onClick={() => ouvrirContact("hub_hero_demo")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-accent px-5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">
+              <a href={demo} data-testid="home-demo" onClick={() => trackDemo("hub_hero_demo")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-accent px-5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">
                 {t("conversion.primary")} <ArrowRight className="h-4 w-4" aria-hidden />
-              </button>
+              </a>
               <a href="#univers" className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-border-strong bg-bg-card px-5 text-sm font-semibold text-text hover:border-accent">
                 {t("conversion.explore")} <ChevronDown className="h-4 w-4" aria-hidden />
               </a>
@@ -151,13 +147,12 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
             </div>
           </div>
 
-          <SceneProduit
-            etiquettes={{
-              pilotage: t("demo.pilotage"),
-              caisse: t("demo.caisse"),
-              mobile: t("demo.mobile"),
-            }}
-          />
+          <HeroBento label={t("selector.eyebrow")} conceptLabel={locale === "fr" ? "Aperçu conceptuel" : "Concept preview"}
+            cards={DOORS.map(({key,href,image}) => ({
+              key, href: `/${locale}${href}`, image, label: t(`doors.${key}.name`),
+              detail: key === "lms" ? t("doors.lms.tag") : t(`doors.${key}.metric`),
+              conceptual: key === "lms",
+            }))} />
         </div>
       </section>
 
@@ -180,12 +175,12 @@ export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?:
             </article>
           ))}
         </div>
-        <button type="button" onClick={() => ouvrirContact("hub_benefits_demo")} className="mt-7 inline-flex min-h-11 items-center gap-2 rounded border border-accent px-4 text-sm font-semibold text-accent hover:bg-accent hover:text-white">{t("conversion.primary")} <ArrowRight className="h-4 w-4" aria-hidden /></button>
+        <a href={demo} onClick={() => trackDemo("hub_benefits_demo")} className="mt-7 inline-flex min-h-11 items-center gap-2 rounded border border-accent px-4 text-sm font-semibold text-accent hover:bg-accent hover:text-white">{t("conversion.primary")} <ArrowRight className="h-4 w-4" aria-hidden /></a>
       </section>
 
       <section className="container pb-12"><div className="grid gap-5 rounded-xl border border-border bg-bg-card p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8"><div><p className="font-mono text-xs uppercase tracking-wider text-accent">{locale==="fr"?"Outil gratuit":"Free tool"}</p><h2 className="mt-3 font-serif text-2xl font-light md:text-3xl">{locale==="fr"?"Où en êtes-vous dans votre transformation numérique ?":"How far along is your digital transformation?"}</h2><p className="mt-3 text-sm text-text-secondary">{locale==="fr"?"12 questions, six dimensions et des recommandations immédiates, sans inscription.":"12 questions, six dimensions and immediate recommendations, no registration."}</p></div><Link href="/diagnostic" className="inline-flex min-h-11 items-center gap-2 rounded bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover">{locale==="fr"?"Faire le diagnostic":"Start assessment"}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></Link></div></section>
       <section className="container pb-12"><h2 className="font-serif text-2xl font-light md:text-3xl">{locale==="fr"?"Calculez avec vos propres hypothèses":"Calculate with your own assumptions"}</h2><div className="mt-4 grid gap-3 md:grid-cols-2"><a href={`/${locale}/outils/recettes`} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-5 text-sm font-semibold text-accent hover:underline">{locale==="fr"?"Simulateur de recettes scolaires":"School fee collection simulator"}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a><a href={`/${locale}/outils/charge-administrative`} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-5 text-sm font-semibold text-accent hover:underline">{locale==="fr"?"Estimateur de charge administrative":"Administrative workload estimator"}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a></div></section>
-      <section className="container pb-12"><div className="rounded-xl border border-border bg-bg-card p-6 md:p-8"><h2 className="font-serif text-2xl font-light">{locale==="fr"?"Préparez votre démonstration":"Prepare your demonstration"}</h2><p className="mt-3 text-sm text-text-secondary">{locale==="fr"?"Présentez votre établissement et vos besoins à notre équipe.":"Tell our team about your institution and needs."}</p><a href={`/${locale}/demonstration`} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded bg-accent px-4 py-2 text-sm font-semibold text-white">{locale==="fr"?"Découvrir le parcours de démonstration":"Explore the demonstration pathway"}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a></div></section>
+      <section className="container pb-12"><div className="rounded-xl border border-border bg-bg-card p-6 md:p-8"><h2 className="font-serif text-2xl font-light">{locale==="fr"?"Préparez votre démonstration":"Prepare your demonstration"}</h2><p className="mt-3 text-sm text-text-secondary">{locale==="fr"?"Échangez avec notre équipe en ligne, sans questionnaire préalable.":"Meet our team online, without a preliminary questionnaire."}</p><a href={`/${locale}/demonstration`} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded bg-accent px-4 py-2 text-sm font-semibold text-white">{locale==="fr"?"Réserver une démonstration":"Book a demonstration"}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a></div></section>
       <section id="univers" className="relative z-10 scroll-mt-20 px-4 pb-20 md:px-6">
         <div className="container mb-7 flex items-end justify-between gap-6">
           <div>

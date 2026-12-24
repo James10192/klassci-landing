@@ -49,6 +49,9 @@ jobs:
       - name: Calcul des outils gratuits
         run: node --experimental-strip-types scripts/verifier-outils-calcul.mjs
 
+      - name: Lien public de réservation
+        run: node --experimental-strip-types scripts/verifier-demo-booking.mjs
+
       - name: Contrat acquisition serveur
         run: node --experimental-strip-types scripts/verifier-acquisition.mjs
 

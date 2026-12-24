@@ -1,6 +1,22 @@
 import {setRequestLocale} from "next-intl/server";
+import {redirect} from "next/navigation";
 import {DemoPage} from "@/components/marketing/demo-page";
-import {acquisitionConfig} from "@/lib/acquisition/lead";
+import {demoBookingUrl} from "@/lib/marketing/demo-booking";
 import {buildUniverseMetadata} from "@/lib/seo";
-export async function generateMetadata({params}:{params:Promise<{locale:string}>}){const {locale:raw}=await params;const locale=raw==="en"?"en":"fr";return buildUniverseMetadata({locale,title:locale==="fr"?"Demander une démonstration KLASSCI":"Request a KLASSCI demonstration",description:locale==="fr"?"Présentez votre établissement et vos besoins à notre équipe.":"Tell our team about your institution and needs.",path:"/demonstration"});}
-export default async function Page({params}:{params:Promise<{locale:string}>}){const {locale:raw}=await params;const locale=raw==="en"?"en":"fr";setRequestLocale(locale);return <DemoPage locale={locale} siteKey={acquisitionConfig()?.siteKey??null}/>;}
+
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}) {
+  const {locale:raw}=await params;
+  const locale=raw==="en"?"en":"fr";
+  return buildUniverseMetadata({locale,
+    title:locale==="fr"?"Réserver une démonstration KLASSCI":"Book a KLASSCI demonstration",
+    description:locale==="fr"?"Rencontrez notre équipe pour une démonstration en ligne, sans questionnaire préalable.":"Meet our team for an online demonstration, without a preliminary questionnaire.",
+    path:"/demonstration"});
+}
+export default async function Page({params}:{params:Promise<{locale:string}>}) {
+  const {locale:raw}=await params;
+  const locale=raw==="en"?"en":"fr";
+  setRequestLocale(locale);
+  const booking=demoBookingUrl(process.env.DEMO_BOOKING_URL);
+  if (booking) redirect(booking);
+  return <DemoPage locale={locale}/>;
+}

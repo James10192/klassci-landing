@@ -53,7 +53,7 @@ export function Nav() {
       libelles={{ ouvrirMenu: t("menuOpen"), fermerMenu: t("menuClose") }}
       action={({ fermerMenu, contexte }) => (
         <a
-          href="#contact"
+          href={`/${locale}/demonstration`}
           onClick={() => {
             fermerMenu();
             track("cta_click", { location: "nav", locale });

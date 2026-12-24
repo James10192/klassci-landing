@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, type MouseEvent } from "react";
 
 export type FeatureKey =
@@ -29,6 +29,7 @@ interface FeatureModalProps {
 
 export function FeatureModal({ openKey, onClose }: FeatureModalProps) {
   const t = useTranslations("features.modals");
+  const locale = useLocale();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   // Drive native <dialog> imperatively from the controlled openKey prop.
@@ -161,7 +162,7 @@ export function FeatureModal({ openKey, onClose }: FeatureModalProps) {
 
               <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
                 <a
-                  href="#contact"
+                  href={`/${locale}/demonstration`}
                   onClick={handleCtaClick}
                   className="inline-flex items-center gap-2 bg-accent text-white px-5 py-2.5 rounded text-[0.875rem] font-medium border border-accent transition-all duration-200 ease-klassci hover:bg-accent-hover hover:border-accent-hover hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(4,83,203,0.25)]"
                   style={{ letterSpacing: "-0.02em" }}

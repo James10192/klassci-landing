@@ -24,10 +24,10 @@
         "metric": "Parents · élèves · équipes"
       },
       "lms": {
-        "tag": "Bientôt",
-        "name": "Classe virtuelle",
-        "desc": "Cours en ligne, devoirs, évaluations et suivi pédagogique connectés à votre établissement.",
-        "cta": "Être informé"
+        "tag": "Vision en développement",
+        "name": "Formation numérique",
+        "desc": "Cours, parcours et transmission du savoir pour établissements, formateurs et apprenants.",
+        "cta": "Explorer"
       },
       "grande-ecole": {
         "tag": "Enseignement supérieur",
@@ -45,8 +45,8 @@
       "compatibleUniversity": "Enseignement supérieur",
       "compatibleCollege": "Enseignement secondaire",
       "virtualTag": "En préparation",
-      "virtualTitle": "KLASSCI LMS : découvrez la formation numérique",
-      "virtualText": "Établissement, centre, formateur ou apprenant : explorez les parcours envisagés et essayez une leçon interactive.",
+      "virtualTitle": "KLASSCI LMS : apprendre et transmettre",
+      "virtualText": "Établissement, centre, formateur ou apprenant : explorez la vision et essayez une leçon interactive sans compte.",
       "virtualPrimary": "Explorer le LMS"
     },
     "demo": {
@@ -58,7 +58,7 @@
     "docs": "Documentation",
     "conversion": {
       "nav": "Démo",
-      "primary": "Demander une démonstration",
+      "primary": "Réserver une démonstration",
       "explore": "Explorer les solutions",
       "student": "Étudiant ? S’inscrire"
     },

@@ -77,7 +77,7 @@ export function Hero() {
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <a
-            href="#contact"
+            href={`/${locale}/demonstration`}
             onClick={onPrimary}
             className="relative inline-flex items-center gap-2 bg-accent text-white px-5 py-2.5 rounded text-[0.875rem] font-medium border border-accent transition-all duration-200 ease-klassci hover:bg-accent-hover hover:border-accent-hover hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(4,83,203,0.25)]"
             style={{ letterSpacing: "-0.02em" }}

@@ -1,8 +1,8 @@
 export const lmsDiscovery = {
   "fr": {
     "badge": "KLASSCI LMS · En développement",
-    "title": "Votre savoir mérite son espace.",
-    "subtitle": "Découvrez notre vision de la formation numérique : prolonger les cours des établissements et permettre aux professionnels de créer leurs propres parcours.",
+    "title": "Apprendre et transmettre, sans frontières.",
+    "subtitle": "Un espace d’apprentissage numérique pour les établissements, centres de formation, formateurs indépendants et apprenants. Notre vision : rendre la transmission du savoir plus accessible, sur ordinateur comme sur mobile.",
     "preview": "Explorer la simulation",
     "contact": "Manifester mon intérêt",
     "profiles": "À chacun son parcours",
@@ -60,11 +60,11 @@ export const lmsDiscovery = {
         "features": [
           "Ressources et modules de cours",
           "Évaluations et suivi de progression",
-          "Accès durable au compte envisagé"
+          "Inscription simplifiée, sans compte préalable, envisagée"
         ],
         "steps": [
-          "Découvrir un cours",
-          "Suivre une leçon",
+          "Découvrir une formation",
+          "S’inscrire simplement (parcours envisagé)",
           "Vérifier ses acquis"
         ]
       }
@@ -89,16 +89,16 @@ export const lmsDiscovery = {
       "reset": "Recommencer",
       "progress": "Progression de la simulation"
     },
-    "roadmap": "Un produit en construction",
-    "roadmapText": "Le socle d’intégration est documenté. Les offres indépendantes, paiements, abonnements, certificats et sessions en direct restent des évolutions envisagées. Aucun tarif ni calendrier de lancement n’est annoncé.",
+    "roadmap": "Une nouvelle vision de l’apprentissage",
+    "roadmapText": "Le socle d’intégration est documenté. Le parcours d’inscription sans compte préalable, les offres indépendantes, paiements, abonnements, certificats et sessions en direct restent à valider. La simulation ci-dessus ne crée ni compte ni inscription réelle. Aucun tarif ni calendrier de lancement n’est annoncé.",
     "docs": "Consulter la documentation",
     "subject": "KLASSCI LMS — intérêt",
     "emailBody": "Bonjour, je souhaite être informé des prochaines étapes de KLASSCI LMS. Mon profil : "
   },
   "en": {
     "badge": "KLASSCI LMS · In development",
-    "title": "Give your expertise a place to grow.",
-    "subtitle": "Explore our vision for digital learning: extend classroom teaching and help professionals create their own learning pathways.",
+    "title": "Learning and teaching without borders.",
+    "subtitle": "A digital learning space for institutions, training centres, independent trainers and learners. Our vision is to make knowledge sharing more accessible, on desktop and mobile.",
     "preview": "Explore the simulation",
     "contact": "Register interest",
     "profiles": "A pathway for every profile",
@@ -156,11 +156,11 @@ export const lmsDiscovery = {
         "features": [
           "Course resources and modules",
           "Assessments and progress tracking",
-          "Proposed persistent account access"
+          "Planned simple enrolment without a pre-existing account"
         ],
         "steps": [
           "Discover a course",
-          "Study a lesson",
+          "Enrol easily (planned pathway)",
           "Check understanding"
         ]
       }
@@ -185,8 +185,8 @@ export const lmsDiscovery = {
       "reset": "Start again",
       "progress": "Simulation progress"
     },
-    "roadmap": "A product in development",
-    "roadmapText": "The integration foundation is documented. Independent offerings, payments, subscriptions, certificates and live sessions are planned developments. No price or launch date is announced.",
+    "roadmap": "A new learning vision",
+    "roadmapText": "The integration foundation is documented. Enrolment without a pre-existing account, independent offerings, payments, subscriptions, certificates and live sessions remain subject to validation. The simulation above creates no account or actual enrolment. No price or launch date is announced.",
     "docs": "Read the documentation",
     "subject": "KLASSCI LMS — interest",
     "emailBody": "Hello, I would like updates on KLASSCI LMS. My profile: "

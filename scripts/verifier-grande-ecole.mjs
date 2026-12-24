@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {mkdir} from "node:fs/promises";
 const site=process.env.SITE_URL||"http://127.0.0.1:3100";
 await mkdir("audit-grande-ecole",{recursive:true});
-const browser=await chromium.launch({args:["--no-sandbox"]});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:["--no-sandbox"]});
 try{
  for(const locale of ["fr","en"]){
   for(const width of [320,390,768,1440]){
@@ -23,10 +23,7 @@ try{
     await page.waitForFunction(()=>{const img=document.querySelector("[data-testid=grande-ecole-image]");return img?.complete&&img.naturalWidth>0});
     await page.evaluate(()=>document.fonts.ready);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" overflow");
-    await page.getByTestId("grande-ecole-demo").click();
-    await page.locator("dialog[open]").waitFor({state:"visible"});
-    await page.keyboard.press("Escape");
-    await page.locator("dialog[open]").waitFor({state:"hidden"});
+    assert.equal(await page.getByTestId("grande-ecole-demo").getAttribute("href"),"/"+locale+"/demonstration");
     await page.screenshot({path:"audit-grande-ecole/"+id+".png",fullPage:true,animations:"disabled"});
     const university=page.locator('main a[href$="/universite"]').first();
     await university.click();await page.waitForURL("**/"+locale+"/universite");

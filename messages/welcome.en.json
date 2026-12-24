@@ -24,10 +24,10 @@
         "metric": "Parents · students · teams"
       },
       "lms": {
-        "tag": "Soon",
-        "name": "Virtual classroom",
-        "desc": "Online courses, assignments, assessments and learning follow-up connected to your institution.",
-        "cta": "Stay informed"
+        "tag": "Vision in development",
+        "name": "Digital learning",
+        "desc": "Courses, pathways and knowledge sharing for institutions, trainers and learners.",
+        "cta": "Explore"
       },
       "grande-ecole": {
         "tag": "Higher education",
@@ -45,8 +45,8 @@
       "compatibleUniversity": "Higher education",
       "compatibleCollege": "Secondary education",
       "virtualTag": "In development",
-      "virtualTitle": "KLASSCI LMS: explore digital learning",
-      "virtualText": "Institution, training centre, trainer or learner: explore planned pathways and try an interactive lesson.",
+      "virtualTitle": "KLASSCI LMS: learn and teach",
+      "virtualText": "Institution, centre, trainer or learner: explore the vision and try an interactive lesson with no account.",
       "virtualPrimary": "Explore the LMS"
     },
     "demo": {
@@ -58,7 +58,7 @@
     "docs": "Docs",
     "conversion": {
       "nav": "Demo",
-      "primary": "Request a demo",
+      "primary": "Book a demonstration",
       "explore": "Explore solutions",
       "student": "Student? Apply"
     },

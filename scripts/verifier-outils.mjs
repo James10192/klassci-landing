@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {mkdir} from "node:fs/promises";
 const site=process.env.SITE_URL||"http://127.0.0.1:3100";
 await mkdir("audit-outils",{recursive:true});
-const browser=await chromium.launch({args:["--no-sandbox"]});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:["--no-sandbox"]});
 try{for(const locale of ["fr","en"]){for(const key of ["recettes","charge-administrative"]){for(const width of [320,390,768,1440]){
  const id=locale+"-"+key+"-"+width;
  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
@@ -31,7 +31,7 @@ try{for(const locale of ["fr","en"]){for(const key of ["recettes","charge-admini
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" overflow");
   await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
   await page.screenshot({path:"audit-outils/"+id+".png",fullPage:true,animations:"disabled"});
-  await page.getByTestId("tool-contact").click();await page.locator("dialog[open]").waitFor({state:"visible"});await page.keyboard.press("Escape");await page.locator("dialog[open]").waitFor({state:"hidden"});
+  assert.equal(await page.getByTestId("tool-contact").getAttribute("href"),"/"+locale+"/demonstration");
   assert.equal(errors.length,0,errors.join("; "));console.log("PASS outils",id);
  }finally{await page.close()}
 }}}}finally{await browser.close()}

@@ -173,7 +173,7 @@ export function CollegeLanding() {
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
                 {t("hero.subtitle")}
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
                 <button
                   type="button"
                   onClick={() => openQuote(null, 600)}
@@ -182,6 +182,9 @@ export function CollegeLanding() {
                   {t("hero.primaryCta")}
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </button>
+                <a href={`/${locale}/demonstration`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-accent bg-bg-card px-5 text-sm font-semibold text-accent hover:underline">
+                  {locale === "en" ? "Book a demonstration" : "Réserver une démonstration"}
+                </a>
                 <a
                   href="#interfaces"
                   className="inline-flex min-h-11 items-center justify-center rounded border border-border bg-bg-card px-5 text-sm font-medium text-text hover:border-border-strong"
