@@ -6,11 +6,12 @@ export type StoryKey = typeof storyKeys[number];
 export const homeStory = {
   fr: {
     kicker: "Une école, des centaines de décisions chaque jour.",
-    title: "Votre établissement mérite mieux que des informations dispersées.",
-    lead: "Un paiement introuvable, une note ressaisie, un parent qui attend une réponse. KLASSCI relie les équipes pour que chacun retrouve la bonne information, au bon moment.",
+    title: "Votre école mérite mieux que des informations dispersées.",
+    lead: "Paiements égarés, notes ressaisies, réponses qui tardent. KLASSCI relie vos équipes et vos données dans un même espace.",
     choose: "Quelle situation vous parle le plus ?",
     explore: "Voir la réponse de KLASSCI",
     situation: "Situation du quotidien",
+    watchTutorial: "Voir le tutoriel vidéo",
     before: "Le problème",
     after: "La réponse KLASSCI",
     evidence: "Aperçu de l’interface KLASSCI",
@@ -27,7 +28,7 @@ export const homeStory = {
     closeText: "Découvrez comment KLASSCI pourrait s’intégrer à vos méthodes de travail. Aucun questionnaire de qualification préalable.",
     scenes: {
       finance: {
-        role: "Direction · Comptabilité", short: "Un paiement reçu, mais toujours introuvable.",
+        role: "Direction · Comptabilité", short: "Un paiement introuvable.",
         headline: "À la fin du mois, savez-vous vraiment qui a payé ?",
         pain: "Les reçus, listes Excel et preuves Mobile Money ne racontent pas toujours la même histoire. La caisse sollicite la scolarité, un étudiant revient avec son reçu, et le directeur attend le total exact.",
         response: "Sur KLASSCI, les encaissements, les frais et le dossier étudiant sont reliés. Retrouvez le solde, suivez les échéances et vérifiez les sommes attendues par classe.",
@@ -36,7 +37,7 @@ export const homeStory = {
         link: "Explorer la gestion financière"
       },
       scolarite: {
-        role: "Scolarité · Enseignants", short: "Les notes circulent dans plusieurs fichiers.",
+        role: "Scolarité · Enseignants", short: "Des notes dans plusieurs fichiers.",
         headline: "Pourquoi ressaisir le même dossier à chaque étape ?",
         pain: "À la rentrée, les dossiers s’accumulent. Aux examens, les notes arrivent par plusieurs canaux. La scolarité réconcilie les listes, corrige les doublons et les bulletins prennent du retard.",
         response: "KLASSCI rassemble les inscriptions, les classes, les présences, les notes et les résultats autour du dossier étudiant. Les équipes disposent d’un suivi adapté à leur cursus et à leurs droits.",
@@ -45,7 +46,7 @@ export const homeStory = {
         link: "Explorer la gestion académique"
       },
       gouvernance: {
-        role: "Direction · Administration · Familles", short: "Il faut appeler trois personnes pour avoir une réponse.",
+        role: "Direction · Administration · Familles", short: "Trois appels pour une réponse.",
         headline: "Diriger une école ne devrait pas dépendre d’un fichier envoyé sur WhatsApp.",
         pain: "Les informations restent chez différentes personnes. Quand un collaborateur est absent ou qu’un parent pose une question, il faut reconstituer la situation à partir de messages, fichiers et appels.",
         response: "KLASSCI propose des espaces par rôle, des tableaux de bord et des permissions pour que les équipes habilitées puissent suivre les opérations et coordonner leur travail. Les familles accèdent aux parcours qui leur sont dédiés.",
@@ -54,7 +55,7 @@ export const homeStory = {
         link: "Explorer le pilotage et les accès"
       },
       enseignement: {
-        role: "Établissements · Enseignants · Étudiants", short: "Le cours s’arrête quand la salle se vide.",
+        role: "Établissements · Enseignants · Étudiants", short: "Le cours s’arrête à la sortie.",
         headline: "Et si apprendre ne s’arrêtait plus à la porte de la classe ?",
         pain: "Les supports se perdent entre groupes de discussion, les cours à distance sont difficiles à organiser et l’enseignant manque parfois de visibilité sur ce que ses apprenants ont réellement suivi.",
         response: "KLASSCI Learn, notre espace de cours en ligne en développement, a pour objectif d’aider les établissements à organiser leurs classes en direct, partager les ressources pédagogiques et suivre la progression des étudiants.",
@@ -67,10 +68,11 @@ export const homeStory = {
   en: {
     kicker: "One institution, hundreds of decisions every day.",
     title: "Your institution deserves better than scattered information.",
-    lead: "A missing payment, a grade entered twice, a parent waiting for an answer. KLASSCI connects teams so each person can find the right information at the right time.",
+    lead: "Missing payments, duplicate grades, delayed answers. KLASSCI connects your people and information in one place.",
     choose: "Which situation feels most familiar?",
     explore: "See how KLASSCI helps",
     situation: "An everyday situation",
+    watchTutorial: "Watch the video tutorial",
     before: "The problem",
     after: "How KLASSCI helps",
     evidence: "KLASSCI interface preview",
@@ -87,7 +89,7 @@ export const homeStory = {
     closeText: "Explore how KLASSCI could fit your team’s workflows. No preliminary qualification questionnaire.",
     scenes: {
       finance: {
-        role: "Leadership · Accounting", short: "A payment received, but impossible to find.",
+        role: "Leadership · Accounting", short: "A payment you cannot find.",
         headline: "At the end of the month, do you really know who has paid?",
         pain: "Receipts, spreadsheets and mobile-money confirmations do not always tell the same story. Cashiers ask academic staff, a student returns with a receipt and leadership waits for the exact total.",
         response: "KLASSCI connects collections, fees and student records. Find balances, follow due dates and review expected amounts by class.",
@@ -96,7 +98,7 @@ export const homeStory = {
         link: "Explore financial management"
       },
       scolarite: {
-        role: "Academic administration · Teachers", short: "Grades are scattered across several files.",
+        role: "Academic administration · Teachers", short: "Grades in scattered files.",
         headline: "Why enter the same student record at every step?",
         pain: "Applications pile up at intake. At exams, grades arrive through multiple channels. Academic staff reconcile lists and duplicates, while report cards take longer.",
         response: "KLASSCI brings enrolment, classes, attendance, grades and results together around the student record. Teams use workflows suited to their programme and access rights.",
@@ -105,7 +107,7 @@ export const homeStory = {
         link: "Explore academic management"
       },
       gouvernance: {
-        role: "Leadership · Administration · Families", short: "Three calls are needed to get one answer.",
+        role: "Leadership · Administration · Families", short: "Three calls for one answer.",
         headline: "Running a school should not depend on a file sent over WhatsApp.",
         pain: "Information sits with different people. If a colleague is absent or a parent asks a question, the team must reconstruct the situation from messages, files and calls.",
         response: "KLASSCI provides role-based workspaces, dashboards and permissions so authorised teams can follow operations and coordinate. Families can access their dedicated pathways.",
@@ -114,7 +116,7 @@ export const homeStory = {
         link: "Explore governance and access"
       },
       enseignement: {
-        role: "Institutions · Teachers · Students", short: "Learning stops when the classroom empties.",
+        role: "Institutions · Teachers · Students", short: "Learning ends at the classroom door.",
         headline: "What if learning continued beyond the classroom door?",
         pain: "Materials get lost in group chats, remote classes are hard to organise and teachers may struggle to see what their learners have actually completed.",
         response: "KLASSCI Learn, our online classroom space in development, aims to help schools organise live classes, share learning materials and track student progress.",

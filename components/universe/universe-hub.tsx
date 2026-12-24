@@ -4,6 +4,7 @@ import Image from "next/image";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
 import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
 import CheckCircle from "lucide-react/dist/esm/icons/check-circle";
+import Play from "lucide-react/dist/esm/icons/play";
 import GraduationCap from "lucide-react/dist/esm/icons/graduation-cap";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
@@ -14,6 +15,7 @@ import { m } from "framer-motion";
 import {HeroAtmosphere, ScrollProgress, Reveal, ParallaxMedia} from "@/components/universe/story-motion";
 import { HeroBento } from "@/components/universe/hero-bento";
 import { demoPath } from "@/lib/marketing/demo-booking";
+import { storyTutorials } from "@/lib/marketing/story-tutorials";
 import { homeStory, storyKeys, type StoryKey } from "@/lib/marketing/home-story";
 import { track } from "@/lib/analytics/track";
 import { navigationMarketing } from "@/lib/navigation";
@@ -26,10 +28,10 @@ const DOORS = [
 ] as const;
 
 const VISUALS = {
-  finance: {image:"/img/dashboard/finance.png", width:1874,height:929, href:"/solutions/finance"},
-  scolarite: {image:"/img/dashboard/03-enrolment.png",width:1874,height:922,href:"/solutions/scolarite"},
-  gouvernance: {image:"/img/dashboard/01-dashboard.png",width:1873,height:921,href:"/solutions/gouvernance"},
-  enseignement: {image:"/img/impact/virtual-class.svg",width:900,height:560,href:"/lms"},
+  finance: {photo:"/img/impact/odd-12.jpg",position:"50% 48%",image:"/img/dashboard/finance.png", width:1874,height:929, href:"/solutions/finance"},
+  scolarite: {photo:"/img/impact/odd-10.jpg",position:"50% 45%",image:"/img/dashboard/03-enrolment.png",width:1874,height:922,href:"/solutions/scolarite"},
+  gouvernance: {photo:"/img/impact/odd-17.jpg",position:"46% 48%",image:"/img/dashboard/01-dashboard.png",width:1873,height:921,href:"/solutions/gouvernance"},
+  enseignement: {photo:"/img/impact/odd-04.jpg",position:"50% 40%",image:"/img/impact/virtual-class.svg",width:900,height:560,href:"/lms"},
 } as const;
 
 const wide = "mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12";
@@ -38,10 +40,10 @@ function LearningVision({locale}: {locale:"fr"|"en"}) {
   const en=locale==="en";
   const content=en?{title:"Semester course",subtitle:"Class · Teaching team",items:["Live class","Course resources","Activity & progress"]}:{title:"Cours du semestre",subtitle:"Classe · Équipe pédagogique",items:["Classe en direct","Ressources du cours","Activité et progression"]};
   return <div className="rounded-xl border border-border bg-bg-alt p-4 sm:p-5" data-testid="home-learning-vision">
-    <div className="rounded-lg border border-border bg-bg-card p-4 sm:p-6">
+    <div className="rounded-lg border border-border bg-bg-card p-3 sm:p-5">
       <p className="text-xs font-semibold text-accent">{content.subtitle}</p>
       <h3 className="mt-2 font-serif text-2xl font-light">{content.title}</h3>
-      <ol className="mt-5 grid gap-2">{content.items.map((label,i)=><li key={label} className="flex min-h-12 items-center gap-3 rounded-md border border-border bg-bg-alt p-3"><span className="font-mono text-xs text-accent">0{i+1}</span><span className="text-sm font-medium">{label}</span></li>)}</ol>
+      <ol className="mt-3 grid gap-2">{content.items.map((label,i)=><li key={label} className="flex min-h-10 items-center gap-3 rounded-md border border-border bg-bg-alt p-2.5"><span className="font-mono text-xs text-accent">0{i+1}</span><span className="text-sm font-medium">{label}</span></li>)}</ol>
       <p className="mt-4 text-xs text-text-secondary">{en?"Illustrative concept, not a live course or booking.":"Illustration conceptuelle, aucun cours ni inscription réelle."}</p>
     </div>
   </div>;
@@ -67,11 +69,11 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
 
       <section className="relative isolate overflow-hidden bg-[#08152d] pt-24 text-white">
         <HeroAtmosphere/>
-        <div className={wide+" relative grid min-h-[calc(88svh-6rem)] items-center gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,.88fr)_minmax(0,1.12fr)] lg:gap-14 lg:py-14"}>
+        <div className={wide+" relative grid min-h-[calc(88svh-6rem)] items-center gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-16"}>
           <Reveal className="min-w-0">
             <p className="mb-5 font-mono text-xs uppercase tracking-[0.13em] text-[#b5d2ff]">{s.kicker}</p>
-            <h1 className="max-w-[17ch] font-serif text-[clamp(2.7rem,5.2vw,5rem)] font-light leading-[1.02] tracking-tight [overflow-wrap:anywhere]">{s.title}</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-200 md:text-xl">{s.lead}</p>
+            <h1 className="max-w-[18ch] font-serif text-[clamp(2.55rem,4.7vw,4.75rem)] font-light leading-[1.02] tracking-tight [overflow-wrap:anywhere]">{s.title}</h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 md:text-lg">{s.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={demo} data-testid="home-demo" onClick={()=>trackDemo("hub_hero_demo")} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#08152d] hover:bg-blue-100">{s.demo}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
               <a href="#benefices-kl" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-slate-400 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">{s.discover}<ChevronDown className="h-4 w-4 shrink-0" aria-hidden/></a>
@@ -80,29 +82,25 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
               className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#b5d2ff] underline-offset-4 hover:underline"><GraduationCap className="h-4 w-4" aria-hidden/>{s.student}</a>
           </Reveal>
           <Reveal className="min-w-0" delay={.08}>
-            <h2 className="mb-3 font-serif text-xl font-light text-white md:text-2xl" style={{color:"#fff"}}>{s.choose}</h2>
+            <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-white" style={{color:"#fff"}}>{s.choose}</h2>
             <FluidBento items={storyKeys} label={s.choose} variant="scenes" testId="problem-bento" defaultActive={storyKeys.indexOf(selected)}>
               {(_,i,expanded)=>{
-                const key=storyKeys[i],item=s.scenes[key],visual=VISUALS[key],concept=key==="enseignement";
-                return <button type="button" data-testid={`home-scene-${key}`} data-featured={expanded?"true":"false"} aria-pressed={selected===key} onClick={()=>setSelected(key)}
-                  className={"group relative isolate flex h-full w-full min-w-0 flex-col justify-end overflow-hidden rounded-2xl border p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:p-4 "+(selected===key?"border-white ring-1 ring-white":"border-slate-500 hover:border-white")}>
-                  <m.span className="absolute inset-0 -z-10 block bg-[#142d58]" aria-hidden initial={false} animate={{scale:expanded?1:1.08,opacity:expanded?1:.55}} transition={{duration:.36}}>
-                    <Image src={visual.image} alt="" fill sizes="(max-width:639px) 45vw,(max-width:1023px) 45vw, 40vw" quality={70}
-                      className={"object-cover "+(concept?"object-center":"object-left-top")}/>
+                const key=storyKeys[i],item=s.scenes[key],visual=VISUALS[key];
+                return <button type="button" data-testid={`home-scene-${key}`} data-featured={expanded?"true":"false"} aria-pressed={selected===key} onClick={()=>{setSelected(key);track("home_situation_select",{situation:key,locale});}}
+                  className={"group relative isolate flex h-full w-full min-w-0 flex-col justify-end overflow-hidden rounded-2xl border-2 p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:p-4 "+(selected===key?"border-white":"border-white/20 hover:border-white/80")}>
+                  <m.span className="absolute inset-0 -z-10 block bg-[#142d58]" aria-hidden initial={false} animate={{scale:expanded?1:1.05}} transition={{duration:.36}}>
+                    <Image src={visual.photo} alt="" fill sizes="(max-width:1023px) 48vw, 35vw" quality={75} priority={i===0}
+                      style={{objectPosition:visual.position}} className="object-cover"/>
                   </m.span>
-                  <span aria-hidden className="absolute inset-0 -z-[5] bg-gradient-to-t from-[#08152d] via-[#08152d]/90 to-[#08152d]/5"/>
-                  <m.span layout="position" className="absolute left-3 top-3 inline-flex rounded-full bg-[#08152d] px-2 py-1 text-[10px] font-semibold text-white sm:left-4 sm:top-4 sm:text-xs">0{i+1}</m.span>
-                  <m.span layout="position" className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#08152d] sm:right-4 sm:top-4"><ArrowRight className="h-4 w-4" aria-hidden/></m.span>
-                  <m.span layout="position" className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#b5d2ff] sm:text-xs">{concept?"KLASSCI Learn":item.role}</m.span>
-                  <m.span layout="position" className="mt-1 block font-semibold leading-tight text-white text-[clamp(.85rem,1.6vw,1.3rem)]">{item.short}</m.span>
-                  {concept&&<span className="mt-1 text-[10px] text-slate-200">{locale==="fr"?"En développement":"In development"}</span>}
+                  <span aria-hidden className="absolute inset-0 -z-[5] bg-gradient-to-t from-[#08152d] via-[#08152d]/40 to-transparent"/>
+                  <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#08152d]"><ArrowRight className="h-4 w-4" aria-hidden/></span>
+                  <m.span layout="position" className="block max-w-[22ch] text-[clamp(.9rem,1.5vw,1.25rem)] font-semibold leading-snug text-white drop-shadow-md">{item.short}</m.span>
                 </button>;
               }}
             </FluidBento>
-            <div className="mt-4 rounded-xl border border-slate-500 bg-[#102342] p-4 md:p-5" aria-live="polite" data-testid="home-scene-preview">
-              <p className="font-mono text-xs uppercase tracking-wider text-[#b5d2ff]">{scene.role}</p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-200">{scene.pain}</p>
-              <a href={`#probleme-${selected}`} data-testid="home-scene-link" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">{s.explore}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
+            <div className="mt-5 flex min-h-16 flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-white/30 pt-4" aria-live="polite" data-testid="home-scene-preview">
+              <p className="max-w-[24rem] text-sm font-semibold text-white">{scene.role}</p>
+              <a href={`#probleme-${selected}`} data-testid="home-scene-link" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">{s.explore}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
             </div>
           </Reveal>
         </div>
@@ -113,31 +111,52 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
       <div id="benefices-kl" className="scroll-mt-20">
         {storyKeys.map((key,i)=>{
           const item=s.scenes[key],visual=VISUALS[key],concept=key==="enseignement";
+          const tutorial=storyTutorials[locale][key];
           return <section key={key} id={`probleme-${key}`} data-testid={`home-problem-${key}`} aria-labelledby={`story-title-${key}`}
             className={"scroll-mt-20 border-t border-border "+(i%2===0?"bg-bg":"bg-bg-alt")}>
-            <div className={wide+" grid items-center gap-10 py-16 md:py-24 lg:min-h-[82vh] lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-16 lg:py-28"}>
-              <Reveal className={"min-w-0 "+(i%2===1?"lg:order-2":"")}>
-                <p className="font-mono text-xs uppercase tracking-[0.11em] text-accent">0{i+1} / {item.role}</p>
-                <h2 id={`story-title-${key}`} className="mt-4 max-w-[22ch] font-serif text-[clamp(2.2rem,4.5vw,4.6rem)] font-light leading-[1.07] tracking-tight [overflow-wrap:anywhere]">{item.headline}</h2>
-                <div className="mt-6 space-y-6">
-                  <div className="border-l-2 border-border-strong pl-4"><p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">{s.before}</p><p className="mt-2 text-base leading-relaxed text-text-secondary md:text-lg">{item.pain}</p></div>
-                  <div className="border-l-2 border-accent pl-4"><p className="text-xs font-semibold uppercase tracking-wider text-accent">{concept?s.vision:s.after}</p><p className="mt-2 text-base leading-relaxed md:text-lg">{item.response}</p></div>
-                </div>
-                <a href={`/${locale}${visual.href}`} className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">{item.link}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
+            <div className={wide+" py-16 md:py-24 lg:py-28"}>
+              <Reveal className="max-w-5xl">
+                <p className="font-mono text-xs uppercase tracking-[0.11em] text-text-secondary">0{i+1} / {item.role}</p>
+                <h2 id={`story-title-${key}`} className="mt-4 max-w-[24ch] font-serif text-[clamp(2.15rem,4.2vw,4.35rem)] font-light leading-[1.07] tracking-tight [overflow-wrap:anywhere]">{item.headline}</h2>
               </Reveal>
-              <Reveal delay={.09} className={"min-w-0 "+(i%2===1?"lg:order-1":"")}><figure className="min-w-0 overflow-hidden rounded-2xl border border-border bg-bg-card p-4 shadow-xl sm:p-6">
-                <div className="mb-4 flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-text-secondary">{concept?s.vision:s.evidence}</span>
-                  <span aria-hidden className="flex shrink-0 gap-1.5"><i className="h-2 w-2 rounded-full bg-[#F58220]"/><i className="h-2 w-2 rounded-full bg-[#0453cb]"/><i className="h-2 w-2 rounded-full bg-border-strong"/></span>
-                </div>
-                {concept?<LearningVision locale={locale}/>:<ParallaxMedia><Image src={visual.image} width={visual.width} height={visual.height} alt="" sizes="(max-width:1023px) 92vw, 52vw" quality={75} className="h-auto w-full rounded-lg bg-bg-alt object-cover"/></ParallaxMedia>}
-                <figcaption className="mt-6">
-                  <p className="font-serif text-2xl font-light leading-tight sm:text-3xl">{item.outcome}</p>
-                  <ul className="mt-4 grid gap-3">
-                    {item.moves.map(move=><li key={move} className="flex items-start gap-3 text-sm font-medium leading-relaxed"><CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden/>{move}</li>)}
-                  </ul>
-                </figcaption>
-              </figure></Reveal>
+              <div className="mt-10 grid gap-5 lg:grid-cols-2 lg:gap-6">
+                <Reveal className="min-w-0">
+                  <article className="h-full overflow-hidden rounded-2xl border border-border bg-bg-card" data-testid={`story-problem-${key}`}>
+                    <div className="relative isolate aspect-[16/10] overflow-hidden bg-[#08152d]">
+                      <Image src={visual.photo} fill alt="" sizes="(max-width:1023px) 92vw, 47vw" quality={80} className="object-cover" style={{objectPosition:visual.position}}/>
+                      <span className="absolute left-4 top-4 rounded-full bg-[#08152d] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white">{s.before}</span>
+                    </div>
+                    <div className="p-5 sm:p-7">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{s.situation}</p>
+                      <p className="mt-3 text-base leading-relaxed text-text md:text-lg">{item.pain}</p>
+                    </div>
+                  </article>
+                </Reveal>
+                <Reveal delay={.07} className="min-w-0">
+                  <article className="h-full overflow-hidden rounded-2xl border border-border bg-bg-card shadow-sm" data-testid={`story-solution-${key}`}>
+                    <div className={"relative flex items-center justify-center overflow-hidden bg-[#eaf1ff] px-3 pt-12 pb-3 sm:px-6 sm:pb-5 "+(concept?"min-h-[22rem] lg:aspect-[16/10]":"aspect-[16/10]")}>
+                      <span className="absolute left-4 top-4 rounded-full bg-[#0453cb] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white">{concept?s.vision:s.after}</span>
+                      <div className="w-full min-w-0">
+                        {concept?<LearningVision locale={locale}/>:<ParallaxMedia><Image src={visual.image} width={visual.width} height={visual.height} alt={s.evidence} sizes="(max-width:1023px) 86vw, 42vw" quality={80} className="h-auto w-full rounded-lg bg-bg-alt object-contain"/></ParallaxMedia>}
+                      </div>
+                    </div>
+                    <div className="p-5 sm:p-7">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{concept?s.vision:s.evidence}</p>
+                      <p className="mt-3 text-base leading-relaxed text-text md:text-lg">{item.response}</p>
+                      <ul className="mt-5 grid gap-2">
+                        {item.moves.map(move=><li key={move} className="flex items-start gap-3 text-sm font-medium leading-relaxed"><CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden/>{move}</li>)}
+                      </ul>
+                      <div className="mt-5 flex flex-wrap gap-4">
+                        <a href={`/${locale}${visual.href}`} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">{item.link}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
+                        {tutorial&&<a href={tutorial} target="_blank" rel="noopener noreferrer" onClick={()=>track("home_tutorial_click",{situation:key,locale})} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-3 text-sm font-semibold text-text hover:underline" data-testid={`story-tutorial-${key}`}><Play className="h-4 w-4 shrink-0 text-accent" aria-hidden/>{s.watchTutorial}</a>}
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              </div>
+              <Reveal className="mt-8 border-l-2 border-accent pl-5">
+                <p className="font-serif text-[clamp(1.45rem,2.4vw,2.1rem)] font-light leading-snug">{item.outcome}</p>
+              </Reveal>
             </div>
           </section>;
         })}

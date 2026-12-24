@@ -29,6 +29,19 @@ try {
       assert.equal(await page.getByTestId("home-scene-link").getAttribute("href"),"#probleme-"+key);
       assert.equal(await page.getByTestId("home-problem-"+key).count(),1);
       assert.ok(await page.getByTestId("home-scene-preview").innerText());
+      const problem=page.getByTestId("story-problem-"+key),solution=page.getByTestId("story-solution-"+key);
+      assert.equal(await problem.locator("img").count(),1,"problem has distinct illustration");
+      await problem.locator("img").scrollIntoViewIfNeeded();
+      await problem.locator("img").evaluate(img=>img.decode());
+      assert.ok(await problem.locator("img").evaluate(img=>img.naturalWidth>0),"problem illustration loaded");
+      if(key!=="enseignement"){
+        const evidence=solution.locator("img");
+        await evidence.scrollIntoViewIfNeeded();
+        await evidence.evaluate(img=>img.decode());
+        assert.notEqual(await problem.locator("img").getAttribute("src"),await evidence.getAttribute("src"),"problem and solution are distinct images");
+      }
+      assert.equal(await page.getByTestId("story-tutorial-"+key).count(),0,"no tutorial CTA before a published link");
+      await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-"+key+".png",animations:"disabled"});
     }
     assert.equal(await page.getByTestId("story-parallax-layer").first().evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables parallax");
     await page.getByTestId("home-scene-link").click();

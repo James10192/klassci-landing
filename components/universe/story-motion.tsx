@@ -25,7 +25,7 @@ export function HeroAtmosphere(){
     <m.div data-testid="hero-parallax-art" className="absolute -right-32 -top-24 hidden h-[52rem] w-[52rem] rounded-full border border-blue-300/20 bg-[radial-gradient(circle_at_center,#235aaf_0%,transparent_65%)] lg:block"
       style={{y:reduced?0:y,rotate:reduced?0:rotate}}/>
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_25%,#173b78_0%,transparent_62%)] opacity-50"/>
-    <div className="absolute inset-0 opacity-[0.09] [background-image:linear-gradient(#c2dcff_1px,transparent_1px),linear-gradient(90deg,#c2dcff_1px,transparent_1px)] [background-size:72px_72px]"/>
+
   </div>;
 }
 
@@ -36,8 +36,8 @@ export function HeroAtmosphere(){
 export function Reveal({children,className="",delay=0}: {children:ReactNode;className?:string;delay?:number}){
   const reduced=useReducedMotion();
   return <m.div data-motion-reveal className={className}
-    initial={reduced?false:{opacity:.82,y:24}}
-    whileInView={{opacity:1,y:0}}
+    initial={reduced?false:{y:18}}
+    whileInView={{y:0}}
     viewport={{once:true,amount:.2}}
     transition={{duration:reduced?0:.55,delay:reduced?0:delay,ease:[.22,1,.36,1]}}>
     {children}
@@ -48,7 +48,7 @@ export function ParallaxMedia({children}: {children:ReactNode}){
   const target=useRef<HTMLDivElement>(null);
   const reduced=useReducedMotion();
   const {scrollYProgress}=useScroll({target,offset:["start end","end start"]});
-  const y=useTransform(scrollYProgress,[0,1],[30,-30]);
+  const y=useTransform(scrollYProgress,[0,1],[14,-14]);
   return <div ref={target} className="story-parallax-frame relative overflow-hidden rounded-lg border border-border bg-bg-alt">
     <m.div data-testid="story-parallax-layer" className="story-parallax-layer" style={{y:reduced?0:y}}>
       {children}
