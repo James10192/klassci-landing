@@ -513,3 +513,5 @@ html.dark .gradient-text {
  [data-testid="editorial-hero"] .fluid-bento--scenes[data-active="2"] {grid-template-columns:repeat(2,minmax(0,.77fr)) minmax(0,1.68fr) minmax(0,.77fr);}
  [data-testid="editorial-hero"] .fluid-bento--scenes[data-active="3"] {grid-template-columns:repeat(3,minmax(0,.77fr)) minmax(0,1.68fr);}
 }
+
+.editorial-home {--nav-bg:var(--bg);}

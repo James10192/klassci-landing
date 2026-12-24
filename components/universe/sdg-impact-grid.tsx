@@ -61,7 +61,7 @@ export function SdgImpactGrid({
     {items.map((item,i)=><m.article key={item.number} data-testid={`sdg-${item.number}`} whileHover={{y:-5}} transition={{type:"spring",stiffness:230,damping:25}} className="group overflow-hidden rounded-2xl border border-border bg-bg-card">
       {imageOverrides[item.number]?<div className="relative aspect-[16/9] overflow-hidden"><Image src={imageOverrides[item.number]!} alt="" fill sizes="(max-width:640px) 92vw, (max-width:1023px) 45vw,32vw" className="object-cover"/></div>:null}
       <div className="p-6">
-        <span className={"inline-flex rounded-full bg-gradient-to-r px-3 py-2 font-mono text-xs font-semibold text-white "+getTone(item.number,variant)}>ODD {item.number}</span>
+        <span className="inline-flex items-center gap-2 rounded-full bg-[#11131c] px-3 py-2 font-mono text-xs font-semibold text-white"><i aria-hidden className={"h-2 w-2 rounded-full bg-gradient-to-r "+getTone(item.number,variant)}/>ODD {item.number}</span>
         <h3 className="mt-4 font-sans text-2xl font-semibold leading-tight text-text">{item.name}</h3>
         <p className="mt-3 text-sm leading-relaxed text-text-secondary">{item.text}</p>
       </div>

@@ -65,7 +65,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
   const reduced=useReducedMotion();
 
   return (
-    <main className="min-h-screen overflow-clip bg-bg text-text">
+    <main className="editorial-home min-h-screen overflow-clip bg-bg text-text">
       <ScrollProgress/>
       <SiteNav logo={<Logo className="[&_img]:h-9"/>} libelles={{ouvrirMenu:nav("menuOpen"),fermerMenu:nav("menuClose")}}
         seuilLiens="xl" liens={navigationMarketing(locale)}
@@ -138,7 +138,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
                 <Reveal direction="left" className="min-w-0">
                   <article className="h-full overflow-hidden rounded-2xl border border-border bg-bg-card" data-testid={`story-problem-${key}`}>
                     <div className="relative isolate aspect-[16/10] overflow-hidden bg-[#08152d]">
-                      {editorialAssets.situations[key]?<SceneParallax><Image src={editorialAssets.situations[key]!} fill alt="" sizes="(max-width:1023px) 92vw, 47vw" quality={80} className="object-cover" style={{objectPosition:visual.position}}/></SceneParallax>:<SceneParallax><div data-testid={`story-text-${key}`} className="flex h-full flex-col justify-center px-8 py-12 text-[#f8f4ea] sm:px-12"><span className="font-mono text-sm font-semibold tracking-wider text-[#ffc365]">0{i+1} / {item.role}</span><p className="mt-5 max-w-[15ch] font-sans text-[clamp(1.9rem,4vw,3.4rem)] font-semibold leading-[1.02] tracking-tight">{item.short}</p></div></SceneParallax>}
+                      {editorialAssets.situations[key]?<SceneParallax><Image src={editorialAssets.situations[key]!} fill alt="" sizes="(max-width:1023px) 92vw, 47vw" quality={80} className="object-cover" style={{objectPosition:visual.position}}/></SceneParallax>:<SceneParallax><div data-testid={`story-text-${key}`} className="flex h-full flex-col justify-center px-8 py-12 text-[#f8f4ea] sm:px-12"><span className="font-mono text-sm font-semibold tracking-wider text-[#ffc365]">0{i+1} / {item.role}</span><p className="mt-5 max-w-[15ch] font-sans text-[clamp(1.9rem,4vw,3.4rem)] font-semibold leading-[1.02] tracking-tight" style={{color:"#f8f4ea"}}>{item.short}</p></div></SceneParallax>}
                       <span className="absolute left-4 top-4 rounded-full bg-[#08152d] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white">{s.before}</span>
                     </div>
                     <div className="p-5 sm:p-7">
