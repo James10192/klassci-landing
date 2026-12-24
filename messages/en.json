@@ -221,7 +221,7 @@
           "Student pathway with progressive credit validation",
           "LMD report cards with weighted averages and credits",
           "Configurable calculation formulas (AQ, NAQ, APC)",
-          "Mix classic vocational programmes and LMD in the same school"
+          "Track university LMD pathways by semester"
         ],
         "outro": ""
       },
@@ -571,7 +571,7 @@
       },
       {
         "q": "Does KLASSCI support the LMD system?",
-        "a": "Yes. KLASSCI supports both classic vocational programmes and the LMD system (Bachelor-Master-Doctorate) with units, modules, credits, and semesters compliant with UEMOA standards."
+        "a": "Yes. KLASSCI University is dedicated to LMD programmes (Bachelor-Master-Doctorate), with course units, credits and semesters. For BTS programmes, explore the Higher Education School edition."
       },
       {
         "q": "How long until we're up and running?",
@@ -784,7 +784,7 @@
     }
   },
   "footer": {
-    "tagline": "School management platform built for higher-education institutions in Africa.",
+    "tagline": "School management and digital learning, designed for African institutions.",
     "columns": {
       "product": {
         "title": "Product",
@@ -876,7 +876,7 @@
     "liens": {
       "universite": {
         "titre": "KLASSCI University",
-        "texte": "Universities and higher-education schools, BTS and LMD."
+        "texte": "Universities, semesters and LMD pathways."
       },
       "college": {
         "titre": "KLASSCI College",
@@ -894,8 +894,8 @@
   },
   "universite": {
     "meta": {
-      "title": "University management software, LMD and BTS",
-      "description": "Enrolment, grades, report cards, attendance and tuition fees: KLASSCI runs universities and higher-education schools across West Africa, in BTS and UEMOA LMD."
+      "title": "University management software for LMD programmes",
+      "description": "KLASSCI University supports LMD programmes: enrolment, course units, credits, grades, attendance and tuition fees."
     }
   }
 }

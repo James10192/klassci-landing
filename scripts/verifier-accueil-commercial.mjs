@@ -21,6 +21,24 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"horizontal overflow");
     const navAction=page.locator("nav[aria-label=Principale] a").filter({hasText:locale==="fr"?"Démo":"Demo"});
     assert.ok(await navAction.first().isVisible(),"demo nav CTA hidden");
+    const chapters=["finance","scolarite","gouvernance","enseignement"];
+    for(const key of chapters){
+      const choice=page.getByTestId("home-scene-"+key);
+      await choice.click();
+      assert.equal(await choice.getAttribute("aria-pressed"),"true");
+      assert.equal(await page.getByTestId("home-scene-link").getAttribute("href"),"#probleme-"+key);
+      assert.equal(await page.getByTestId("home-problem-"+key).count(),1);
+      assert.ok(await page.getByTestId("home-scene-preview").innerText());
+    }
+    await page.getByTestId("home-scene-link").click();
+    await page.waitForFunction(()=>location.hash==="#probleme-enseignement");
+    const independent=page.getByTestId("learning-mode-1");
+    await independent.click();
+    assert.equal(await independent.getAttribute("aria-pressed"),"true");
+    assert.match(await page.getByTestId("home-learning-vision").innerText(),locale==="fr"?/Cohorte/:/Cohort/);
+    await page.getByTestId("learning-mode-0").click();
+    assert.equal(await page.getByTestId("learning-mode-0").getAttribute("aria-pressed"),"true");
+    assert.ok(await page.evaluate(()=>document.querySelector("#probleme-enseignement").getBoundingClientRect().top<document.querySelector("#univers").getBoundingClientRect().top),"editions must follow situations");
     const bento=page.getByTestId("hero-bento");
     assert.equal(await bento.locator("a").count(),4);
     for(const key of ["universite","grande-ecole","college","lms"]){
@@ -28,8 +46,14 @@ try {
       assert.equal(await card.getAttribute("href"),"/"+locale+"/"+key);
       assert.ok(await card.isVisible());
     }
+    assert.match(await page.getByTestId("hero-bento-universite").innerText(),/LMD/);
+    assert.match(await page.getByTestId("hero-bento-grande-ecole").innerText(),/BTS/);
+    assert.doesNotMatch(await page.getByTestId("hero-bento-grande-ecole").innerText(),/LMD/);
     if(width===1440){
       const card=page.getByTestId("hero-bento-universite");
+      await card.scrollIntoViewIfNeeded();
+      await page.mouse.move(0,0);
+      await page.evaluate(()=>document.activeElement?.blur());
       const before=await card.boundingBox();
       await card.hover();
       const after=await card.boundingBox();

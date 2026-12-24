@@ -3,307 +3,167 @@
 import Image from "next/image";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
 import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
+import CheckCircle from "lucide-react/dist/esm/icons/check-circle";
 import GraduationCap from "lucide-react/dist/esm/icons/graduation-cap";
-import Laptop from "lucide-react/dist/esm/icons/laptop";
-import School from "lucide-react/dist/esm/icons/school";
-import { m } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
-
 import { Logo } from "@/components/ui/logo";
 import { SiteNav } from "@/components/sections/site-nav";
 import { HeroBento } from "@/components/universe/hero-bento";
 import { demoPath } from "@/lib/marketing/demo-booking";
-import { Link } from "@/i18n/navigation";
+import { homeStory, storyKeys, type StoryKey } from "@/lib/marketing/home-story";
 import { track } from "@/lib/analytics/track";
 import { navigationMarketing } from "@/lib/navigation";
-import { solutionPath } from "@/lib/marketing/solutions";
 
-type DoorKey = "universite" | "grande-ecole" | "college" | "lms";
-type DoorIcon = typeof GraduationCap;
+const DOORS = [
+  {key:"universite",href:"/universite",image:"/img/dashboard/07-lmd.png"},
+  {key:"grande-ecole",href:"/grande-ecole",image:"/img/dashboard/04-results.png"},
+  {key:"college",href:"/college",image:"/img/college/current-dashboard.png"},
+  {key:"lms",href:"/lms",image:"/img/impact/virtual-class.svg"},
+] as const;
 
-const DOORS: Array<{
-  key: DoorKey;
-  href: "/universite" | "/grande-ecole" | "/college" | "/lms";
-  Icon: DoorIcon;
-  image: string;
-  tone: string;
-  accent: string;
-}> = [
-  {
-    key: "universite",
-    href: "/universite",
-    Icon: GraduationCap,
-    image: "/img/dashboard/01-dashboard.png",
-    tone: "from-[#0453cb]/70 to-[#0b1f45]/55",
-    accent: "#0453cb",
-  },
-  {
-    key: "grande-ecole",
-    href: "/grande-ecole",
-    Icon: GraduationCap,
-    image: "/img/dashboard/04-results.png",
-    tone: "from-[#0b1f45]/70 to-[#0453cb]/40",
-    accent: "#0453cb",
-  },
-  {
-    key: "college",
-    href: "/college",
-    Icon: School,
-    image: "/img/college/current-dashboard.png",
-    tone: "from-[#f58220]/50 to-[#0453cb]/40",
-    accent: "#f58220",
-  },
-  {
-    key: "lms",
-    href: "/lms",
-    Icon: Laptop,
-    image: "/img/impact/virtual-class.svg",
-    tone: "from-[#0453cb]/50 to-[#f58220]/30",
-    accent: "#0453cb",
-  },
-];
+const VISUALS = {
+  finance: {image:"/img/dashboard/finance.png", width:1874,height:929, href:"/solutions/finance"},
+  scolarite: {image:"/img/dashboard/03-enrolment.png",width:1874,height:922,href:"/solutions/scolarite"},
+  gouvernance: {image:"/img/dashboard/01-dashboard.png",width:1873,height:921,href:"/solutions/gouvernance"},
+  enseignement: {image:"/img/impact/virtual-class.svg",width:900,height:560,href:"/lms"},
+} as const;
 
-/**
- * Le bandeau des etablissements arrive en PROP et non par un import : il est
- * rendu sur le serveur, ou vivent les adresses des instances, et traverse cette
- * frontiere deja construit.
- */
-export function UniverseHub({ bandeauEtablissements }: { bandeauEtablissements?: ReactNode }) {
+const wide = "mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12";
+
+function LearningVision({locale}: {locale:"fr"|"en"}) {
+  const en=locale==="en";
+  const modes=en?["School courses", "Open training"]:["Cours de l’établissement", "Formations ouvertes"];
+  const [mode,setMode]=useState(0);
+  const content=en?[
+    {title:"Semester course",subtitle:"Class · Teaching team",items:["Live class","Course resources","Activity & progress"]},
+    {title:"Project management workshop",subtitle:"Cohort · Independent trainer",items:["Live workshop","Practical exercise","Cohort discussion"]}
+  ]:[
+    {title:"Cours du semestre",subtitle:"Classe · Équipe pédagogique",items:["Classe en direct","Ressources du cours","Activité et progression"]},
+    {title:"Atelier de gestion de projet",subtitle:"Cohorte · Formateur indépendant",items:["Atelier en direct","Exercice pratique","Échanges de la cohorte"]}
+  ];
+  return <div className="rounded-xl border border-border bg-bg-alt p-4 sm:p-5" data-testid="home-learning-vision">
+    <div role="group" aria-label={en?"Concept pathways":"Parcours conceptuels"} className="grid grid-cols-2 gap-2">
+      {modes.map((name,i)=><button type="button" key={name} aria-pressed={mode===i} data-testid={`learning-mode-${i}`} onClick={()=>setMode(i)}
+        className={"min-h-12 rounded-lg border px-2 py-2 text-xs font-semibold sm:text-sm "+(mode===i?"border-accent bg-accent text-white":"border-border bg-bg-card text-text hover:border-accent")}>{name}</button>)}
+    </div>
+    <div className="mt-4 rounded-lg border border-border bg-bg-card p-4 sm:p-6" aria-live="polite">
+      <p className="text-xs font-semibold text-accent">{content[mode].subtitle}</p>
+      <h3 className="mt-2 font-serif text-2xl font-light">{content[mode].title}</h3>
+      <ol className="mt-5 grid gap-2">{content[mode].items.map((label,i)=><li key={label} className="flex min-h-12 items-center gap-3 rounded-md border border-border bg-bg-alt p-3"><span className="font-mono text-xs text-accent">0{i+1}</span><span className="text-sm font-medium">{label}</span></li>)}</ol>
+      <p className="mt-4 text-xs text-text-secondary">{en?"Illustrative concept, not a live course or booking.":"Illustration conceptuelle, aucun cours ni inscription réelle."}</p>
+    </div>
+  </div>;
+}
+
+export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: ReactNode}) {
+  const locale = useLocale() === "en" ? "en" : "fr";
   const t = useTranslations("welcome");
   const nav = useTranslations("nav");
-  const locale = useLocale() as "fr" | "en";
-  const [activeDoor, setActiveDoor] = useState<DoorKey | null>(null);
-  const mainDoors = DOORS.filter((door) => door.key !== "lms");
-  const virtualDoor = DOORS.find((door) => door.key === "lms");
+  const s = homeStory[locale];
+  const [selected, setSelected] = useState<StoryKey>("finance");
   const demo = demoPath(locale);
-  const trackDemo = (location: "hub_nav_contact" | "hub_hero_demo" | "hub_benefits_demo") => track("cta_click", { location, locale });
+  const trackDemo = (location: "hub_nav_contact" | "hub_hero_demo" | "hub_benefits_demo") => track("cta_click", {location, locale});
+  const scene = s.scenes[selected];
 
   return (
-    <main className="min-h-screen overflow-hidden scroll-smooth bg-bg text-text">
-      <SiteNav
-        logo={<Logo className="[&_img]:h-9" />}
-        libelles={{ ouvrirMenu: nav("menuOpen"), fermerMenu: nav("menuClose") }}
-        seuilLiens="xl"
-        liens={navigationMarketing(locale)}
-        action={({ fermerMenu, contexte }) => (
-          <a
-            href={demo}
-            onClick={() => {
-              fermerMenu();
-              trackDemo("hub_nav_contact");
-            }}
-            className={
-              contexte === "barre"
-                ? "inline-flex min-h-11 items-center whitespace-nowrap rounded border border-accent bg-accent px-3 text-sm font-medium text-white transition-all hover:bg-accent-hover"
-                : "min-h-11 font-serif text-[1.75rem] font-light text-accent"
-            }
-          >
-            {t("conversion.nav")}
-          </a>
-        )}
-      />
+    <main className="min-h-screen overflow-clip bg-bg text-text">
+      <SiteNav logo={<Logo className="[&_img]:h-9"/>} libelles={{ouvrirMenu:nav("menuOpen"),fermerMenu:nav("menuClose")}}
+        seuilLiens="xl" liens={navigationMarketing(locale)}
+        action={({fermerMenu,contexte})=><a href={demo} onClick={()=>{fermerMenu();trackDemo("hub_nav_contact")}}
+          className={contexte==="barre"?"inline-flex min-h-11 items-center whitespace-nowrap rounded border border-accent bg-accent px-3 text-sm font-medium text-white hover:bg-accent-hover":"min-h-11 font-serif text-[1.75rem] font-light text-accent"}>{t("conversion.nav")}</a>}/>
 
-
-      <section className="relative flex items-center pt-20 lg:min-h-[78vh]">
-        <div className="absolute inset-0 opacity-70" aria-hidden>
-          <div className="hub-grid absolute inset-0" />
-          <div className="hub-stage absolute inset-x-0 top-20 mx-auto h-[42rem] max-w-5xl" />
-        </div>
-
-        <div className="container relative z-10 grid gap-8 py-10 lg:gap-12 lg:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-          <div className="animate-fade-up">
-            <p className="mb-5 inline-flex rounded border border-border bg-bg-card px-3 py-1 text-xs font-medium text-text-secondary shadow-[0_10px_30px_rgba(0,0,0,0.04)]">
-              {t("kicker")}
-            </p>
-            <h1 className="max-w-[17ch] font-serif text-[clamp(2.2rem,5.7vw,4.5rem)] font-light leading-[1.06] text-text">
-              {t("title")}
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-text-secondary md:text-lg">
-              {t("subtitle")}
-            </p>
-            <p className="mt-4 max-w-md text-sm text-text-secondary">
-              {t("footNote")}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={demo} data-testid="home-demo" onClick={() => trackDemo("hub_hero_demo")} className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-accent px-5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">
-                {t("conversion.primary")} <ArrowRight className="h-4 w-4" aria-hidden />
-              </a>
-              <a href="#univers" className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-border-strong bg-bg-card px-5 text-sm font-semibold text-text hover:border-accent">
-                {t("conversion.explore")} <ChevronDown className="h-4 w-4" aria-hidden />
-              </a>
-              {/* La porte des familles. Elle ne vivait que dans la barre de
-                  navigation, c'est-a-dire nulle part sur mobile tant que le
-                  menu reste ferme. */}
-              <a
-                href={`/${locale}/inscription`}
-                onClick={() => track("cta_click", { location: "hub_inscription", locale })}
-                aria-label={nav("inscriptionAria")}
-                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline-offset-4 hover:underline"
-              >
-                <GraduationCap className="h-4 w-4" aria-hidden />
-                {t("conversion.student")}
-              </a>
+      <section className="relative isolate overflow-hidden bg-[#08152d] pt-24 text-white">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_25%,#173b78_0%,transparent_60%)]"/>
+        <div className={wide+" relative grid min-h-[calc(88svh-6rem)] items-center gap-12 py-12 md:py-16 lg:grid-cols-[1.08fr_0.92fr] lg:py-20"}>
+          <div className="min-w-0">
+            <p className="mb-5 font-mono text-xs uppercase tracking-[0.13em] text-[#b5d2ff]">{s.kicker}</p>
+            <h1 className="max-w-[16ch] font-serif text-[clamp(2.8rem,6.3vw,6rem)] font-light leading-[1.02] tracking-tight [overflow-wrap:anywhere]">{s.title}</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-200 md:text-xl">{s.lead}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={demo} data-testid="home-demo" onClick={()=>trackDemo("hub_hero_demo")} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#08152d] hover:bg-blue-100">{s.demo}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
+              <a href="#benefices-kl" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-slate-400 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">{s.discover}<ChevronDown className="h-4 w-4 shrink-0" aria-hidden/></a>
+            </div>
+            <a href={`/${locale}/inscription`} onClick={()=>track("cta_click",{location:"hub_inscription",locale})} aria-label={nav("inscriptionAria")}
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#b5d2ff] underline-offset-4 hover:underline"><GraduationCap className="h-4 w-4" aria-hidden/>{s.student}</a>
+          </div>
+          <div className="min-w-0">
+            <h2 className="mb-4 font-serif text-2xl font-light md:text-3xl">{s.choose}</h2>
+            <div className="problem-bento grid grid-cols-2 gap-2 lg:gap-3" role="group" aria-label={s.choose}>
+              {storyKeys.map((key,i)=><button type="button" key={key} data-testid={`home-scene-${key}`} aria-pressed={selected===key} onClick={()=>setSelected(key)}
+                className={"group flex min-h-[6.5rem] min-w-0 flex-col justify-between rounded-xl border p-3 sm:p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white "+(selected===key?"border-white bg-white text-[#08152d]":"border-slate-500 bg-[#132649] text-white hover:bg-[#213a69]")}>
+                <span className={"font-mono text-xs "+(selected===key?"text-[#0453cb]":"text-[#b5d2ff]")}>0{i+1}</span>
+                <span className="mt-3 text-sm font-semibold leading-snug md:text-base">{s.scenes[key].short}</span>
+              </button>)}
+            </div>
+            <div className="mt-4 rounded-xl border border-slate-500 bg-[#102342] p-5 md:p-6" aria-live="polite" data-testid="home-scene-preview">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#b5d2ff]">{scene.role}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-200">{scene.pain}</p>
+              <a href={`#probleme-${selected}`} data-testid="home-scene-link" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">{s.explore}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
             </div>
           </div>
-
-          <HeroBento label={t("selector.eyebrow")} conceptLabel={locale === "fr" ? "Aperçu conceptuel" : "Concept preview"}
-            cards={DOORS.map(({key,href,image}) => ({
-              key, href: `/${locale}${href}`, image, label: t(`doors.${key}.name`),
-              detail: key === "lms" ? t("doors.lms.tag") : t(`doors.${key}.metric`),
-              conceptual: key === "lms",
-            }))} />
         </div>
       </section>
 
       {bandeauEtablissements}
 
-      <section aria-labelledby="benefices-kl" className="container py-14 md:py-20">
-        <div className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">{t("benefits.eyebrow")}</p>
-          <h2 id="benefices-kl" className="mt-3 font-serif text-3xl font-light leading-tight md:text-5xl">{t("benefits.title")}</h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-secondary">{t("benefits.intro")}</p>
+      <div id="benefices-kl" className="scroll-mt-20">
+        {storyKeys.map((key,i)=>{
+          const item=s.scenes[key],visual=VISUALS[key],concept=key==="enseignement";
+          return <section key={key} id={`probleme-${key}`} data-testid={`home-problem-${key}`} aria-labelledby={`story-title-${key}`}
+            className={"scroll-mt-20 border-t border-border "+(i%2===0?"bg-bg":"bg-bg-alt")}>
+            <div className={wide+" grid items-center gap-10 py-16 md:py-24 lg:min-h-[82vh] lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-16 lg:py-28"}>
+              <div className={"min-w-0 "+(i%2===1?"lg:order-2":"")}>
+                <p className="font-mono text-xs uppercase tracking-[0.11em] text-accent">0{i+1} / {item.role}</p>
+                <h2 id={`story-title-${key}`} className="mt-4 max-w-[22ch] font-serif text-[clamp(2.2rem,4.5vw,4.6rem)] font-light leading-[1.07] tracking-tight [overflow-wrap:anywhere]">{item.headline}</h2>
+                <div className="mt-6 space-y-6">
+                  <div className="border-l-2 border-border-strong pl-4"><p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">{s.before}</p><p className="mt-2 text-base leading-relaxed text-text-secondary md:text-lg">{item.pain}</p></div>
+                  <div className="border-l-2 border-accent pl-4"><p className="text-xs font-semibold uppercase tracking-wider text-accent">{concept?s.vision:s.after}</p><p className="mt-2 text-base leading-relaxed md:text-lg">{item.response}</p></div>
+                </div>
+                <a href={`/${locale}${visual.href}`} className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">{item.link}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
+              </div>
+              <figure className={"min-w-0 rounded-2xl border border-border bg-bg-card p-4 shadow-lg sm:p-6 "+(i%2===1?"lg:order-1":"")}>
+                <div className="mb-4 flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs uppercase tracking-wider text-text-secondary">{concept?s.vision:s.evidence}</span>
+                  <span aria-hidden className="flex shrink-0 gap-1.5"><i className="h-2 w-2 rounded-full bg-[#F58220]"/><i className="h-2 w-2 rounded-full bg-[#0453cb]"/><i className="h-2 w-2 rounded-full bg-border-strong"/></span>
+                </div>
+                {concept?<LearningVision locale={locale}/>:<Image src={visual.image} width={visual.width} height={visual.height} alt="" sizes="(max-width:1023px) 92vw, 52vw" quality={75} className="h-auto w-full rounded-lg border border-border bg-bg-alt object-contain"/>}
+                <figcaption className="mt-6">
+                  <p className="font-serif text-2xl font-light leading-tight sm:text-3xl">{item.outcome}</p>
+                  <ul className="mt-4 grid gap-3">
+                    {item.moves.map(move=><li key={move} className="flex items-start gap-3 text-sm font-medium leading-relaxed"><CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden/>{move}</li>)}
+                  </ul>
+                </figcaption>
+              </figure>
+            </div>
+          </section>;
+        })}
+      </div>
+
+      <section id="univers" className="scroll-mt-20 border-t border-border bg-bg-alt py-16 md:py-24" aria-labelledby="identity-heading">
+        <div className={wide}>
+          <p className="font-mono text-xs uppercase tracking-wider text-accent">{t("selector.eyebrow")}</p>
+          <h2 id="identity-heading" className="mt-4 max-w-3xl font-serif text-[clamp(2.4rem,5vw,4.5rem)] font-light leading-tight">{s.identity}</h2>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-text-secondary">{s.identityIntro}</p>
+          <div className="mt-8">
+            <HeroBento label={t("selector.eyebrow")} conceptLabel={s.vision} cards={DOORS.map(({key,href,image})=>({key,href:`/${locale}${href}`,image,label:t(`doors.${key}.name`),detail:t(`doors.${key}.desc`),conceptual:key==="lms"}))}/>
+          </div>
         </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {(["finance", "academic", "governance"] as const).map((key, index) => (
-            <article key={key} className="flex flex-col rounded-lg border border-border bg-bg-card p-6 md:p-7">
-              <span aria-hidden className="font-mono text-sm text-accent">0{index + 1}</span>
-              <h3 className="mt-5 font-serif text-2xl font-light leading-tight">{t(`benefits.${key}.title`)}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-text-secondary">{t(`benefits.${key}.description`)}</p>
-              <p className="mt-5 border-t border-border pt-4 text-sm font-medium text-text">{t(`benefits.${key}.outcome`)}</p>
-              <Link href={solutionPath(key === "academic" ? "scolarite" : key === "governance" ? "gouvernance" : "finance")} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline">{locale === "en" ? "Explore this solution" : "Découvrir cette solution"} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-            </article>
-          ))}
-        </div>
-        <a href={demo} onClick={() => trackDemo("hub_benefits_demo")} className="mt-7 inline-flex min-h-11 items-center gap-2 rounded border border-accent px-4 text-sm font-semibold text-accent hover:bg-accent hover:text-white">{t("conversion.primary")} <ArrowRight className="h-4 w-4" aria-hidden /></a>
       </section>
 
-      <section className="container pb-12"><div className="grid gap-5 rounded-xl border border-border bg-bg-card p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8"><div><p className="font-mono text-xs uppercase tracking-wider text-accent">{locale==="fr"?"Outil gratuit":"Free tool"}</p><h2 className="mt-3 font-serif text-2xl font-light md:text-3xl">{locale==="fr"?"Où en êtes-vous dans votre transformation numérique ?":"How far along is your digital transformation?"}</h2><p className="mt-3 text-sm text-text-secondary">{locale==="fr"?"12 questions, six dimensions et des recommandations immédiates, sans inscription.":"12 questions, six dimensions and immediate recommendations, no registration."}</p></div><Link href="/diagnostic" className="inline-flex min-h-11 items-center gap-2 rounded bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover">{locale==="fr"?"Faire le diagnostic":"Start assessment"}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></Link></div></section>
-      <section className="container pb-12"><h2 className="font-serif text-2xl font-light md:text-3xl">{locale==="fr"?"Calculez avec vos propres hypothèses":"Calculate with your own assumptions"}</h2><div className="mt-4 grid gap-3 md:grid-cols-2"><a href={`/${locale}/outils/recettes`} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-5 text-sm font-semibold text-accent hover:underline">{locale==="fr"?"Simulateur de recettes scolaires":"School fee collection simulator"}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a><a href={`/${locale}/outils/charge-administrative`} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-5 text-sm font-semibold text-accent hover:underline">{locale==="fr"?"Estimateur de charge administrative":"Administrative workload estimator"}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a></div></section>
-      <section className="container pb-12"><div className="rounded-xl border border-border bg-bg-card p-6 md:p-8"><h2 className="font-serif text-2xl font-light">{locale==="fr"?"Préparez votre démonstration":"Prepare your demonstration"}</h2><p className="mt-3 text-sm text-text-secondary">{locale==="fr"?"Échangez avec notre équipe en ligne, sans questionnaire préalable.":"Meet our team online, without a preliminary questionnaire."}</p><a href={`/${locale}/demonstration`} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded bg-accent px-4 py-2 text-sm font-semibold text-white">{locale==="fr"?"Réserver une démonstration":"Book a demonstration"}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a></div></section>
-      <section id="univers" className="relative z-10 scroll-mt-20 px-4 pb-20 md:px-6">
-        <div className="container mb-7 flex items-end justify-between gap-6">
-          <div>
-            <p className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-text-muted">{t("selector.eyebrow")}</p>
-            <h2 className="mt-2 font-serif text-3xl font-light text-accent md:text-5xl">{t("selector.title")}</h2>
-          </div>
-          <p className="hidden max-w-sm text-sm leading-relaxed text-text-secondary md:block">{t("selector.intro")}</p>
+      <section className={wide+" py-14 md:py-20"} aria-labelledby="optional-heading">
+        <h2 id="optional-heading" className="font-serif text-3xl font-light md:text-4xl">{s.optional}</h2>
+        <p className="mt-3 text-text-secondary">{s.optionalIntro}</p>
+        <div className="mt-6 grid gap-3 md:grid-cols-3">
+          {["/diagnostic","/outils/recettes","/outils/charge-administrative"].map((href,i)=><a key={href} href={`/${locale}${href}`} className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-4 text-sm font-semibold text-accent hover:underline">{s.tools[i]}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>)}
         </div>
-
-        <div className="mx-auto grid max-w-[118rem] grid-cols-1 gap-3 lg:grid-cols-3">
-          {mainDoors.map(({ key, href, Icon, image, tone, accent }) => {
-            const isActive = activeDoor === key;
-            const isMuted = activeDoor !== null && !isActive;
-            // Native navigation for the dedicated school route: avoid stale
-            // canonical tags observed during early App Router transitions.
-            const DoorLink = key === "grande-ecole" ? "a" : Link;
-
-            return (
-              <m.article
-                key={key}
-                onMouseEnter={() => setActiveDoor(key)}
-                onMouseLeave={() => setActiveDoor(null)}
-                onFocus={() => setActiveDoor(key)}
-                onBlur={() => setActiveDoor(null)}
-                className="group relative min-h-[28rem] overflow-hidden rounded-lg border border-border bg-[#08152d] shadow-[0_24px_75px_rgba(4,83,203,0.14)] outline-none [transform-style:preserve-3d] min-w-0"
-              >
-                {/* Le parent porte deja `relative overflow-hidden` : `fill`
-                    fonctionne sans changer le balisage, et l'image passe enfin
-                    par l'optimiseur — 726 ko de PNG deviennent 8 ko d'AVIF. */}
-                <Image
-                  src={image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  quality={70}
-                  className={[
-                    "object-cover object-top transition duration-700",
-                    isMuted ? "scale-[1.01] opacity-45 grayscale" : "scale-100 opacity-75 group-hover:scale-[1.055] group-hover:opacity-95",
-                  ].join(" ")}
-                />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,21,45,0.04),rgba(8,21,45,0.86))]" />
-                <div className={`absolute inset-0 bg-gradient-to-br ${tone} transition-opacity duration-500 ${isActive ? "opacity-20" : "opacity-50"}`} />
-
-                <div className="absolute inset-x-5 top-5 flex items-center justify-between">
-                  <span className="rounded border border-white/25 bg-white/15 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-                    {t(`doors.${key}.tag`)}
-                  </span>
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded border border-white/30 bg-white/15 text-white backdrop-blur-sm">
-                    <Icon className="h-5 w-5" aria-hidden />
-                  </span>
-                </div>
-
-                <div className="relative flex h-full min-h-[28rem] flex-col justify-end p-5 text-white md:p-6">
-                  <p className="mb-3 max-w-sm font-mono text-[0.72rem] uppercase tracking-[0.08em] text-white/70">
-                    {t(`doors.${key}.power`)}
-                  </p>
-                  <h2 className="max-w-[14ch] font-serif text-3xl font-light leading-tight text-white xl:text-4xl">
-                    {t(`doors.${key}.name`)}
-                  </h2>
-                  <p className="mt-5 max-w-xl text-sm font-medium leading-relaxed text-white/90 md:text-base">
-                    {t(`doors.${key}.desc`)}
-                  </p>
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-white/22 bg-white/12 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
-                      {t(`doors.${key}.metric`)}
-                    </span>
-                    <span className="rounded border border-white/22 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-sm">
-                      {key === "college" ? t("selector.compatibleCollege") : t("selector.compatibleUniversity")}
-                    </span>
-                  </div>
-                  <DoorLink
-                    href={key === "grande-ecole" ? `/${locale}${href}` : href}
-                    className="mt-7 inline-flex min-h-11 w-fit items-center gap-2 rounded border border-white/28 bg-white px-4 text-sm font-semibold text-[#08152d] transition-all group-hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                    style={{ boxShadow: `0 16px 35px ${accent}2d` }}
-                  >
-                    {t(`doors.${key}.cta`)}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                  </DoorLink>
-                </div>
-              </m.article>
-            );
-          })}
-        </div>
-
-        {virtualDoor && (
-          <div className="container mt-4">
-            <Link
-              href={virtualDoor.href}
-              className="group grid gap-4 rounded-lg border border-border bg-bg-card p-4 shadow-[0_18px_50px_rgba(0,0,0,0.06)] transition-all hover:-translate-y-0.5 hover:border-border-strong md:grid-cols-[auto_1fr_auto] md:items-center md:p-5"
-            >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded border border-border bg-bg-alt text-accent">
-                <virtualDoor.Icon className="h-5 w-5" aria-hidden />
-              </span>
-              <span>
-                <span className="block font-mono text-[0.72rem] uppercase tracking-[0.08em] text-text-muted">{t("selector.virtualTag")}</span>
-                <span className="mt-1 block font-serif text-2xl font-light text-text">{t("selector.virtualTitle")}</span>
-                <span className="mt-1 block text-sm leading-relaxed text-text-secondary">{t("selector.virtualText")}</span>
-              </span>
-              <span className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent">
-                {t("selector.virtualPrimary")}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-              </span>
-            </Link>
-          </div>
-        )}
       </section>
-
-      <style jsx>{`
-        .hub-grid {
-          background-image:
-            linear-gradient(var(--border) 1px, transparent 1px),
-            linear-gradient(90deg, var(--border) 1px, transparent 1px);
-          background-size: 56px 56px;
-          mask-image: radial-gradient(circle at 50% 35%, black, transparent 70%);
-          opacity: 0.28;
-        }
-
-        .hub-stage {
-          background: linear-gradient(135deg, rgba(4, 83, 203, 0.14), rgba(245, 130, 32, 0.12));
-          clip-path: polygon(8% 10%, 92% 0, 100% 72%, 18% 100%);
-        }
-
-      `}</style>
+      <section className="bg-[#08152d] py-14 text-white md:py-20">
+        <div className={wide+" grid items-end gap-8 lg:grid-cols-[1fr_auto]"}>
+          <div><h2 className="max-w-4xl font-serif text-4xl font-light leading-tight md:text-6xl">{s.close}</h2><p className="mt-5 max-w-2xl text-lg text-slate-200">{s.closeText}</p></div>
+          <a href={demo} onClick={()=>trackDemo("hub_benefits_demo")} className="inline-flex min-h-12 w-fit items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#08152d] hover:bg-blue-100">{s.demo}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
+        </div>
+      </section>
     </main>
   );
 }

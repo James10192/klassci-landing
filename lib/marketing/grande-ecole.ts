@@ -1,23 +1,23 @@
 export const grandeEcole = {
   "fr": {
     "label": "Grandes écoles",
-    "meta": "Logiciel de gestion des grandes écoles et formations BTS",
-    "title": "Pilotez vos filières, vos promotions et vos résultats.",
-    "intro": "KLASSCI accompagne les grandes écoles dans la gestion des inscriptions, des formations BTS ou LMD, de la scolarité et des encaissements.",
+    "meta": "Logiciel de gestion des grandes écoles BTS",
+    "title": "Pilotez vos filières BTS, vos promotions et vos résultats.",
+    "intro": "KLASSCI Grande École est l’édition dédiée aux cursus BTS : inscriptions, filières, classes, notes, résultats et encaissements.",
     "cta": "Demander une démonstration",
     "note": "Périmètre et paramétrage à valider selon les filières de votre école.",
     "alt": "Écran de résultats et bulletins KLASSCI",
     "caption": "Capture du socle enseignement supérieur de KLASSCI.",
-    "pathways": "Des parcours différents, un socle commun",
-    "pathIntro": "Une grande école peut proposer plusieurs types de cursus. Identifions les règles et les processus applicables à vos formations.",
+    "pathways": "Un environnement conçu pour vos filières BTS",
+    "pathIntro": "Organisez chaque promotion BTS selon ses règles académiques. Les cursus universitaires LMD disposent d’une édition distincte.",
     "programmes": [
       [
-        "BTS et formations professionnelles",
+        "Filières et promotions BTS",
         "Organisez les filières, classes, notes et résultats selon les règles applicables à votre cursus."
       ],
       [
-        "LMD et parcours mixtes",
-        "Structurez les semestres, UE, ECUE et crédits lorsque vos formations relèvent du LMD."
+        "Notes, délibérations et résultats",
+        "Préparez les évaluations et le suivi des résultats selon les paramètres applicables au BTS."
       ]
     ],
     "workflow": "Du dossier étudiant à la décision pédagogique",
@@ -51,29 +51,29 @@ export const grandeEcole = {
         "/solutions/gouvernance"
       ]
     ],
-    "question": "Notre école propose à la fois BTS et LMD : comment procéder ?",
-    "answer": "Les deux parcours peuvent relever du même socle d’enseignement supérieur. La démonstration permet de préciser les règles, le périmètre et les éventuels besoins de configuration ou d'offre complémentaire. La conformité aux nouvelles règles du BTS doit être vérifiée avant toute promesse de prise en charge.",
+    "question": "Vous recherchez plutôt un parcours universitaire LMD ?",
+    "answer": "KLASSCI Grande École s’adresse aux cursus BTS. Pour les semestres, crédits et parcours LMD, découvrez KLASSCI Université. Pour les autres formations et les cours en ligne, le nouveau KLASSCI LMS est en développement. Le paramétrage BTS doit être vérifié lors de la démonstration.",
     "university": "Découvrir aussi KLASSCI Université"
   },
   "en": {
     "label": "Higher education schools",
-    "meta": "Management software for higher education schools and BTS programmes",
-    "title": "Manage your programmes, cohorts and results.",
-    "intro": "KLASSCI supports higher education schools with admissions, BTS or LMD programmes, academic operations and fee collections.",
+    "meta": "Management software for BTS higher education schools",
+    "title": "Manage your BTS programmes, cohorts and results.",
+    "intro": "KLASSCI Higher Education School is dedicated to BTS programmes: admissions, classes, grades, results and fee collections.",
     "cta": "Request a demo",
     "note": "Scope and configuration to be reviewed for your programmes.",
     "alt": "KLASSCI results and report cards screen",
     "caption": "Screenshot of KLASSCI’s shared higher education platform.",
-    "pathways": "Different pathways, a shared foundation",
-    "pathIntro": "A higher education school may offer several types of programmes. Identify the rules and processes applicable to each.",
+    "pathways": "An environment designed for BTS programmes",
+    "pathIntro": "Organise BTS cohorts according to their academic rules. University LMD programmes have a separate edition.",
     "programmes": [
       [
-        "BTS and vocational programmes",
+        "BTS programmes and cohorts",
         "Organise programmes, classes, grades and results according to applicable rules."
       ],
       [
-        "LMD and mixed pathways",
-        "Structure semesters, course units and credits when your programmes follow LMD."
+        "Grades, deliberations and results",
+        "Prepare assessments and result tracking according to applicable BTS settings."
       ]
     ],
     "workflow": "From student records to academic decisions",
@@ -107,8 +107,8 @@ export const grandeEcole = {
         "/solutions/gouvernance"
       ]
     ],
-    "question": "What if our school offers both BTS and LMD?",
-    "answer": "Both pathways can use the shared higher education foundation. A demonstration helps clarify rules, scope and any additional configuration or offer. Support for newly introduced BTS requirements must be verified before any commitment.",
+    "question": "Looking for a university LMD pathway instead?",
+    "answer": "KLASSCI Higher Education School serves BTS programmes. For semesters, credits and LMD pathways, explore KLASSCI University. For other training and online courses, the new KLASSCI LMS is in development. BTS configuration should be reviewed during the demonstration.",
     "university": "Also explore KLASSCI University"
   }
 } as const;

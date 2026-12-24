@@ -1,7 +1,7 @@
 {
   "welcome": {
     "metaTitle": "KLASSCI, school management software",
-    "metaDescription": "KLASSCI centralises academic operations, enrolment and finance for universities, higher education schools and secondary schools. Discover the solution for your institution.",
+    "metaDescription": "Scattered payments, duplicate records and difficult decisions? KLASSCI connects teams at LMD universities, BTS schools and secondary schools.",
     "badge": "Welcome to KLASSCI",
     "title": "Run your institution with confidence.",
     "kicker": "The all-in-one African education SaaS, born in Côte d'Ivoire.",
@@ -9,8 +9,8 @@
     "doors": {
       "universite": {
         "tag": "Higher education",
-        "name": "University",
-        "desc": "LMD, semesters, credits, accounting and administration for higher education.",
+        "name": "University · LMD",
+        "desc": "Bachelor, Master and Doctorate: semesters, course units, credits and academic decisions.",
         "cta": "Discover",
         "power": "Higher-ed command",
         "metric": "LMD · credits · governance"
@@ -25,17 +25,17 @@
       },
       "lms": {
         "tag": "Vision in development",
-        "name": "Digital learning",
-        "desc": "Courses, pathways and knowledge sharing for institutions, trainers and learners.",
+        "name": "KLASSCI LMS",
+        "desc": "Online courses for schools, planned cohort programmes, workshops and independent learning.",
         "cta": "Explore"
       },
       "grande-ecole": {
         "tag": "Higher education",
-        "name": "Higher education school",
-        "desc": "BTS, vocational programmes and LMD pathways. Cohort and results tracking.",
+        "name": "Higher education school · BTS",
+        "desc": "BTS programmes, cohorts, enrolment, grades and results tracking.",
         "cta": "Discover",
         "power": "Professional education",
-        "metric": "BTS · LMD · cohorts"
+        "metric": "BTS · programmes · cohorts"
       }
     },
     "selector": {

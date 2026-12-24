@@ -50,7 +50,7 @@ export function Footer() {
   // Dedicated school segment while preserving existing footer translations.
   const produit = columns.find(column => column.links.some(link => link.href === "/universite"));
   if (produit) {
-    produit.links = produit.links.flatMap(link => link.href === "/universite" ? [{...link,label:locale === "en" ? "University" : "Université"},{label:locale === "en" ? "Higher education schools" : "Grande École",href:"/grande-ecole"}] : [link]);
+    produit.links = produit.links.flatMap(link => link.href === "/universite" ? [{...link,label:locale === "en" ? "University · LMD" : "Université · LMD"},{label:locale === "en" ? "Higher education schools · BTS" : "Grande École · BTS",href:"/grande-ecole"}] : [link]);
   }
   const social = t.raw("social") as Record<string, string>;
 

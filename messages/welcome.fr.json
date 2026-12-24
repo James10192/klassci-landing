@@ -1,7 +1,7 @@
 {
   "welcome": {
     "metaTitle": "KLASSCI, le logiciel de gestion scolaire",
-    "metaDescription": "KLASSCI centralise la scolarité, les inscriptions et les finances des universités, grandes écoles, collèges et lycées. Découvrez la solution adaptée à votre établissement.",
+    "metaDescription": "Des paiements dispersés, des dossiers ressaisis et des décisions difficiles ? KLASSCI relie les équipes des universités LMD, grandes écoles BTS, collèges et lycées.",
     "badge": "Bienvenue dans KLASSCI",
     "title": "Pilotez votre établissement en confiance.",
     "kicker": "Le SaaS éducatif africain tout-en-un, né en Côte d'Ivoire.",
@@ -9,8 +9,8 @@
     "doors": {
       "universite": {
         "tag": "Enseignement supérieur",
-        "name": "Université",
-        "desc": "LMD, semestres, crédits, comptabilité. Le système complet pour le supérieur.",
+        "name": "Université · LMD",
+        "desc": "Licence, Master, Doctorat : semestres, UE, crédits et décisions académiques.",
         "cta": "Découvrir",
         "power": "Pilotage supérieur",
         "metric": "LMD · crédits · gouvernance"
@@ -25,17 +25,17 @@
       },
       "lms": {
         "tag": "Vision en développement",
-        "name": "Formation numérique",
-        "desc": "Cours, parcours et transmission du savoir pour établissements, formateurs et apprenants.",
+        "name": "KLASSCI LMS",
+        "desc": "Cours en ligne pour les écoles, formations par cohortes, ateliers et parcours indépendants envisagés.",
         "cta": "Explorer"
       },
       "grande-ecole": {
         "tag": "Enseignement supérieur",
-        "name": "Grande École",
-        "desc": "Filières BTS, formations professionnelles et cursus LMD. Suivi des promotions et résultats.",
+        "name": "Grande École · BTS",
+        "desc": "Filières BTS, promotions, inscriptions, notes et suivi des résultats.",
         "cta": "Découvrir",
         "power": "Formation et professionnalisation",
-        "metric": "BTS · LMD · promotions"
+        "metric": "BTS · filières · promotions"
       }
     },
     "selector": {

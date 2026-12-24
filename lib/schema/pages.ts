@@ -138,12 +138,12 @@ const NOM_EDITION: Record<Edition, string> = {
 
 const LIBELLE_EDITION: Record<Locale, Record<Edition, string>> = {
   fr: {
-    universite: "Universite et grandes ecoles",
+    universite: "Universite LMD",
     college: "College et lycee",
     lms: "Classe virtuelle",
   },
   en: {
-    universite: "University and higher education",
+    universite: "University LMD",
     college: "Secondary school",
     lms: "Virtual classroom",
   },

@@ -475,3 +475,12 @@ html.dark .gradient-text {
 @media (prefers-reduced-motion: reduce) {
   .hero-bento { transition: none; }
 }
+
+/* A problem-first grid grows visually on hover/focus. Selection remains a
+   deliberate button press; mobile/touch and reduced motion stay fully usable. */
+@media (min-width: 1024px) and (hover: hover) {
+  .problem-bento { grid-template-columns: minmax(0,1fr) minmax(0,1fr); transition: grid-template-columns 200ms ease; }
+  .problem-bento:has(button:nth-child(odd):is(:hover,:focus-visible)) { grid-template-columns: minmax(0,1.22fr) minmax(0,.78fr); }
+  .problem-bento:has(button:nth-child(even):is(:hover,:focus-visible)) { grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); }
+}
+@media (prefers-reduced-motion: reduce) { .problem-bento { transition: none; } }
