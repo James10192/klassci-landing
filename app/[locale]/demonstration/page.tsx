@@ -4,6 +4,10 @@ import {DemoPage} from "@/components/marketing/demo-page";
 import {demoBookingUrl} from "@/lib/marketing/demo-booking";
 import {buildUniverseMetadata} from "@/lib/seo";
 
+// Resolve the deployment's approved scheduling URL per request, not at build time.
+// This allows booking to be enabled/disabled independently of the static homepage.
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}) {
   const {locale:raw}=await params;
   const locale=raw==="en"?"en":"fr";

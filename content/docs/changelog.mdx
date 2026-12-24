@@ -17,7 +17,120 @@ Le format suit librement [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/
   Cette livraison est mise à disposition progressivement. La disponibilité des nouveautés dépend de la version installée dans chaque établissement. Les illustrations seront complétées avec les captures de recette.
 </Callout>
 
+### Ajouts
+
+- **Jury LMD** — Le PV annuel Excel et PDF détaille les notes de chaque semestre. Depuis les résultats de la classe, le formulaire de préparation du jury conserve la classe, l’année et le semestre sélectionnés.
+
+- **Diplômes et jurys LMD.** Depuis la fiche de l’étudiant, retrouvez ses demandes, préparez le procès-verbal du jury ou reprenez un dossier historique. Le registre signale les écarts entre la fiche, l’identité validée et le procès-verbal. L’étudiant suit ses demandes et télécharge ses originaux vérifiables par QR.
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-registre-avant.webp" apres="/img/changelog/2026-12/dec19-registre-apres.webp" alt="Registre des diplômes" legende="Les demandes, les modèles et les émissions par lot sont regroupés en haut du registre. Données fictives de recette CI." />
+
+- **Deux attestations à personnaliser.** Dans le registre LMD, préparez l’attestation de diplôme et l’attestation d’authenticité. Reprenez le nom, le logo, le sous-titre et les couleurs de votre établissement. Ajustez les libellés, l’ordre des blocs, la bordure, le filigrane, la signature et la position du cachet électronique visible (CEV). Vérifiez les PDF des attestations et des procès-verbaux à l’écran. La page de vérification du QR reprend l’identité de l’établissement.
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-modeles-avant.webp" apres="/img/changelog/2026-12/dec19-modeles-apres.webp" alt="Modèles de documents LMD" legende="Le guide accompagne la préparation des modèles LMD. Données fictives de recette CI." />
+
+- **Validation des diplômes.** Par défaut, une autre personne contrôle le dossier. Dans les paramètres généraux, la direction peut autoriser l’agent habilité à confirmer sa propre saisie ou activer la validation automatique des dossiers complets saisis par un agent habilité. L’historique indique le mode utilisé. Vous pouvez rouvrir le PDF émis depuis le dossier.
+
 ### Améliorations
+
+- **Bilan de rentrée et rapport annuel.** À la rentrée, filtrez les classes pour comparer inscriptions, enseignants et emplois du temps. Le rapport annuel rapproche les effectifs et regroupe les résultats et les saisies à vérifier. Les deux PDF reprennent l’en-tête de l’établissement.
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-annuel-avant.webp" apres="/img/changelog/2026-12/dec19-annuel-apres.webp" alt="Rapport annuel" legende="Le bilan annuel regroupe les effectifs et les évaluations de l’année choisie. Données fictives de recette CI." />
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-rentree-avant.webp" apres="/img/changelog/2026-12/dec19-rentree-apres.webp" alt="Bilan de rentrée" legende="Le bilan distingue les dossiers finalisés et les classes à organiser. Données fictives de recette CI." />
+
+- **Rapport de fin de semestre.** Choisissez le semestre pour repérer les classes à relancer. Filtrez les matières par classe, état de saisie, moyenne ou absence. Retrouvez les évaluations passées, les notes manquantes, les moyennes sur 20, la répartition des notes et la part des notes atteignant 10/20. Les effectifs sont regroupés en haut du bilan pour laisser plus de place aux points à surveiller. Les indicateurs annuels restent séparés. Le PDF reprend l’en-tête de l’école et les longues listes de matières restent lisibles sur téléphone et à l’impression. Les anciens liens fonctionnent toujours.
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-semestre-avant.webp" apres="/img/changelog/2026-12/dec19-semestre-apres.webp" alt="Rapport de fin de semestre" legende="Le filtre de semestre permet de repérer les évaluations sans saisie. Données fictives de recette CI." />
+
+- **Planning et séances.** Sélectionnez l’année et recherchez une classe, un niveau ou une filière. Le planning LMD affiche les matières du semestre et donne accès au suivi des heures depuis une séance. La liste distingue les séances filtrées des conflits à l’échelle de l’école. Un emploi du temps actif affiche aussi sa période d’application.
+
+- **Classes, notes et bulletins.** Les cartes affichent l’année consultée. Les effectifs et les résultats portent par défaut sur les inscriptions validées. Les autres statuts restent consultables. Sans bulletin, la moyenne des évaluations est indiquée comme provisoire. Les décisions sans résultats restent à vérifier. Les étudiants consultent leurs bulletins publiés.
+
+- **Notes Excel.** Pour les anciennes fiches avec une seule moyenne sur 20, l’import propose une évaluation « Moyenne transmise ». L’aperçu signale les doublons. Un doublon ou une note différente d’une note existante bloque le fichier entier. Les notes identiques restent inchangées.
+
+- **Inscriptions et frais.** Sur téléphone, les six filtres tiennent sur deux colonnes. Le registre conserve les filtres lors d’un changement d’année ou de système. La scolarité retrouve les frais applicables et les soldes par souscription. Un barème manquant est signalé à l’inscription. En réinscription, un solde indisponible se distingue d’un dossier soldé.
+
+  <AvantApres avant="/img/changelog/2026-12/dec19-inscriptions-avant.webp" apres="/img/changelog/2026-12/dec19-inscriptions-apres.webp" alt="Inscriptions sur téléphone" legende="Les six filtres tiennent sur deux colonnes sur téléphone. Données fictives de recette CI." />
+
+- **Paiement depuis la fiche.** Le résultat précise la référence du versement et son statut. Si la réponse est interrompue, vérifiez l’historique avant toute nouvelle saisie. Vous pouvez corriger un champ invalide puis renvoyer le formulaire sans quitter la fiche.
+
+- **Création d’une inscription.** Une deuxième soumission du même formulaire est bloquée pendant le traitement. Le serveur reconnaît une demande déjà enregistrée.
+
+- **Listes de classe.** Les listes PDF utilisent le format A4 paysage. Les classeurs Excel affichent la date d’inscription enregistrée dans le dossier. Les listes complètes reprennent la ville et la commune de résidence ainsi que l’e-mail personnel renseigné à l’inscription. Les coordonnées absentes sont signalées par « Non renseigné », sans substitution par l’adresse du compte de connexion.
+
+- Les dossiers de réinscription sans moyenne sont consultables dans la liste. La mention « Non disponible » distingue une moyenne absente d’un zéro saisi.
+
+  <AvantApres avant="/img/changelog/2026-12/avant-resultat-390.webp" apres="/img/changelog/2026-12/apres-resultat-390.webp" alt="Réinscription sur téléphone avec des données fictives" legende="Réinscription sur téléphone avec des données fictives." />
+
+  <AvantApres avant="/img/changelog/2026-12/avant-resultat-1440.webp" apres="/img/changelog/2026-12/apres-resultat-1440.webp" alt="Réinscription sur ordinateur avec des données fictives" legende="Réinscription sur ordinateur avec des données fictives." />
+
+- **Frais et listes de classe.** La fiche signale les souscriptions manquantes. Vous pouvez régénérer les frais sans quitter la page, consulter le PDF et exporter les classes avec leurs filtres.
+
+- **Correction des inscriptions terminées.** Vous pouvez corriger un dossier terminé avec les droits requis sans le rouvrir. La feuille de notes propose quatre colonnes même sans évaluation.
+
+- **Suivi des montants attendus.** Le suivi par classe, catégorie et inscription retient les souscriptions actives. Les dossiers sans montant dû ne gonflent plus le nombre d’étudiants à jour. Un frais obligatoire manquant est signalé séparément.
+
+- **Documents de scolarité.** Après la fin de l’année, l’attestation emploie le passé. Vérifiez le lieu de délivrance, la photo ou l’avatar et les éventuelles mentions de réserve dans le PDF. La préparation et l’impression nécessitent des droits distincts. Pour le certificat et l’attestation, vérifiez le dossier, puis consultez ou téléchargez le PDF selon vos droits. Si une validation ou une autorisation manque, le motif est affiché avant la délivrance. La fenêtre et son chargement s’adaptent à l’écran.
+
+  *Recette automatisée sur un dossier fictif identique, avant et après la correction. Ces illustrations ne proviennent pas d'un établissement en production.*
+
+  <AvantApres avant="/img/changelog/2026-12/documents-bureau-avant-ci-675a8c3.webp" apres="/img/changelog/2026-12/documents-bureau-apres-ci-8f7a099.webp" alt="Vérification du dossier sur ordinateur" legende="Le motif du blocage et les actions documentaires sont explicites." />
+
+  <AvantApres avant="/img/changelog/2026-12/documents-telephone-avant-ci-675a8c3.webp" apres="/img/changelog/2026-12/documents-telephone-apres-ci-8f7a099.webp" alt="Vérification du dossier sur téléphone" legende="La fenêtre conserve ses marges et les actions restent accessibles." />
+
+  ![Attestation prête à être consultée ou téléchargée — démonstration](/img/changelog/2026-12/documents-bureau-pret-apres-ci-8f7a099.webp)
+
+  ![Chargement de la préparation — démonstration](/img/changelog/2026-12/documents-bureau-chargement-apres-ci-8f7a099.webp)
+
+- **Régularisation LMD.** Les corrections simultanées sont vérifiées successivement. Les conflits de période sont signalés et un recalcul en échec annule le retrait de la moyenne. Les crédits suivent la règle de compensation applicable.
+
+- **Évaluations et emploi du temps.** Lorsqu’une évaluation change, le système vérifie les notes liées avant de déplacer, modifier ou supprimer les données. Une proposition devenue obsolète est refusée.
+
+- **Saisie et import des notes.** La saisie individuelle, groupée ou importée vérifie le dossier et la période avant enregistrement. Les corrections concurrentes sont prises en compte.
+
+- **Droits et recalcul.** Le suivi des notes est accessible sans passer par le tableau de bord. Consulter le suivi des notes et forcer un recalcul sont deux actions distinctes. Le retrait de moyennes sans note protège les bulletins publiés ou signés.
+
+- **Absences par semestre.** Les heures suivent le semestre de la séance. Le relevé fusionné remplace l’appel initial et les corrections manuelles restent prioritaires.
+
+- **Génération des bulletins LMD.** Sélectionnez une référence approuvée pour un bulletin ou un groupe. La sélection est conservée à la reprise et les cohortes incompatibles sont refusées.
+
+- **Contrôles du jury.** Le jury vérifie les données utilisées pour les notes, les moyennes et les crédits. Si elles ont changé, une nouvelle revue peut être nécessaire.
+
+- **Décisions du jury annuel.** Le jury examine les deux semestres, identifie les bulletins manquants et renouvelle les votes devenus obsolètes. Une rectification conserve le procès-verbal remplacé et répercute les décisions corrigées sur les bulletins concernés.
+
+- **Références et procès-verbaux.** Les responsables habilités consultent les références et leurs approbations. Le procès-verbal distingue les règles documentées des paramètres observés à l’émission.
+
+- **Moyennes BTS.** Un zéro saisi reste visible. Les coefficients existants sont conservés en édition groupée. Les doublons, périodes ambiguës et coefficients manquants sont signalés.
+
+- **Lecture du parcours avant réinscription.** Consultez séparément les moyennes semestrielles, annuelle et de décision, avec leur origine. Le détail distingue une note absente d’un zéro. Un retour en classe laisse les conflits à vérifier.
+
+- **Réinscriptions groupées.** Les compteurs permettent de suivre les dossiers par classe et semestre sans afficher les notes individuelles. Les règles de l’établissement et les justifications des dérogations restent consultables.
+
+- **Choisir l’inscription à attester.** Vérifiez l’année, la classe et l’état de validation avant de demander un accord. L’aperçu et le téléchargement reprennent le même dossier. Si une preuve manque pour une année terminée, la fiche le signale. Le certificat présente les années dans l’ordre chronologique.
+
+  **Illustrations issues des tests sur des dossiers fictifs.**
+
+  <AvantApres avant="/img/changelog/2026-12/attestation-telephone-avant-ci-ceb6726.webp" apres="/img/changelog/2026-12/attestation-telephone-apres-ci-9c28972.webp" alt="Choix de l’inscription sur téléphone" legende="Choix de l’inscription sur téléphone." />
+
+  <AvantApres avant="/img/changelog/2026-12/attestation-bureau-avant-ci-ceb6726.webp" apres="/img/changelog/2026-12/attestation-bureau-apres-ci-9c28972.webp" alt="Vérification du parcours sur ordinateur" legende="Vérification du parcours sur ordinateur." />
+
+- **Année de travail.** L’année choisie par l’établissement reste prioritaire après la fin des cours. À défaut, seule une période ouverte couvrant la date du jour est proposée si elle est unique.
+
+- **Dossiers étudiants : édition rapide sans quitter la liste** — retrouvez les mêmes champs que sur la fiche complète, consultez les inscriptions et modifiez leur contenu dans une seule fenêtre. Les changements non enregistrés sont signalés avant de changer de formulaire. La recherche des parents couvre tout le répertoire. Les informations personnelles s'organisent selon la largeur de l'écran ; les listes déroulantes des fenêtres permettent une recherche sans accents, et l'historique affiche des cartes lisibles. Le matricule dispose de toute sa largeur ; les choix de niveau, filière et classe suivent la cascade BTS ou LMD. Les listes évitent les doublons visuels, signalent l’absence de résultat et restent utilisables au clavier. Les actions de sauvegarde et de retrait d’un parent sont mieux disposées sur mobile.
+- **Inscrire et réinscrire depuis un téléphone** — le choix de la classe affiche des cartes avec les places disponibles, la confirmation de transfert s'ouvre en panneau inférieur, et les doublons, les exports et la réinscription groupée occupent un espace adapté au téléphone. Sur téléphone et tablette, les classes sont présentées en cartes, avec les places restantes et les classes complètes non sélectionnables. Sur ordinateur, le tableau de classes reste disponible. La recherche de classe fonctionne aussi sans accents ; les choix de transfert et les correspondances de doublons sont plus lisibles.
+
+  *Captures de recette automatisée — données de démonstration, sur téléphone. Le même dossier fictif est présenté avant et après ; les autres images montrent uniquement le résultat.*
+
+  <AvantApres avant="/img/changelog/2026-12/reinscription-selection-telephone-avant-ci-c0718f3.webp" apres="/img/changelog/2026-12/reinscription-selection-telephone-apres-ci-0929082.webp" alt="Sélection des étudiants à réinscrire" legende="La sélection et le bouton d’analyse restent accessibles sur téléphone ; le diagnostic vient à l’étape suivante." />
+
+  ![Recherche de classe sans accents et places disponibles — démonstration](/img/changelog/2026-12/classe-telephone-apres-ci-0929082.webp)
+
+  ![Correspondances de doublons avant confirmation — démonstration](/img/changelog/2026-12/doublons-telephone-apres-ci-0929082.webp)
+
+  ![Diagnostic de réinscription et décision proposée — démonstration](/img/changelog/2026-12/reinscription-diagnostic-telephone-apres-ci-0929082.webp)
+
+  ![Sélection des filières à exporter — démonstration](/img/changelog/2026-12/export-etudiants-telephone-apres-ci-0929082.webp)
 
 - **Encaissement plus stable, sur ordinateur et téléphone** — la recherche par fragments de nom ou matricule conserve les filtres et les dettes des années passées. En cas de surcharge, un message distingue l'indisponibilité temporaire d'une liste vide et permet de réessayer. Seule la variante d'écran utilisée se charge initialement ; la saisie est conservée lors du changement de taille de fenêtre.
 - **Reçus A4 : deux exemplaires lisibles sur une feuille** — le bandeau institutionnel est conservé, le montant est mieux mis en évidence et une bande centrale de découpe sépare les copies. Les paramètres d'impression permettent d'ajuster les polices et espacements, de vérifier un aperçu fictif et de garder les préférences de l'école ; l'ajustement au contenu est commun à l'aperçu et à l'impression.
@@ -43,6 +156,14 @@ Le format suit librement [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/
 - **Admissions et frais optionnels** — les moyens de paiement proposés suivent les droits des agents, les frais optionnels conservent leur motif et leur numéro de reçu. La file des admissions utilise des filtres sans rechargement et un bouton Charger plus.
 
 ### Corrections
+
+- **Demandes et émission de diplômes.** Une correction du matricule conserve les demandes de l’étudiant et les réponses de la scolarité. Les doublons sont signalés. Deux agents peuvent émettre les premières attestations de dossiers distincts en même temps.
+
+- **Disponibilités et retards.** La disponibilité d’un enseignant correspond au créneau choisi, quelle que soit l’heure d’ouverture de l’école. Les présences regroupent les deux anciens codes de retard et acceptent les nouveaux retards sans modifier l’historique.
+
+- **Saisie des notes.** Les affectations de saisie tiennent compte de l’année choisie. Les cartes de notes excluent les rattachements inactifs sans évaluation. Les seuils de notes respectent les barèmes décimaux.
+
+- **Modification d'une inscription** — lorsqu'un statut d'affectation ou une observation n'est pas transmis, sa valeur existante est conservée.
 
 - **Caisse sur téléphone** : après un encaissement, le reçu s'affiche aussitôt ; l'écran ne reste plus bloqué sur « Enregistrement… ».
 - **Réinscriptions : filtre financier** — les dossiers soldés et ceux qui restent impayés sont distingués correctement.

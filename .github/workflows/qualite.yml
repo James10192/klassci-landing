@@ -173,6 +173,15 @@ jobs:
       - name: Recette parcours démonstration désactivé FR/EN
         run: node scripts/verifier-demonstration.mjs
 
+      - name: Réservation Google activée (redirection sans demande réelle)
+        run: |
+          DEMO_BOOKING_URL=https://calendar.app.google/KLASSCI_TEST_ONLY pnpm start -p 3101 &
+          for i in $(seq 1 40); do
+            curl -s -o /dev/null http://127.0.0.1:3101/fr && break
+            sleep 2
+          done
+          SITE_URL=http://127.0.0.1:3101 node scripts/verifier-demo-booking-live.mjs
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
