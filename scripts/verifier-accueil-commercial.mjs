@@ -17,6 +17,8 @@ try {
     await page.getByTestId("problem-bento").locator("img").evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
     assert.equal(await page.locator("h1").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)","hero headline remains legible on navy");
     assert.equal(await page.getByTestId("problem-bento").locator("img").count(),4);
+    assert.ok(await page.getByTestId("problem-bento").locator("img").evaluateAll(images=>images.every(img=>img.getAttribute("src").includes("/img/scenarios/"))),"hero uses original scenario images, never ODD");
+    assert.equal(await page.getByTestId("home-sdg-impact").count(),1,"SDG section retained on homepage");
     assert.ok(await page.getByTestId("problem-bento").locator("img").evaluateAll(images=>images.every(img=>img.naturalWidth>0)),"all hero context photos loaded");
     assert.ok((await page.getByTestId("home-scene-finance").boundingBox()).height>=140,"hero tiles retain useful image area");
     await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-hero.png",animations:"disabled"});
@@ -39,6 +41,8 @@ try {
       await problem.locator("img").scrollIntoViewIfNeeded();
       await problem.locator("img").evaluate(img=>img.decode());
       assert.ok(await problem.locator("img").evaluate(img=>img.naturalWidth>0),"problem illustration loaded");
+      assert.match(await problem.locator("img").getAttribute("src"),/\/img\/scenarios\//,"problem has dedicated scene, not ODD");
+      assert.equal(await problem.getByTestId("scene-parallax-layer").evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables image parallax");
       if(key!=="enseignement"){
         const evidence=solution.locator("img");
         await evidence.scrollIntoViewIfNeeded();
@@ -130,6 +134,14 @@ try {
    await animated.screenshot({path:"audit-accueil/fr-desktop-motion.png"});
    // Scroll-linked proof: an actual non-interactive image moves while its
    // section stays in normal document flow. Reduced motion is tested below.
+   const sceneLayer=animated.getByTestId("scene-parallax-layer").first();
+   await sceneLayer.scrollIntoViewIfNeeded();
+   await animated.waitForTimeout(200);
+   const beforeScene=await sceneLayer.evaluate(el=>getComputedStyle(el).transform);
+   await animated.evaluate(()=>window.scrollBy(0,280));
+   await animated.waitForTimeout(300);
+   const afterScene=await sceneLayer.evaluate(el=>getComputedStyle(el).transform);
+   assert.notEqual(beforeScene,afterScene,"context image has independent scroll-linked parallax");
    const layer=animated.getByTestId("story-parallax-layer").first();
    await layer.scrollIntoViewIfNeeded();
    await animated.waitForTimeout(200);

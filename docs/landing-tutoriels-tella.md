@@ -1,7 +1,7 @@
 # Accueil — tutoriels Tella
 La page d'accueil présente une situation illustrée, puis une capture du produit.
-Les quatre illustrations existantes (`public/img/impact/odd-*.jpg`) sont transitoires ;
-remplacer uniquement les champs `photo` dans `VISUALS` par des visuels dédiés une fois disponibles.
+Les quatre illustrations vectorielles dédiées (`public/img/scenarios/*.svg`) sont originales et indépendantes des ODD ;
+remplacer uniquement les champs `photo` dans `VISUALS` par des photographies dédiées si validées. Les ODD gardent leurs visuels et leur section.
 
 ## Brief des nouvelles images
 Photos éditoriales réalistes, Côte d'Ivoire, format paysage 16:10, sans texte/logo/interface inventée :

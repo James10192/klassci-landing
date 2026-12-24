@@ -477,9 +477,9 @@ html.dark .gradient-text {
    stable outer dimensions. Text is always accessible on a dark overlay. */
 .fluid-bento--scenes { grid-template-rows: repeat(2,minmax(10rem,1fr)); grid-auto-rows: minmax(10rem,1fr); }
 @media (min-width:640px) and (max-width:1023px) { .fluid-bento--scenes {grid-template-rows: repeat(2,minmax(13rem,1fr));} }
-@media (max-width:1023px) { .story-parallax-layer { transform:none!important; } }
+@media (max-width:1023px) { .story-parallax-layer, .scene-parallax-layer { transform:none!important; } .scene-parallax-layer {inset:0!important;} }
 @media (min-width:1024px) {
-  .story-parallax-frame { padding: 14px 0; }
+  .story-parallax-frame { padding: 24px 0; }
   .story-parallax-layer img { scale:1; }
 }
 @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
@@ -490,8 +490,11 @@ html.dark .gradient-text {
   .fluid-bento--scenes[data-active="2"], .fluid-bento--scenes[data-active="3"] {grid-template-rows:minmax(0,.65fr) minmax(0,1.35fr);}
 }
 @media (prefers-reduced-motion:reduce) {
-  [data-motion-reveal], .story-parallax-layer, [data-testid="hero-parallax-art"] {transform:none!important;opacity:1!important;}
+  [data-motion-reveal], .story-parallax-layer, .scene-parallax-layer, [data-testid="hero-parallax-art"] {transform:none!important;opacity:1!important;}
   .story-parallax-layer img {scale:1;}
   .story-parallax-frame {padding:0;}
+  .scene-parallax-layer {inset:0!important;}
+  .story-chapter-progress {transform:none!important;}
+  .fluid-bento--scenes button > span[aria-hidden] {transform:none!important;}
   [data-testid="home-scroll-progress"] {display:none;}
 }

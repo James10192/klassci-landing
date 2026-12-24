@@ -12,7 +12,8 @@ import { Logo } from "@/components/ui/logo";
 import { SiteNav } from "@/components/sections/site-nav";
 import { FluidBento } from "@/components/universe/fluid-bento";
 import { m } from "framer-motion";
-import {HeroAtmosphere, ScrollProgress, Reveal, ParallaxMedia} from "@/components/universe/story-motion";
+import {HeroAtmosphere, ScrollProgress, Reveal, ParallaxMedia, SceneParallax, ChapterProgress} from "@/components/universe/story-motion";
+import { UniversityImpact } from "@/components/universe/university-impact";
 import { HeroBento } from "@/components/universe/hero-bento";
 import { demoPath } from "@/lib/marketing/demo-booking";
 import { storyTutorials } from "@/lib/marketing/story-tutorials";
@@ -28,10 +29,10 @@ const DOORS = [
 ] as const;
 
 const VISUALS = {
-  finance: {photo:"/img/impact/odd-12.jpg",position:"50% 48%",image:"/img/dashboard/finance.png", width:1874,height:929, href:"/solutions/finance"},
-  scolarite: {photo:"/img/impact/odd-10.jpg",position:"50% 45%",image:"/img/dashboard/03-enrolment.png",width:1874,height:922,href:"/solutions/scolarite"},
-  gouvernance: {photo:"/img/impact/odd-17.jpg",position:"46% 48%",image:"/img/dashboard/01-dashboard.png",width:1873,height:921,href:"/solutions/gouvernance"},
-  enseignement: {photo:"/img/impact/odd-04.jpg",position:"50% 40%",image:"/img/impact/virtual-class.svg",width:900,height:560,href:"/lms"},
+  finance: {photo:"/img/scenarios/finance.svg",position:"50% 45%",image:"/img/dashboard/finance.png", width:1874,height:929, href:"/solutions/finance"},
+  scolarite: {photo:"/img/scenarios/scolarite.svg",position:"50% 45%",image:"/img/dashboard/03-enrolment.png",width:1874,height:922,href:"/solutions/scolarite"},
+  gouvernance: {photo:"/img/scenarios/gouvernance.svg",position:"50% 45%",image:"/img/dashboard/01-dashboard.png",width:1873,height:921,href:"/solutions/gouvernance"},
+  enseignement: {photo:"/img/scenarios/enseignement.svg",position:"50% 40%",image:"/img/impact/virtual-class.svg",width:900,height:560,href:"/lms"},
 } as const;
 
 const wide = "mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12";
@@ -88,7 +89,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
                 const key=storyKeys[i],item=s.scenes[key],visual=VISUALS[key];
                 return <button type="button" data-testid={`home-scene-${key}`} data-featured={expanded?"true":"false"} aria-pressed={selected===key} onClick={()=>{setSelected(key);track("home_situation_select",{situation:key,locale});}}
                   className={"group relative isolate flex h-full w-full min-w-0 flex-col justify-end overflow-hidden rounded-2xl border-2 p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:p-4 "+(selected===key?"border-white":"border-white/20 hover:border-white/80")}>
-                  <m.span className="absolute inset-0 -z-10 block bg-[#142d58]" aria-hidden initial={false} animate={{scale:expanded?1:1.05}} transition={{duration:.36}}>
+                  <m.span className="absolute inset-0 -z-10 block bg-[#142d58]" aria-hidden initial={{y:24,scale:1.12}} animate={{y:0,scale:expanded?1:1.075}} transition={{y:{duration:.75,delay:i*.08,ease:[.22,1,.36,1]},scale:{duration:.5}}}>
                     <Image src={visual.photo} alt="" fill sizes="(max-width:1023px) 48vw, 35vw" quality={75} priority={i===0} loading={i===0?undefined:"eager"}
                       style={{objectPosition:visual.position}} className="object-cover"/>
                   </m.span>
@@ -115,15 +116,15 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
           return <section key={key} id={`probleme-${key}`} data-testid={`home-problem-${key}`} aria-labelledby={`story-title-${key}`}
             className={"scroll-mt-20 border-t border-border "+(i%2===0?"bg-bg":"bg-bg-alt")}>
             <div className={wide+" py-16 md:py-24 lg:py-28"}>
-              <Reveal className="max-w-5xl">
+              <ChapterProgress className="max-w-5xl"><Reveal className="max-w-5xl">
                 <p className="font-mono text-xs uppercase tracking-[0.11em] text-text-secondary">0{i+1} / {item.role}</p>
                 <h2 id={`story-title-${key}`} className="mt-4 max-w-[24ch] font-serif text-[clamp(2.15rem,4.2vw,4.35rem)] font-light leading-[1.07] tracking-tight [overflow-wrap:anywhere]">{item.headline}</h2>
-              </Reveal>
-              <div className="mt-10 grid gap-5 lg:grid-cols-2 lg:gap-6">
-                <Reveal className="min-w-0">
+              </Reveal></ChapterProgress>
+              <div className="relative mt-10 grid gap-5 lg:grid-cols-2 lg:gap-6">
+                <Reveal direction="left" className="min-w-0">
                   <article className="h-full overflow-hidden rounded-2xl border border-border bg-bg-card" data-testid={`story-problem-${key}`}>
                     <div className="relative isolate aspect-[16/10] overflow-hidden bg-[#08152d]">
-                      <Image src={visual.photo} fill alt="" sizes="(max-width:1023px) 92vw, 47vw" quality={80} className="object-cover" style={{objectPosition:visual.position}}/>
+                      <SceneParallax><Image src={visual.photo} fill alt="" sizes="(max-width:1023px) 92vw, 47vw" quality={80} className="object-cover" style={{objectPosition:visual.position}}/></SceneParallax>
                       <span className="absolute left-4 top-4 rounded-full bg-[#08152d] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white">{s.before}</span>
                     </div>
                     <div className="p-5 sm:p-7">
@@ -132,7 +133,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
                     </div>
                   </article>
                 </Reveal>
-                <Reveal delay={.07} className="min-w-0">
+                <Reveal delay={.15} direction="right" className="min-w-0">
                   <article className="h-full overflow-hidden rounded-2xl border border-border bg-bg-card shadow-sm" data-testid={`story-solution-${key}`}>
                     <div className={"relative flex items-center justify-center overflow-hidden bg-[#eaf1ff] px-3 pt-12 pb-3 sm:px-6 sm:pb-5 "+(concept?"min-h-[22rem] lg:aspect-[16/10]":"aspect-[16/10]")}>
                       <span className="absolute left-4 top-4 rounded-full bg-[#0453cb] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white">{concept?s.vision:s.after}</span>
@@ -172,6 +173,8 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
           </div>
         </div>
       </section>
+
+      <div className="border-t border-border bg-bg"><UniversityImpact scope="home"/></div>
 
       <section className={wide+" py-14 md:py-20"} aria-labelledby="optional-heading">
         <h2 id="optional-heading" className="font-serif text-3xl font-light md:text-4xl">{s.optional}</h2>
