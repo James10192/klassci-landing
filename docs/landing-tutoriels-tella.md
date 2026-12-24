@@ -1,7 +1,6 @@
 # Accueil — tutoriels Tella
 La page d'accueil présente une situation illustrée, puis une capture du produit.
-Les quatre illustrations vectorielles dédiées (`public/img/scenarios/*.svg`) sont originales et indépendantes des ODD ;
-remplacer uniquement les champs `photo` dans `VISUALS` par des photographies dédiées si validées. Les ODD gardent leurs visuels et leur section.
+Les illustrations vectorielles provisoires ne sont plus affichées à la demande de MD. La hero éditoriale utilise un aperçu réel du produit tant que Create Image ne peut pas générer le portrait. Remplir `lib/marketing/editorial-assets.ts` uniquement après génération et contrôle des nouvelles photographies. Les ODD restent dans leur section (cartes typographiques sans anciennes photos sur l’accueil) et recevront 9 nouvelles images, également sur les pages université et collège.
 
 ## Brief des nouvelles images
 Photos éditoriales réalistes, Côte d'Ivoire, format paysage 16:10, sans texte/logo/interface inventée :
@@ -21,3 +20,10 @@ Ajouter le lien HTTPS public Tella à `lib/marketing/story-tutorials.ts` pour le
 Avant publication, aucune fausse vignette ni chargement d'iframe. Les liens sortants ne
 se chargent qu'après clic. Mesure `home_situation_select`, `home_tutorial_click` et CTA démo
 dans le catalogue analytique existant; un clic ne prouve pas une lecture ni une conversion.
+
+
+## Direction photo éditoriale (Create Image, aucun ancien visuel)
+Portrait hero : responsable d'établissement ivoirienne adulte, personnalité crédible et chaleureuse, tenue contemporaine, tablette neutre, détourée (PNG transparent), cadrage buste avec mains, lumière studio douce, sans marque, texte ni interface fictive.
+Scènes : photos documentaires réalistes AVANT la transformation. Quatre situations différentes (voir brief ci-dessus), paysage 16:10, pas de logo ni affichage KLASSCI.
+ODD : 9 photos différentes après transformation pour 04 qualité/accès éducation, 05 égalité femmes-hommes, 08 équipes déchargées, 09 formation numérique, 10 accessibilité/inclusion, 12 dématérialisation, 13 sobriété/déplacements évités, 16 gouvernance responsable, 17 coordination de partenaires. Sans affichage de texte, faux label officiel ni statistiques, personnages/lieux distincts et cohérents, pas de réutilisation d’image.
+Inspiration : référence utilisateur (capture 24/12), typographie et cartes asymétriques de la galerie https://land-book.com/design/website/education et animation de révélation https://motion.dev/examples/react-scroll-image-reveal. Ne pas copier une composition ou marque exacte.

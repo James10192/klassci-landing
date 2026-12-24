@@ -6,7 +6,9 @@ export type StoryKey = typeof storyKeys[number];
 export const homeStory = {
   fr: {
     kicker: "Une école, des centaines de décisions chaque jour.",
-    title: "Fini les informations dispersées.",
+    title: "Une école. Un seul espace.",
+    heroVisualLabel:"Le quotidien, simplifié",
+    heroPortraitCaption:"Au service de vos équipes",
     lead: "Paiements égarés, notes ressaisies, réponses qui tardent. KLASSCI relie vos équipes et vos données dans un même espace.",
     choose: "Quelle situation vous parle le plus ?",
     explore: "Voir la réponse de KLASSCI",
@@ -67,7 +69,9 @@ export const homeStory = {
   },
   en: {
     kicker: "One institution, hundreds of decisions every day.",
-    title: "No more scattered information.",
+    title: "One school. One workspace.",
+    heroVisualLabel:"Everyday work, simplified",
+    heroPortraitCaption:"Built for your teams",
     lead: "Missing payments, duplicate grades, delayed answers. KLASSCI connects your people and information in one place.",
     choose: "Which situation feels most familiar?",
     explore: "See how KLASSCI helps",

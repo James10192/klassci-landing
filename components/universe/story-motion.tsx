@@ -88,3 +88,13 @@ export function ChapterProgress({children,className=""}: {children:ReactNode;cla
     {children}
   </div>;
 }
+
+export function HeroFeatureMotion({children}: {children:ReactNode}){
+  const target=useRef<HTMLDivElement>(null);
+  const reduced=useReducedMotion();
+  const {scrollYProgress}=useScroll({target,offset:["start start","end start"]});
+  const y=useTransform(scrollYProgress,[0,1],[0,100]);
+  const rotate=useTransform(scrollYProgress,[0,1],[0,6]);
+  const scale=useTransform(scrollYProgress,[0,1],[1,1.1]);
+  return <div ref={target} className="absolute inset-0 overflow-hidden rounded-[2rem]"><m.div data-testid="hero-feature-parallax" className="hero-feature-parallax absolute inset-0" style={{y:reduced?0:y,rotate:reduced?0:rotate,scale:reduced?1:scale}}>{children}</m.div></div>;
+}

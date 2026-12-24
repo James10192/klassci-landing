@@ -14,13 +14,14 @@ try {
     assert.equal(response.status(),200);
     const hero=page.getByTestId("home-demo");
     await hero.waitFor({state:"visible"});
-    await page.getByTestId("problem-bento").locator("img").evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
-    assert.equal(await page.locator("h1").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)","hero headline remains legible on navy");
-    assert.equal(await page.getByTestId("problem-bento").locator("img").count(),4);
-    assert.ok(await page.getByTestId("problem-bento").locator("img").evaluateAll(images=>images.every(img=>img.getAttribute("src").includes("/img/scenarios/"))),"hero uses original scenario images, never ODD");
+    await page.getByTestId("hero-editorial-feature").locator("img").evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+    assert.equal(await page.locator("h1").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)","hero headline remains legible on dark background");
+    assert.equal(await page.getByTestId("problem-bento").locator("button").count(),4);
+    assert.equal(await page.getByTestId("problem-bento").locator("img").count(),0,"editorial folders use typography, not recycled photos");
     assert.equal(await page.getByTestId("home-sdg-impact").count(),1,"SDG section retained on homepage");
-    assert.ok(await page.getByTestId("problem-bento").locator("img").evaluateAll(images=>images.every(img=>img.naturalWidth>0)),"all hero context photos loaded");
-    assert.ok((await page.getByTestId("home-scene-finance").boundingBox()).height>=140,"hero tiles retain useful image area");
+    assert.equal(await page.getByTestId("editorial-sdgs").locator("article").count(),9,"all nine SDGs retained");
+    assert.ok(await page.getByTestId("editorial-sdgs").locator("img").evaluateAll(images=>images.every(img=>!img.getAttribute("src").includes("odd-"))),"no recycled ODD photos in homepage");
+    assert.ok((await page.getByTestId("home-scene-finance").boundingBox()).height>=140,"folder cards retain useful area");
     await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-hero.png",animations:"disabled"});
     assert.equal(await page.locator("h1").count(),1);
     assert.ok(await page.locator("#benefices-kl").count());
@@ -37,17 +38,20 @@ try {
       assert.equal(await page.getByTestId("home-problem-"+key).count(),1);
       assert.ok(await page.getByTestId("home-scene-preview").innerText());
       const problem=page.getByTestId("story-problem-"+key),solution=page.getByTestId("story-solution-"+key);
-      assert.equal(await problem.locator("img").count(),1,"problem has distinct illustration");
-      await problem.locator("img").scrollIntoViewIfNeeded();
-      await problem.locator("img").evaluate(img=>img.decode());
-      assert.ok(await problem.locator("img").evaluate(img=>img.naturalWidth>0),"problem illustration loaded");
-      assert.match(await problem.locator("img").getAttribute("src"),/\/img\/scenarios\//,"problem has dedicated scene, not ODD");
+      const context=problem.getByTestId("scene-parallax-layer");
+      await context.scrollIntoViewIfNeeded();
+      const picture=problem.locator("img");
+      if(await picture.count()){
+        await picture.evaluate(img=>img.decode());
+        assert.ok(await picture.evaluate(img=>img.naturalWidth>0));
+        assert.doesNotMatch(await picture.getAttribute("src"),/odd-|scenarios%2F.*svg/,"no recycled imagery");
+      }else assert.ok(await problem.getByTestId("story-text-"+key).isVisible(),"text-only story until new generated photo arrives");
       assert.equal(await problem.getByTestId("scene-parallax-layer").evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables image parallax");
       if(key!=="enseignement"){
         const evidence=solution.locator("img");
         await evidence.scrollIntoViewIfNeeded();
         await evidence.evaluate(img=>img.decode());
-        assert.notEqual(await problem.locator("img").getAttribute("src"),await evidence.getAttribute("src"),"problem and solution are distinct images");
+        if(await picture.count()) assert.notEqual(await picture.getAttribute("src"),await evidence.getAttribute("src"),"problem and solution remain distinct");
       }
       assert.equal(await page.getByTestId("story-tutorial-"+key).count(),0,"no tutorial CTA before a published link");
       await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-"+key+".png",animations:"disabled"});

@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 
+import { editorialAssets } from "@/lib/marketing/editorial-assets";
 import { SdgImpactGrid } from "@/components/universe/sdg-impact-grid";
 
 interface SdgItem {
@@ -25,7 +26,7 @@ export function UniversityImpact({scope="university"}: {scope?:"university"|"hom
         </h2>
         <p className="mt-5 leading-relaxed text-text-secondary">{home?(locale==="fr"?"Notre ambition : contribuer à neuf Objectifs de développement durable des Nations Unies en facilitant la dématérialisation, l’accès à l’éducation et une gouvernance responsable.":"Our ambition is to contribute to nine United Nations Sustainable Development Goals through paperless workflows, accessible education and responsible governance."):t("sdg.intro")}</p>
       </header>
-      <SdgImpactGrid items={sdgs} variant="university" />
+      <SdgImpactGrid items={sdgs} variant="university" editorial={home} imageOverrides={editorialAssets.sdgs} />
     </section>
   );
 }

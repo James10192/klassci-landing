@@ -11,8 +11,9 @@ import { useState, type ReactNode } from "react";
 import { Logo } from "@/components/ui/logo";
 import { SiteNav } from "@/components/sections/site-nav";
 import { FluidBento } from "@/components/universe/fluid-bento";
-import { m } from "framer-motion";
-import {HeroAtmosphere, ScrollProgress, Reveal, ParallaxMedia, SceneParallax, ChapterProgress} from "@/components/universe/story-motion";
+import { m, useReducedMotion } from "framer-motion";
+import { editorialAssets } from "@/lib/marketing/editorial-assets";
+import {HeroFeatureMotion, ScrollProgress, Reveal, ParallaxMedia, SceneParallax, ChapterProgress} from "@/components/universe/story-motion";
 import { UniversityImpact } from "@/components/universe/university-impact";
 import { HeroBento } from "@/components/universe/hero-bento";
 import { demoPath } from "@/lib/marketing/demo-booking";
@@ -29,11 +30,13 @@ const DOORS = [
 ] as const;
 
 const VISUALS = {
-  finance: {photo:"/img/scenarios/finance.svg",position:"50% 45%",image:"/img/dashboard/finance.png", width:1874,height:929, href:"/solutions/finance"},
-  scolarite: {photo:"/img/scenarios/scolarite.svg",position:"50% 45%",image:"/img/dashboard/03-enrolment.png",width:1874,height:922,href:"/solutions/scolarite"},
-  gouvernance: {photo:"/img/scenarios/gouvernance.svg",position:"50% 45%",image:"/img/dashboard/01-dashboard.png",width:1873,height:921,href:"/solutions/gouvernance"},
-  enseignement: {photo:"/img/scenarios/enseignement.svg",position:"50% 40%",image:"/img/impact/virtual-class.svg",width:900,height:560,href:"/lms"},
+  finance: {position:"50% 45%",image:"/img/dashboard/finance.png", width:1874,height:929, href:"/solutions/finance"},
+  scolarite: {position:"50% 45%",image:"/img/dashboard/03-enrolment.png",width:1874,height:922,href:"/solutions/scolarite"},
+  gouvernance: {position:"50% 45%",image:"/img/dashboard/01-dashboard.png",width:1873,height:921,href:"/solutions/gouvernance"},
+  enseignement: {position:"50% 40%",image:"/img/impact/virtual-class.svg",width:900,height:560,href:"/lms"},
 } as const;
+
+const FOLDER_TONES = ["bg-[#2857e8] text-white","bg-[#e9e2d5] text-[#141824]","bg-[#ffc365] text-[#141824]","bg-[#b8c9f4] text-[#141824]"] as const;
 
 const wide = "mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12";
 
@@ -59,6 +62,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
   const demo = demoPath(locale);
   const trackDemo = (location: "hub_nav_contact" | "hub_hero_demo" | "hub_benefits_demo") => track("cta_click", {location, locale});
   const scene = s.scenes[selected];
+  const reduced=useReducedMotion();
 
   return (
     <main className="min-h-screen overflow-clip bg-bg text-text">
@@ -68,42 +72,52 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
         action={({fermerMenu,contexte})=><a href={demo} onClick={()=>{fermerMenu();trackDemo("hub_nav_contact")}}
           className={contexte==="barre"?"inline-flex min-h-11 items-center whitespace-nowrap rounded border border-accent bg-accent px-3 text-sm font-medium text-white hover:bg-accent-hover":"min-h-11 font-serif text-[1.75rem] font-light text-accent"}>{t("conversion.nav")}</a>}/>
 
-      <section className="relative isolate overflow-hidden bg-[#08152d] pt-16 text-white lg:pt-24">
-        <HeroAtmosphere/>
-        <div className={wide+" relative grid min-h-[calc(88svh-6rem)] items-center gap-8 py-12 md:py-16 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-16"}>
-          <Reveal className="min-w-0">
-            <p className="mb-5 font-mono text-xs uppercase tracking-[0.13em] text-[#b5d2ff]">{s.kicker}</p>
-            <h1 className="max-w-[18ch] font-serif text-[clamp(2.55rem,4.7vw,4.75rem)] font-light leading-[1.02] tracking-tight text-white [overflow-wrap:anywhere]" style={{color:"#fff"}}>{s.title}</h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 md:text-lg">{s.lead}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={demo} data-testid="home-demo" onClick={()=>trackDemo("hub_hero_demo")} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#08152d] hover:bg-blue-100">{s.demo}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
-              <a href="#benefices-kl" className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-slate-400 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">{s.discover}<ChevronDown className="h-4 w-4 shrink-0" aria-hidden/></a>
-            </div>
-            <a href={`/${locale}/inscription`} onClick={()=>track("cta_click",{location:"hub_inscription",locale})} aria-label={nav("inscriptionAria")}
-              className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#b5d2ff] underline-offset-4 hover:underline"><GraduationCap className="h-4 w-4" aria-hidden/>{s.student}</a>
-          </Reveal>
-          <Reveal className="min-w-0" delay={.08}>
-            <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-white" style={{color:"#fff"}}>{s.choose}</h2>
+      <section className="relative isolate overflow-hidden bg-[#11131c] pt-20 text-white lg:pt-24" data-testid="editorial-hero">
+        <div className={wide+" relative pt-8 pb-12 md:pt-12 md:pb-14"}>
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] lg:gap-12">
+            <Reveal className="min-w-0">
+              <p className="mb-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[.13em] text-[#ffc365]"><i className="h-2 w-2 rounded-full bg-[#ffc365]" aria-hidden/>{s.kicker}</p>
+              <h1 className="editorial-title max-w-[12ch] font-sans font-semibold leading-[.96] tracking-[-.055em] text-white [overflow-wrap:anywhere]" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{s.title}</h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#e0e2ed] md:text-lg">{s.lead}</p>
+              <div className="mt-7 grid max-w-[28rem] gap-3">
+                <a href={demo} data-testid="home-demo" onClick={()=>trackDemo("hub_hero_demo")} className="group flex min-h-14 items-center justify-between gap-4 rounded-full border border-white/70 px-5 py-2 text-base font-semibold text-white transition hover:bg-white/10">{s.demo}<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#11131c] transition group-hover:translate-x-1"><ArrowRight className="h-5 w-5" aria-hidden/></span></a>
+                <a href="#benefices-kl" className="inline-flex min-h-11 w-fit items-center gap-3 text-sm font-semibold text-white hover:underline"><ChevronDown className="h-5 w-5 rounded-full bg-[#ffc365] p-0.5 text-[#11131c]" aria-hidden/>{s.discover}</a>
+              </div>
+              <a href={`/${locale}/inscription`} onClick={()=>track("cta_click",{location:"hub_inscription",locale})} aria-label={nav("inscriptionAria")}
+                className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#b8c9f4] hover:underline"><GraduationCap className="h-4 w-4" aria-hidden/>{s.student}</a>
+            </Reveal>
+            <Reveal delay={.1} className="min-w-0">
+              <div className="editorial-feature relative isolate aspect-[6/5] overflow-visible rounded-[2rem] bg-[#b8c9f4] text-[#11131c]" data-testid="hero-editorial-feature">
+                <span className="absolute left-6 top-[13%] z-10 rounded-full border border-[#11131c]/35 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider">{s.heroVisualLabel}</span>
+                <div aria-hidden className="absolute inset-x-8 bottom-8 top-[12%] rounded-[2rem] border border-[#11131c]/15"/>
+                <HeroFeatureMotion>{editorialAssets.portrait? <m.div initial={reduced?false:{y:35,scale:.96}} animate={{y:0,scale:1}} transition={{duration:.8,ease:[.22,1,.36,1]}} className="absolute inset-0"><Image src={editorialAssets.portrait} alt="" fill priority className="object-contain object-bottom" sizes="(max-width:1023px) 92vw, 48vw"/></m.div>:<m.div initial={reduced?false:{y:34,rotate:-8}} animate={{y:0,rotate:-3}} transition={{duration:.9,ease:[.22,1,.36,1]}} className="absolute inset-x-[7%] bottom-[15%] overflow-hidden rounded-xl border border-white/80 bg-white p-1.5 shadow-[0_18px_45px_#14204440]">
+                  <Image src="/img/dashboard/01-dashboard.png" width={1873} height={921} alt={s.evidence} priority sizes="(max-width:1023px) 80vw,48vw" quality={80} className="h-auto w-full rounded-lg"/>
+                </m.div>}</HeroFeatureMotion>
+                <span className="absolute bottom-4 right-5 z-10 rounded-full bg-[#11131c] px-4 py-2 text-xs font-semibold text-white">{editorialAssets.portrait?s.heroPortraitCaption:s.evidence}</span>
+                <span aria-hidden className="absolute -bottom-5 left-5 z-10 grid h-14 w-14 place-items-center rounded-full bg-[#ffc365] text-[#11131c]"><ArrowRight className="h-7 w-7 -rotate-45"/></span>
+              </div>
+            </Reveal>
+          </div>
+          <div className="mt-10 md:mt-12">
+            <h2 className="mb-4 text-sm font-semibold uppercase tracking-[.12em] text-white" style={{color:"#fff"}}>{s.choose}</h2>
             <FluidBento items={storyKeys} label={s.choose} variant="scenes" testId="problem-bento" defaultActive={storyKeys.indexOf(selected)}>
               {(_,i,expanded)=>{
-                const key=storyKeys[i],item=s.scenes[key],visual=VISUALS[key];
+                const key=storyKeys[i],item=s.scenes[key];
                 return <button type="button" data-testid={`home-scene-${key}`} data-featured={expanded?"true":"false"} aria-pressed={selected===key} onClick={()=>{setSelected(key);track("home_situation_select",{situation:key,locale});}}
-                  className={"group relative isolate flex h-full w-full min-w-0 flex-col justify-end overflow-hidden rounded-2xl border-2 p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:p-4 "+(selected===key?"border-white":"border-white/20 hover:border-white/80")}>
-                  <m.span className="absolute inset-0 -z-10 block bg-[#142d58]" aria-hidden initial={{y:24,scale:1.12}} animate={{y:0,scale:expanded?1:1.075}} transition={{y:{duration:.75,delay:i*.08,ease:[.22,1,.36,1]},scale:{duration:.5}}}>
-                    <Image src={visual.photo} alt="" fill sizes="(max-width:1023px) 48vw, 35vw" quality={75} priority={i===0} loading={i===0?undefined:"eager"}
-                      style={{objectPosition:visual.position}} className="object-cover"/>
-                  </m.span>
-                  <span aria-hidden className="absolute inset-0 -z-[5] bg-gradient-to-t from-[#08152d] via-[#08152d]/40 to-transparent"/>
-                  <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#08152d]"><ArrowRight className="h-4 w-4" aria-hidden/></span>
-                  <m.span layout="position" className="block max-w-[22ch] text-[clamp(.9rem,1.5vw,1.25rem)] font-semibold leading-snug text-white drop-shadow-md">{item.short}</m.span>
+                  className={"editorial-folder group relative isolate flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-[1.25rem] p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:p-5 "+FOLDER_TONES[i]+(selected===key?" ring-2 ring-white ring-offset-2 ring-offset-[#11131c]":"")}>
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-semibold uppercase tracking-wider">0{i+1}</span>
+                    <span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-current "+(selected===key?"bg-[#11131c] text-white":"")}><ArrowRight className="h-4 w-4 -rotate-45" aria-hidden/></span>
+                  </span>
+                  <m.span layout="position" className="mt-4 block max-w-[20ch] text-[clamp(.9rem,1.4vw,1.3rem)] font-semibold leading-tight">{item.short}</m.span>
                 </button>;
               }}
             </FluidBento>
-            <div className="mt-5 flex min-h-16 flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-white/30 pt-4" aria-live="polite" data-testid="home-scene-preview">
-              <p className="max-w-[24rem] text-sm font-semibold text-white">{scene.role}</p>
-              <a href={`#probleme-${selected}`} data-testid="home-scene-link" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">{s.explore}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
+            <div className="mt-4 flex min-h-12 flex-wrap items-center justify-between gap-x-5 gap-y-1" aria-live="polite" data-testid="home-scene-preview">
+              <p className="text-sm font-medium text-[#e0e2ed]">{scene.role}</p>
+              <a href={`#probleme-${selected}`} data-testid="home-scene-link" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">{s.explore}<ArrowRight className="h-4 w-4" aria-hidden/></a>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -124,7 +138,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
                 <Reveal direction="left" className="min-w-0">
                   <article className="h-full overflow-hidden rounded-2xl border border-border bg-bg-card" data-testid={`story-problem-${key}`}>
                     <div className="relative isolate aspect-[16/10] overflow-hidden bg-[#08152d]">
-                      <SceneParallax><Image src={visual.photo} fill alt="" sizes="(max-width:1023px) 92vw, 47vw" quality={80} className="object-cover" style={{objectPosition:visual.position}}/></SceneParallax>
+                      {editorialAssets.situations[key]?<SceneParallax><Image src={editorialAssets.situations[key]!} fill alt="" sizes="(max-width:1023px) 92vw, 47vw" quality={80} className="object-cover" style={{objectPosition:visual.position}}/></SceneParallax>:<SceneParallax><div data-testid={`story-text-${key}`} className="flex h-full flex-col justify-center px-8 py-12 text-[#f8f4ea] sm:px-12"><span className="font-mono text-sm font-semibold tracking-wider text-[#ffc365]">0{i+1} / {item.role}</span><p className="mt-5 max-w-[15ch] font-sans text-[clamp(1.9rem,4vw,3.4rem)] font-semibold leading-[1.02] tracking-tight">{item.short}</p></div></SceneParallax>}
                       <span className="absolute left-4 top-4 rounded-full bg-[#08152d] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white">{s.before}</span>
                     </div>
                     <div className="p-5 sm:p-7">
