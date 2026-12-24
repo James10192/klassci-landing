@@ -53,3 +53,27 @@
 - Correction du contraste du dernier titre relevé dans l'audit axe-core.
 - Recette desktop en animation normale, passages rapides entre cartes,
   stabilité de la boîte, aucune erreur JS ; mobile et mode réduit conservés.
+
+
+## Troisième révision, 24 décembre 22:48
+MD a signalé que la précédente animation était techniquement fluide mais
+visuellement trop proche de l'ancienne proposition. Le hero devient une
+composition asymétrique de quatre situations illustrées : chaque tuile
+est un véritable aperçu de l'interface (Learn : concept), l'état mis en
+avant occupe une surface fortement accrue, le titre/CTA et dimensions de
+grille restent stables. Le clic choisit la situation, le survol/focus
+agrandit la carte, pas de questionnaire. Sur mobile, grille tactile lisible.
+
+Le mouvement narratif s'appuie sur les composants documentés de Motion :
+- https://motion.dev/examples/react-parallax (useScroll + useTransform)
+- https://motion.dev/docs/react-scroll-animations (révélations et scroll)
+- https://ui.aceternity.com/components/hero-parallax (direction de profondeur)
+- https://uselayouts.com/docs/components/fluid-expanding-grid (layout)
+
+Parallaxe de la couche décorative du hero et des captures au défilement,
+révélation des chapitres, progression de lecture. Pas de scroll hijacking,
+aucun changement de position de l'information essentielle, désactivation
+des effets parallaxe et révélation via prefers-reduced-motion. Pas de
+nouvelle bibliothèque GSAP : Motion est déjà installé et suffit à ces
+effets. Recette normal/reduced motion avec mesure réelle de translation
+au scroll et agrandissement significatif.

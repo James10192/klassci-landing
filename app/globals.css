@@ -472,3 +472,25 @@ html.dark .gradient-text {
   .fluid-bento[data-active="0"], .fluid-bento[data-active="1"] { grid-template-rows: minmax(0,1.16fr) minmax(0,.84fr); }
   .fluid-bento[data-active="2"], .fluid-bento[data-active="3"] { grid-template-rows: minmax(0,.84fr) minmax(0,1.16fr); }
 }
+
+/* Hero visual bento: real imagery, a bold asymmetric dominant tile and
+   stable outer dimensions. Text is always accessible on a dark overlay. */
+.fluid-bento--scenes { grid-auto-rows: minmax(9.5rem,1fr); }
+@media (max-width:1023px) { .story-parallax-layer { transform:none!important; } }
+@media (min-width:1024px) {
+  .story-parallax-frame { padding: 30px 0; }
+  .story-parallax-layer img { scale:1.11; }
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  .fluid-bento--scenes { height:25rem; grid-auto-rows:auto; }
+  .fluid-bento--scenes[data-active="0"], .fluid-bento--scenes[data-active="2"] {grid-template-columns:minmax(0,1.62fr) minmax(0,.70fr);}
+  .fluid-bento--scenes[data-active="1"], .fluid-bento--scenes[data-active="3"] {grid-template-columns:minmax(0,.70fr) minmax(0,1.62fr);}
+  .fluid-bento--scenes[data-active="0"], .fluid-bento--scenes[data-active="1"] {grid-template-rows:minmax(0,1.35fr) minmax(0,.65fr);}
+  .fluid-bento--scenes[data-active="2"], .fluid-bento--scenes[data-active="3"] {grid-template-rows:minmax(0,.65fr) minmax(0,1.35fr);}
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-motion-reveal], .story-parallax-layer, [data-testid="hero-parallax-art"] {transform:none!important;opacity:1!important;}
+  .story-parallax-layer img {scale:1;}
+  .story-parallax-frame {padding:0;}
+  [data-testid="home-scroll-progress"] {display:none;}
+}

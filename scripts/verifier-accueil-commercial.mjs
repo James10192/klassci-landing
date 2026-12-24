@@ -30,6 +30,7 @@ try {
       assert.equal(await page.getByTestId("home-problem-"+key).count(),1);
       assert.ok(await page.getByTestId("home-scene-preview").innerText());
     }
+    assert.equal(await page.getByTestId("story-parallax-layer").first().evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables parallax");
     await page.getByTestId("home-scene-link").click();
     await page.waitForFunction(()=>location.hash==="#probleme-enseignement");
     const learning=page.getByTestId("home-learning-vision");
@@ -85,13 +86,15 @@ try {
    const grid=animated.getByTestId("problem-bento");
    const box=await grid.boundingBox();
    const first=animated.getByTestId("home-scene-finance");
+   const second=animated.getByTestId("home-scene-scolarite");
    await animated.mouse.move(0,0);
-   const before=await first.boundingBox();
-   await first.hover();
-   await animated.waitForFunction(()=>document.querySelector("[data-testid=problem-bento]")?.getAttribute("data-active")==="0");
-   await animated.waitForTimeout(650);
-   const expanded=await first.boundingBox();
-   assert.ok(expanded.width>before.width,"spring expands hovered scene");
+   const before=await second.boundingBox();
+   await second.hover();
+   await animated.waitForFunction(()=>document.querySelector("[data-testid=problem-bento]")?.getAttribute("data-active")==="1");
+   await animated.waitForTimeout(700);
+   const expanded=await second.boundingBox();
+   assert.ok(expanded.width>before.width*1.25,"spring visibly expands hovered scene");
+   assert.equal(await second.getAttribute("data-featured"),"true");
    // Cross cards quickly while springs are settling; the hero never changes size.
    for(const key of ["scolarite","gouvernance","enseignement","finance"]){
      await animated.getByTestId("home-scene-"+key).hover();
@@ -107,5 +110,17 @@ try {
    assert.ok(await animated.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    assert.equal(errors.length,0,errors.join("; "));
    await animated.screenshot({path:"audit-accueil/fr-desktop-motion.png"});
+   // Scroll-linked proof: an actual non-interactive image moves while its
+   // section stays in normal document flow. Reduced motion is tested below.
+   const layer=animated.getByTestId("story-parallax-layer").first();
+   await layer.scrollIntoViewIfNeeded();
+   await animated.waitForTimeout(200);
+   const initial=await layer.evaluate(el=>getComputedStyle(el).transform);
+   await animated.evaluate(()=>window.scrollBy(0,220));
+   await animated.waitForTimeout(300);
+   const shifted=await layer.evaluate(el=>getComputedStyle(el).transform);
+   assert.notEqual(shifted,initial,"parallax responds to real scroll");
+   await animated.screenshot({path:"audit-accueil/fr-desktop-parallax.png"});
+   assert.equal(errors.length,0,errors.join("; "));
  }finally{await animated.close()}
 }finally{await browser.close()}
