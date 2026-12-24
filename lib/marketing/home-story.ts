@@ -14,7 +14,7 @@ export const homeStory = {
     before: "Le problème",
     after: "La réponse KLASSCI",
     evidence: "Aperçu de l’interface KLASSCI",
-    vision: "Vision du nouveau LMS · en développement",
+    vision: "KLASSCI Learn · en développement",
     demo: "Réserver une démonstration",
     student: "Étudiant ? S’inscrire",
     discover: "Découvrir les solutions",
@@ -54,13 +54,13 @@ export const homeStory = {
         link: "Explorer le pilotage et les accès"
       },
       enseignement: {
-        role: "Établissements · Formateurs · Apprenants", short: "Le cours s’arrête quand la salle se vide.",
+        role: "Établissements · Enseignants · Étudiants", short: "Le cours s’arrête quand la salle se vide.",
         headline: "Et si apprendre ne s’arrêtait plus à la porte de la classe ?",
         pain: "Les supports se perdent entre groupes de discussion, les cours à distance sont difficiles à organiser et l’enseignant manque parfois de visibilité sur ce que ses apprenants ont réellement suivi.",
-        response: "Le nouveau KLASSCI LMS veut d’abord accompagner les écoles dans leurs cours en ligne : ressources, classe en direct, activités et progression. Il ouvrira aussi la formation à des centres et formateurs indépendants, avec des parcours par cohorte, ateliers et formations à leur rythme.",
-        moves: ["Prolonger les cours des écoles", "Organiser une formation et sa cohorte", "Apprendre, pratiquer et suivre sa progression"],
-        outcome: "Une vision qui relie l’école à de nouvelles formes d’apprentissage.",
-        link: "Explorer la vision du LMS"
+        response: "KLASSCI Learn, notre espace de cours en ligne en développement, a pour objectif d’aider les établissements à organiser leurs classes en direct, partager les ressources pédagogiques et suivre la progression des étudiants.",
+        moves: ["Prolonger les cours des écoles", "Partager les ressources pédagogiques", "Apprendre, pratiquer et suivre sa progression"],
+        outcome: "La continuité pédagogique, même hors de la salle de classe.",
+        link: "Découvrir KLASSCI Learn"
       }
     }
   },
@@ -74,7 +74,7 @@ export const homeStory = {
     before: "The problem",
     after: "How KLASSCI helps",
     evidence: "KLASSCI interface preview",
-    vision: "New LMS vision · in development",
+    vision: "KLASSCI Learn · in development",
     demo: "Book a demonstration",
     student: "Student? Apply",
     discover: "Explore solutions",
@@ -114,13 +114,13 @@ export const homeStory = {
         link: "Explore governance and access"
       },
       enseignement: {
-        role: "Institutions · Trainers · Learners", short: "Learning stops when the classroom empties.",
+        role: "Institutions · Teachers · Students", short: "Learning stops when the classroom empties.",
         headline: "What if learning continued beyond the classroom door?",
         pain: "Materials get lost in group chats, remote classes are hard to organise and teachers may struggle to see what their learners have actually completed.",
-        response: "The new KLASSCI LMS aims first to support schools with online courses: resources, live classes, activities and progress. It will also broaden access for training centres and independent trainers through cohort programmes, workshops and self-paced learning.",
-        moves: ["Extend school courses online", "Organise a course and its cohort", "Learn, practise and track progress"],
-        outcome: "A vision connecting schools with new ways to learn.",
-        link: "Explore the LMS vision"
+        response: "KLASSCI Learn, our online classroom space in development, aims to help schools organise live classes, share learning materials and track student progress.",
+        moves: ["Extend school courses online", "Share course resources", "Learn, practise and track progress"],
+        outcome: "Learning continuity, even outside the classroom.",
+        link: "Explore KLASSCI Learn"
       }
     }
   }

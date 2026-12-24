@@ -9,6 +9,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { Logo } from "@/components/ui/logo";
 import { SiteNav } from "@/components/sections/site-nav";
+import { FluidBento } from "@/components/universe/fluid-bento";
+import { m } from "framer-motion";
 import { HeroBento } from "@/components/universe/hero-bento";
 import { demoPath } from "@/lib/marketing/demo-booking";
 import { homeStory, storyKeys, type StoryKey } from "@/lib/marketing/home-story";
@@ -33,24 +35,12 @@ const wide = "mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12";
 
 function LearningVision({locale}: {locale:"fr"|"en"}) {
   const en=locale==="en";
-  const modes=en?["School courses", "Open training"]:["Cours de l’établissement", "Formations ouvertes"];
-  const [mode,setMode]=useState(0);
-  const content=en?[
-    {title:"Semester course",subtitle:"Class · Teaching team",items:["Live class","Course resources","Activity & progress"]},
-    {title:"Project management workshop",subtitle:"Cohort · Independent trainer",items:["Live workshop","Practical exercise","Cohort discussion"]}
-  ]:[
-    {title:"Cours du semestre",subtitle:"Classe · Équipe pédagogique",items:["Classe en direct","Ressources du cours","Activité et progression"]},
-    {title:"Atelier de gestion de projet",subtitle:"Cohorte · Formateur indépendant",items:["Atelier en direct","Exercice pratique","Échanges de la cohorte"]}
-  ];
+  const content=en?{title:"Semester course",subtitle:"Class · Teaching team",items:["Live class","Course resources","Activity & progress"]}:{title:"Cours du semestre",subtitle:"Classe · Équipe pédagogique",items:["Classe en direct","Ressources du cours","Activité et progression"]};
   return <div className="rounded-xl border border-border bg-bg-alt p-4 sm:p-5" data-testid="home-learning-vision">
-    <div role="group" aria-label={en?"Concept pathways":"Parcours conceptuels"} className="grid grid-cols-2 gap-2">
-      {modes.map((name,i)=><button type="button" key={name} aria-pressed={mode===i} data-testid={`learning-mode-${i}`} onClick={()=>setMode(i)}
-        className={"min-h-12 rounded-lg border px-2 py-2 text-xs font-semibold sm:text-sm "+(mode===i?"border-accent bg-accent text-white":"border-border bg-bg-card text-text hover:border-accent")}>{name}</button>)}
-    </div>
-    <div className="mt-4 rounded-lg border border-border bg-bg-card p-4 sm:p-6" aria-live="polite">
-      <p className="text-xs font-semibold text-accent">{content[mode].subtitle}</p>
-      <h3 className="mt-2 font-serif text-2xl font-light">{content[mode].title}</h3>
-      <ol className="mt-5 grid gap-2">{content[mode].items.map((label,i)=><li key={label} className="flex min-h-12 items-center gap-3 rounded-md border border-border bg-bg-alt p-3"><span className="font-mono text-xs text-accent">0{i+1}</span><span className="text-sm font-medium">{label}</span></li>)}</ol>
+    <div className="rounded-lg border border-border bg-bg-card p-4 sm:p-6">
+      <p className="text-xs font-semibold text-accent">{content.subtitle}</p>
+      <h3 className="mt-2 font-serif text-2xl font-light">{content.title}</h3>
+      <ol className="mt-5 grid gap-2">{content.items.map((label,i)=><li key={label} className="flex min-h-12 items-center gap-3 rounded-md border border-border bg-bg-alt p-3"><span className="font-mono text-xs text-accent">0{i+1}</span><span className="text-sm font-medium">{label}</span></li>)}</ol>
       <p className="mt-4 text-xs text-text-secondary">{en?"Illustrative concept, not a live course or booking.":"Illustration conceptuelle, aucun cours ni inscription réelle."}</p>
     </div>
   </div>;
@@ -89,13 +79,16 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
           </div>
           <div className="min-w-0">
             <h2 className="mb-4 font-serif text-2xl font-light md:text-3xl">{s.choose}</h2>
-            <div className="problem-bento grid grid-cols-2 gap-2 lg:gap-3" role="group" aria-label={s.choose}>
-              {storyKeys.map((key,i)=><button type="button" key={key} data-testid={`home-scene-${key}`} aria-pressed={selected===key} onClick={()=>setSelected(key)}
-                className={"group flex min-h-[6.5rem] min-w-0 flex-col justify-between rounded-xl border p-3 sm:p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white "+(selected===key?"border-white bg-white text-[#08152d]":"border-slate-500 bg-[#132649] text-white hover:bg-[#213a69]")}>
-                <span className={"font-mono text-xs "+(selected===key?"text-[#0453cb]":"text-[#b5d2ff]")}>0{i+1}</span>
-                <span className="mt-3 text-sm font-semibold leading-snug md:text-base">{s.scenes[key].short}</span>
-              </button>)}
-            </div>
+            <FluidBento items={storyKeys} label={s.choose} variant="scenes" testId="problem-bento">
+              {(_,i)=>{
+                const key=storyKeys[i];
+                return <button type="button" data-testid={`home-scene-${key}`} aria-pressed={selected===key} onClick={()=>setSelected(key)}
+                  className={"flex h-full w-full min-h-[6.5rem] min-w-0 flex-col justify-between rounded-xl border p-3 sm:p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white "+(selected===key?"border-white bg-white text-[#08152d]":"border-slate-500 bg-[#132649] text-white hover:bg-[#213a69]")}>
+                  <m.span layout="position" className={"font-mono text-xs "+(selected===key?"text-[#0453cb]":"text-[#b5d2ff]")}>0{i+1}</m.span>
+                  <m.span layout="position" className="mt-3 text-sm font-semibold leading-snug md:text-base">{s.scenes[key].short}</m.span>
+                </button>;
+              }}
+            </FluidBento>
             <div className="mt-4 rounded-xl border border-slate-500 bg-[#102342] p-5 md:p-6" aria-live="polite" data-testid="home-scene-preview">
               <p className="font-mono text-xs uppercase tracking-wider text-[#b5d2ff]">{scene.role}</p>
               <p className="mt-2 text-sm leading-relaxed text-slate-200">{scene.pain}</p>
@@ -160,7 +153,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
       </section>
       <section className="bg-[#08152d] py-14 text-white md:py-20">
         <div className={wide+" grid items-end gap-8 lg:grid-cols-[1fr_auto]"}>
-          <div><h2 className="max-w-4xl font-serif text-4xl font-light leading-tight md:text-6xl">{s.close}</h2><p className="mt-5 max-w-2xl text-lg text-slate-200">{s.closeText}</p></div>
+          <div><h2 className="max-w-4xl font-serif text-4xl font-light leading-tight text-white md:text-6xl" style={{color:"#ffffff"}}>{s.close}</h2><p className="mt-5 max-w-2xl text-lg text-slate-200">{s.closeText}</p></div>
           <a href={demo} onClick={()=>trackDemo("hub_benefits_demo")} className="inline-flex min-h-12 w-fit items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#08152d] hover:bg-blue-100">{s.demo}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
         </div>
       </section>

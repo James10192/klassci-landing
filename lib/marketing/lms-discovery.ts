@@ -1,6 +1,6 @@
 export const lmsDiscovery = {
   "fr": {
-    "badge": "KLASSCI LMS · En développement",
+    "badge": "KLASSCI Learn · En développement",
     "title": "Prolongez la classe. Ouvrez de nouveaux parcours de formation.",
     "subtitle": "Notre cœur de métier reste l’accompagnement des établissements dans leurs cours en ligne. Le nouveau LMS élargit cette vision aux centres de formation, formateurs indépendants et apprenants : cohortes, ateliers en direct et parcours à leur rythme.",
     "preview": "Explorer la simulation",
@@ -92,11 +92,11 @@ export const lmsDiscovery = {
     "roadmap": "Une nouvelle vision de l’apprentissage",
     "roadmapText": "Le socle d’intégration est documenté. Le parcours d’inscription sans compte préalable, les offres indépendantes, paiements, abonnements, certificats et sessions en direct restent à valider. La simulation ci-dessus ne crée ni compte ni inscription réelle. Aucun tarif ni calendrier de lancement n’est annoncé.",
     "docs": "Consulter la documentation",
-    "subject": "KLASSCI LMS — intérêt",
-    "emailBody": "Bonjour, je souhaite être informé des prochaines étapes de KLASSCI LMS. Mon profil : "
+    "subject": "KLASSCI Learn — intérêt",
+    "emailBody": "Bonjour, je souhaite être informé des prochaines étapes de KLASSCI Learn. Mon profil : "
   },
   "en": {
-    "badge": "KLASSCI LMS · In development",
+    "badge": "KLASSCI Learn · In development",
     "title": "Extend the classroom. Open new learning pathways.",
     "subtitle": "Our core remains helping schools deliver courses online. The new LMS expands that vision to training centres, independent trainers and learners through cohorts, live workshops and self-paced pathways.",
     "preview": "Explore the simulation",
@@ -188,8 +188,8 @@ export const lmsDiscovery = {
     "roadmap": "A new learning vision",
     "roadmapText": "The integration foundation is documented. Enrolment without a pre-existing account, independent offerings, payments, subscriptions, certificates and live sessions remain subject to validation. The simulation above creates no account or actual enrolment. No price or launch date is announced.",
     "docs": "Read the documentation",
-    "subject": "KLASSCI LMS — interest",
-    "emailBody": "Hello, I would like updates on KLASSCI LMS. My profile: "
+    "subject": "KLASSCI Learn — interest",
+    "emailBody": "Hello, I would like updates on KLASSCI Learn. My profile: "
   }
 } as const;
 export type LmsRole = keyof typeof lmsDiscovery.fr.roles;

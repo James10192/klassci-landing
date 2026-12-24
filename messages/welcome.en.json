@@ -25,8 +25,8 @@
       },
       "lms": {
         "tag": "Vision in development",
-        "name": "KLASSCI LMS",
-        "desc": "Online courses for schools, planned cohort programmes, workshops and independent learning.",
+        "name": "KLASSCI Learn",
+        "desc": "Online classes and learning resources for schools.",
         "cta": "Explore"
       },
       "grande-ecole": {
@@ -45,9 +45,9 @@
       "compatibleUniversity": "Higher education",
       "compatibleCollege": "Secondary education",
       "virtualTag": "In development",
-      "virtualTitle": "KLASSCI LMS: learn and teach",
-      "virtualText": "Institution, centre, trainer or learner: explore the vision and try an interactive lesson with no account.",
-      "virtualPrimary": "Explore the LMS"
+      "virtualTitle": "KLASSCI Learn",
+      "virtualText": "Extend the classroom: online courses and resources.",
+      "virtualPrimary": "Explore KLASSCI Learn"
     },
     "demo": {
       "pilotage": "LMD tracking, grades and report cards",

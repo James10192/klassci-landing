@@ -1,10 +1,10 @@
 {
   "lms": {
     "meta": {
-      "title": "KLASSCI LMS — formation numérique et aperçu interactif",
+      "title": "KLASSCI Learn — formation numérique et aperçu interactif",
       "description": "Découvrez les usages envisagés pour établissements, centres de formation, formateurs indépendants et apprenants. Simulation gratuite, produit en développement."
     },
-    "badge": "KLASSCI LMS",
+    "badge": "KLASSCI Learn",
     "title": "L'apprentissage numérique arrive dans KLASSCI.",
     "subtitle": "Le LMS complétera les univers Université et College avec des cours en ligne, devoirs, ressources et évaluations.",
     "cta": "Être informé",

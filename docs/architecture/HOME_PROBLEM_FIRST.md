@@ -28,8 +28,28 @@
 - 320/390/768/1440 px, FR/EN et navigation clavier : aucun débordement.
 - Sélection explicite de chacune des quatre situations, lien vers le bon
   chapitre, alternance des sections, démo et inscriptions sans questionnaire.
-- Dans la scène LMS, les deux vues conceptuelles école/formation ouverte
-  fonctionnent ; aucune action ne crée un vrai cours ou un compte.
+- Dans la scène Learn, aperçu conceptuel des cours scolaires ; aucune action ne crée un vrai cours ou un compte.
 - Le Bento des segments se trouve après les quatre scènes, avec agrandissement
   au survol et focus ; BTS/LMD distincts.
 - CI : TypeScript, build, SEO, graphes, budget, accessibilité et parcours Chromium.
+
+
+## Révision du 24 décembre, second retour MD
+- Sur la landing principale, nom provisoire **KLASSCI Learn** et uniquement
+  les cours en ligne pour les écoles. Le projet plus large de formations
+  indépendantes est réservé à la page produit /lms ; le nom définitif et le
+  logo suivront une validation distincte.
+- Composant réutilisable dérivé du pattern **Fluid Expanding Grid** de
+  useLayouts (https://uselayouts.com/docs/components/fluid-expanding-grid),
+  utilisant les animations de layout de Motion
+  (https://motion.dev/docs/react-layout-animations). Adaptation à quatre
+  cases stables, sans réordonnancement, boutons/liens natifs et navigation
+  clavier. La projection par transform de Motion remplace la transition CSS
+  des pistes de grille ; ressort calibré pour éviter le rebond excessif.
+  domMax chargé uniquement dans ce composant, réduit le mouvement si demandé.
+- Les tailles des grilles restent fixes sur grand écran pour que le texte et
+  les CTA ne bougent pas. Sur tactile, toutes les fonctions restent accessibles
+  par clic, sans magnification dépendante du survol.
+- Correction du contraste du dernier titre relevé dans l'audit axe-core.
+- Recette desktop en animation normale, passages rapides entre cartes,
+  stabilité de la boîte, aucune erreur JS ; mobile et mode réduit conservés.

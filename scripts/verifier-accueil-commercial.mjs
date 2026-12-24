@@ -32,12 +32,10 @@ try {
     }
     await page.getByTestId("home-scene-link").click();
     await page.waitForFunction(()=>location.hash==="#probleme-enseignement");
-    const independent=page.getByTestId("learning-mode-1");
-    await independent.click();
-    assert.equal(await independent.getAttribute("aria-pressed"),"true");
-    assert.match(await page.getByTestId("home-learning-vision").innerText(),locale==="fr"?/Cohorte/:/Cohort/);
-    await page.getByTestId("learning-mode-0").click();
-    assert.equal(await page.getByTestId("learning-mode-0").getAttribute("aria-pressed"),"true");
+    const learning=page.getByTestId("home-learning-vision");
+    assert.match(await learning.innerText(),locale==="fr"?/Classe en direct/:/Live class/);
+    assert.doesNotMatch(await page.getByTestId("home-problem-enseignement").innerText(),/formateur indépendant|Independent trainer|cohortes|cohort programmes/i);
+    assert.equal(await page.getByTestId("learning-mode-1").count(),0);
     assert.ok(await page.evaluate(()=>document.querySelector("#probleme-enseignement").getBoundingClientRect().top<document.querySelector("#univers").getBoundingClientRect().top),"editions must follow situations");
     const bento=page.getByTestId("hero-bento");
     assert.equal(await bento.locator("a").count(),4);
@@ -46,6 +44,7 @@ try {
       assert.equal(await card.getAttribute("href"),"/"+locale+"/"+key);
       assert.ok(await card.isVisible());
     }
+    assert.match(await page.getByTestId("hero-bento-lms").innerText(),/KLASSCI Learn/);
     assert.match(await page.getByTestId("hero-bento-universite").innerText(),/LMD/);
     assert.match(await page.getByTestId("hero-bento-grande-ecole").innerText(),/BTS/);
     assert.doesNotMatch(await page.getByTestId("hero-bento-grande-ecole").innerText(),/LMD/);
@@ -56,11 +55,13 @@ try {
       await page.evaluate(()=>document.activeElement?.blur());
       const before=await card.boundingBox();
       await card.hover();
+      await page.waitForFunction(()=>document.querySelector("[data-testid=hero-bento]")?.getAttribute("data-active")==="0");
       const after=await card.boundingBox();
       assert.ok(after.width>before.width&&after.height>before.height,"hover expands the selected card");
       await page.mouse.move(0,0);
       await hero.focus();
       await card.focus();
+      await page.waitForFunction(()=>document.querySelector("[data-testid=hero-bento]")?.getAttribute("data-active")==="0");
       const focused=await card.boundingBox();
       assert.ok(focused.width>before.width,"keyboard focus expands card");
       await hero.focus();
@@ -77,4 +78,34 @@ try {
    }finally{await page.close()}
   }
  }
+ const animated=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
+ try{
+   const errors=[];animated.on("pageerror",error=>errors.push(error.message));
+   await animated.goto(site+"/fr",{waitUntil:"domcontentloaded"});
+   const grid=animated.getByTestId("problem-bento");
+   const box=await grid.boundingBox();
+   const first=animated.getByTestId("home-scene-finance");
+   await animated.mouse.move(0,0);
+   const before=await first.boundingBox();
+   await first.hover();
+   await animated.waitForFunction(()=>document.querySelector("[data-testid=problem-bento]")?.getAttribute("data-active")==="0");
+   await animated.waitForTimeout(650);
+   const expanded=await first.boundingBox();
+   assert.ok(expanded.width>before.width,"spring expands hovered scene");
+   // Cross cards quickly while springs are settling; the hero never changes size.
+   for(const key of ["scolarite","gouvernance","enseignement","finance"]){
+     await animated.getByTestId("home-scene-"+key).hover();
+     await animated.waitForTimeout(100);
+   }
+   await animated.waitForTimeout(650);
+   const after=await grid.boundingBox();
+   assert.ok(Math.abs(after.height-box.height)<1,"desktop grid must not shift the hero");
+   assert.ok(Math.abs(after.width-box.width)<1,"desktop grid width remains stable");
+   await first.click();
+   assert.equal(await first.getAttribute("aria-pressed"),"true");
+   assert.equal(await animated.getByTestId("home-scene-link").getAttribute("href"),"#probleme-finance");
+   assert.ok(await animated.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   assert.equal(errors.length,0,errors.join("; "));
+   await animated.screenshot({path:"audit-accueil/fr-desktop-motion.png"});
+ }finally{await animated.close()}
 }finally{await browser.close()}

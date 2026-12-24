@@ -456,31 +456,19 @@ html.dark .gradient-text {
 .journal-versions > ul > li > :first-child { margin-top: 0; }
 .journal-versions > ul > li > :last-child { margin-bottom: 0; }
 
-/* The hero never moves the headline or CTA on hover. Touch users can open every
-   universe directly; the elastic grid is a progressive desktop enhancement. */
-.hero-bento { grid-template-columns: minmax(0, 1fr); }
-.hero-bento-card { min-height: 9rem; }
-@media (min-width: 640px) {
-  .hero-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); }
-  .hero-bento-card { min-height: 11rem; }
+/* useLayouts Fluid Expanding Grid adaptation: React changes layout once,
+ * Motion projects the cards. Fixed desktop height keeps the headline and CTA
+ * anchored. No animated grid tracks or hover-induced reflow every frame. */
+.fluid-bento { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); }
+.fluid-bento--editions { grid-template-columns: minmax(0,1fr); grid-template-rows: none; }
+@media (min-width:640px) {
+  .fluid-bento--editions { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); }
 }
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .hero-bento { height: 29rem; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: minmax(0,1fr) minmax(0,1fr); transition: grid-template-columns 260ms ease, grid-template-rows 260ms ease; }
-  .hero-bento-card { min-height: 0; }
-  .hero-bento:has(.hero-bento-card:nth-child(odd):is(:hover,:focus-visible)) { grid-template-columns: minmax(0,1.3fr) minmax(0,.8fr); }
-  .hero-bento:has(.hero-bento-card:nth-child(even):is(:hover,:focus-visible)) { grid-template-columns: minmax(0,.8fr) minmax(0,1.3fr); }
-  .hero-bento:has(.hero-bento-card:nth-child(-n+2):is(:hover,:focus-visible)) { grid-template-rows: minmax(0,1.3fr) minmax(0,.8fr); }
-  .hero-bento:has(.hero-bento-card:nth-child(n+3):is(:hover,:focus-visible)) { grid-template-rows: minmax(0,.8fr) minmax(0,1.3fr); }
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  .fluid-bento--scenes { height:17rem; }
+  .fluid-bento--editions { height:30rem; }
+  .fluid-bento[data-active="0"], .fluid-bento[data-active="2"] { grid-template-columns: minmax(0,1.28fr) minmax(0,.82fr); }
+  .fluid-bento[data-active="1"], .fluid-bento[data-active="3"] { grid-template-columns: minmax(0,.82fr) minmax(0,1.28fr); }
+  .fluid-bento[data-active="0"], .fluid-bento[data-active="1"] { grid-template-rows: minmax(0,1.16fr) minmax(0,.84fr); }
+  .fluid-bento[data-active="2"], .fluid-bento[data-active="3"] { grid-template-rows: minmax(0,.84fr) minmax(0,1.16fr); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-bento { transition: none; }
-}
-
-/* A problem-first grid grows visually on hover/focus. Selection remains a
-   deliberate button press; mobile/touch and reduced motion stay fully usable. */
-@media (min-width: 1024px) and (hover: hover) {
-  .problem-bento { grid-template-columns: minmax(0,1fr) minmax(0,1fr); transition: grid-template-columns 200ms ease; }
-  .problem-bento:has(button:nth-child(odd):is(:hover,:focus-visible)) { grid-template-columns: minmax(0,1.22fr) minmax(0,.78fr); }
-  .problem-bento:has(button:nth-child(even):is(:hover,:focus-visible)) { grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); }
-}
-@media (prefers-reduced-motion: reduce) { .problem-bento { transition: none; } }

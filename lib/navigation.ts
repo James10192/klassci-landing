@@ -96,7 +96,7 @@ export function navigationMarketing(locale: string, contexte: LienNav[] = []): E
       page("universite", en ? "Universities" : "Université", "/universite", en ? "Academic operations, finance and LMD" : "Scolarité, finance et cursus LMD"),
       { ...page("grande-ecole", en ? "Higher education schools" : "Grande École", `/${locale}/grande-ecole`, en ? "BTS programmes and cohorts" : "Filières et promotions BTS"), interne: false },
       page("college", en ? "Secondary schools" : "Collège & Lycée", "/college", en ? "School operations and family access" : "Gestion scolaire et lien avec les familles"),
-      page("lms", "KLASSCI LMS", "/lms", en ? "School online courses & training — in development" : "Cours en ligne et formations — en développement"),
+      page("lms", "KLASSCI Learn", "/lms", en ? "School online courses — in development" : "Cours en ligne — en développement"),
     ]),
     groupe("solutions", "Solutions", solutionKeys.map(key => page(key, solutions[key][en ? "en" : "fr"].label, solutionPath(key)))),
     ...(contexte.length ? [groupe("sur-cette-page", en ? "On this page" : "Sur cette page", contexte)] : []),
