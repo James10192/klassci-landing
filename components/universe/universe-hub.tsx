@@ -71,9 +71,9 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
         action={({fermerMenu,contexte})=><a href={demo} onClick={()=>{fermerMenu();trackDemo("hub_nav_contact")}}
           className={contexte==="barre"?"inline-flex min-h-11 items-center whitespace-nowrap rounded border border-accent bg-accent px-3 text-sm font-medium text-white hover:bg-accent-hover":"min-h-11 font-serif text-[1.75rem] font-light text-accent"}>{t("conversion.nav")}</a>}/>
 
-      <section className="relative isolate overflow-hidden bg-bg pt-20 text-text lg:pt-24" data-testid="editorial-hero">
-        <div className={wide+" relative pt-3 pb-12 md:pt-5 md:pb-14"}>
-          <div className="editorial-main-stage relative isolate grid items-center gap-10 px-6 py-10 sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] lg:gap-12 lg:px-14 lg:py-14 text-white">
+      <section className="relative isolate overflow-hidden bg-bg pt-20 text-text lg:pt-[4.75rem]" data-testid="editorial-hero">
+        <div className={wide+" relative pt-3 pb-12 md:pt-3 md:pb-14"}>
+          <div className="editorial-main-stage relative isolate grid items-center gap-10 px-6 py-10 sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] lg:gap-12 lg:px-14 lg:py-9 text-white">
             <Reveal className="min-w-0">
               <p className="mb-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[.13em] text-white"><i className="h-2 w-2 rounded-full bg-[#f58220]" aria-hidden/>{s.kicker}</p>
               <h1 className="editorial-title max-w-[12ch] font-sans font-semibold leading-[.96] tracking-[-.055em] text-white [overflow-wrap:anywhere]" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{s.title}</h1>
@@ -97,7 +97,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
               </div>
             </Reveal>
           </div>
-          <div className="mt-7 md:mt-9">
+          <div className="mt-6 md:mt-7">
             <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-[.12em] text-text" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif",fontWeight:600}}>{s.choose}</h2>
             <FluidBento items={storyKeys} label={s.choose} variant="scenes" testId="problem-bento" defaultActive={storyKeys.indexOf(selected)}>
               {(_,i,expanded)=>{

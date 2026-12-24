@@ -518,5 +518,8 @@ html.dark .gradient-text {
 
 /* KLASSCI brand: official cobalt/orange, cream/blue tints, never reference hues. */
 .editorial-main-stage::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(130deg,#0453cb 0%,#0340a0 100%);border-radius:2rem;clip-path:polygon(0 0,91% 0,100% 12%,100% 100%,0 100%);}
-.story-feature {background:linear-gradient(130deg,#0453cb 0%,#0340a0 100%);}
+.story-feature {background:transparent!important;}
+.story-feature::before {content:"";position:absolute;inset:0;z-index:-1;border-radius:2rem;background:linear-gradient(130deg,#0453cb 0%,#0340a0 100%);clip-path:polygon(0 0,94% 0,100% 12%,100% 100%,0 100%);}
 @media(max-width:639px){.editorial-main-stage::before{clip-path:polygon(0 0,88% 0,100% 5%,100% 100%,0 100%);}.editorial-title{font-size:clamp(2.5rem,10vw,3.6rem);}}
+
+@media(max-width:639px){.story-feature::before{clip-path:none;}}
