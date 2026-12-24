@@ -38,6 +38,8 @@ try {
       assert.equal(await page.getByTestId("home-problem-"+key).count(),1);
       assert.ok(await page.getByTestId("home-scene-preview").innerText());
       const problem=page.getByTestId("story-problem-"+key),solution=page.getByTestId("story-solution-"+key);
+      assert.equal(await page.getByTestId("story-practical-"+key).locator("li").count(),3,"three explained workflows");
+      assert.ok(await page.getByTestId("story-outcome-"+key).locator("a").count(),"outcome has a relevant CTA");
       const context=problem.getByTestId("scene-parallax-layer");
       await context.scrollIntoViewIfNeeded();
       const picture=problem.locator("img");
