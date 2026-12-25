@@ -243,11 +243,11 @@ try {
      assert.ok(Math.abs(sample.top-sample.expected)<4,`pin holds its designed viewport position (${JSON.stringify(sample)})`);
      return sample;
    };
-   const first=await sample(.18),a=first.progress,pinned1=first.top;
+   const pinStart=await sample(.18),a=pinStart.progress,pinned1=pinStart.top;
    await animated.screenshot({path:"audit-accueil/fr-flow-start.png"});
    await sample(.38);
    await sample(.58);
-   const last=await sample(.82),b=last.progress,pinned2=last.top;
+   const pinEnd=await sample(.82),b=pinEnd.progress,pinned2=pinEnd.top;
    assert.notEqual(a,b,`actual scroll changes the animated progress (${a} → ${b})`);
    const diagram=await flow.evaluate(stage=>{
      const bounds=stage.getBoundingClientRect();
