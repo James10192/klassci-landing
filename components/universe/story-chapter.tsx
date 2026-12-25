@@ -30,8 +30,8 @@ function StoryHeading({story,locale,dark=false,wideHeading=false}:Pick<Props,"st
   const s=homeStory[locale],item=s.scenes[story];
   return <div data-testid={`story-problem-${story}`} className="min-w-0">
     <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[.13em]" style={{color:dark?"#f9c08d":"#0453cb"}}><span className="inline-block h-2 w-2 rounded-full bg-[#f58220]"/>0{storyKeys.indexOf(story)+1} / {sectionName[locale][story]}</p>
-    <h2 id={`story-title-${story}`} className={"mt-5 font-sans font-semibold leading-[1.04] tracking-[-.04em] text-[clamp(2.15rem,4.1vw,4.25rem)] "+(wideHeading?"max-w-[24ch]":"max-w-[17ch]")} style={{color:dark?"#fff":"#101c35",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{item.headline.replace(/ \?$/,"\u00a0?")}</h2>
-    <p className="mt-5 max-w-[57ch] text-[15px] leading-relaxed md:text-lg" style={{color:dark?"#d9e6fa":"#45536c"}}>{item.pain}</p>
+    <h2 id={`story-title-${story}`} className={"mt-5 font-sans font-semibold leading-[1.04] tracking-[-.04em] text-[clamp(2.05rem,3.6vw,3.75rem)] "+(wideHeading?"max-w-[24ch]":"max-w-[17ch]")} style={{color:dark?"#fff":"#101c35",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{item.headline.replace(/ \?$/,"\u00a0?")}</h2>
+    <p className="mt-4 max-w-[57ch] text-[15px] leading-relaxed md:text-lg" style={{color:dark?"#d9e6fa":"#45536c"}}>{item.pain}</p>
     <p className="mt-4 text-xs font-semibold" style={{color:dark?"#d9e6fa":"#45536c"}}>{item.role}</p>
     {editorialAssets.situations[story]&&<div className="mt-6"><ContextPhoto story={story}/></div>}
   </div>;
@@ -75,7 +75,7 @@ export function StoryChapter(props:Props){
   const {story,locale}=props;
   const gallery=<div data-testid={`story-solution-${story}`} className="min-w-0"><StoryProofGallery story={story} locale={locale}/></div>;
   const section={id:`probleme-${story}`,"data-testid":`home-problem-${story}`,"aria-labelledby":`story-title-${story}`};
-  if(story==="finance")return <section {...section} data-layout="finance-console" className="scroll-mt-20 border-t border-[#d8e0eb] bg-white py-16 text-[#101c35] md:py-24 lg:py-28">
+  if(story==="finance")return <section {...section} data-layout="finance-console" className="scroll-mt-20 border-t border-[#d8e0eb] bg-white py-12 text-[#101c35] md:py-18 lg:py-20">
     <div className={wide}>
       <ChapterProgress>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)] lg:items-start">
@@ -88,7 +88,7 @@ export function StoryChapter(props:Props){
     </div>
   </section>;
 
-  if(story==="scolarite")return <section {...section} data-layout="jury-dossier" className="scroll-mt-20 overflow-hidden border-t border-[#d8e0eb] bg-[#f3f6fb] py-16 text-[#101c35] md:py-24 lg:py-28">
+  if(story==="scolarite")return <section {...section} data-layout="jury-dossier" className="scroll-mt-20 overflow-hidden border-t border-[#d8e0eb] bg-[#f3f6fb] py-12 text-[#101c35] md:py-18 lg:py-20">
     <div className={wide}>
       <Reveal>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,.7fr)] lg:items-end">
@@ -102,7 +102,7 @@ export function StoryChapter(props:Props){
     </div>
   </section>;
 
-  if(story==="gouvernance")return <section {...section} data-layout="audit-investigation" className="scroll-mt-20 relative isolate overflow-hidden bg-[#081b3d] py-16 text-white md:py-24 lg:py-28">
+  if(story==="gouvernance")return <section {...section} data-layout="audit-investigation" className="scroll-mt-20 relative isolate overflow-hidden bg-[#081b3d] py-12 text-white md:py-18 lg:py-20">
     <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_18%_45%,#163f81_0%,transparent_65%)]"/>
     <div className={wide}>
       <Reveal><StoryHeading story={story} locale={locale} dark wideHeading/></Reveal>
@@ -114,7 +114,7 @@ export function StoryChapter(props:Props){
     </div>
   </section>;
 
-  return <section {...section} data-layout="teaching-planning" className="scroll-mt-20 overflow-hidden bg-white py-16 text-[#101c35] md:py-24 lg:py-28">
+  return <section {...section} data-layout="teaching-planning" className="scroll-mt-20 overflow-hidden bg-white py-12 text-[#101c35] md:py-18 lg:py-20">
     <div className={wide}>
       <Reveal>
         <div className="rounded-[1.75rem] border border-[#cdddf4] bg-[#e6efff] px-5 py-8 sm:px-8 sm:py-12 lg:px-12">

@@ -6,13 +6,13 @@ import Minimize2 from "lucide-react/dist/esm/icons/minimize-2";
 import X from "lucide-react/dist/esm/icons/x";
 import { m, useReducedMotion } from "framer-motion";
 import { useEffect, useId, useRef, useState } from "react";
-import { ParallaxMedia } from "./story-motion";
+import { ProofIllustration } from "./proof-illustration";
 import { storyProofs } from "@/lib/marketing/story-proofs";
 import type { StoryKey } from "@/lib/marketing/home-story";
 
-export function StoryProofGallery({story, locale}: {story:StoryKey;locale:"fr"|"en"}) {
+export function StoryProofGallery({story, locale, mode="chapter"}: {story:StoryKey;locale:"fr"|"en";mode?:"chapter"|"hero"}) {
   const items=storyProofs[story];
-  const [index,setIndex]=useState(0);
+  const [index,setIndex]=useState(mode==="hero"&&story==="finance"?1:0);
   const [opened,setOpened]=useState(false);
   const [zoomed,setZoomed]=useState(false);
   const dialogRef=useRef<HTMLDialogElement>(null);
@@ -24,7 +24,8 @@ export function StoryProofGallery({story, locale}: {story:StoryKey;locale:"fr"|"
   const active=items[index];
   const fr=locale==="fr";
   const label=fr?"Capture réelle · données de démonstration":"Actual screenshot · demo data";
-  const enlarge=fr?"Agrandir la capture":"Enlarge screenshot";
+  const enlarge=fr?"Voir la vraie interface":"View actual interface";
+  const scope=mode==="hero"?"hero-":"";
   const closeLabel=fr?"Fermer":"Close";
   const zoomLabel=zoomed?(fr?"Ajuster à la fenêtre":"Fit to window"):(fr?"Zoomer":"Zoom in");
   const src=`/img/proofs/${active.id}.webp`;
@@ -62,30 +63,23 @@ export function StoryProofGallery({story, locale}: {story:StoryKey;locale:"fr"|"
 
   const dark=story==="gouvernance",jury=story==="scolarite",teaching=story==="enseignement";
   const tabs=<div role="group" aria-label={fr?"Choisir une preuve visuelle":"Choose visual evidence"} className={"story-proof-tabs flex flex-wrap gap-1.5 "+(jury?"border-b border-[#cbd7e8] pb-3":"")}>
-    {items.map((item,i)=><button type="button" key={item.id} data-testid={`proof-${story}-${item.id}`} onClick={()=>setIndex(i)} aria-pressed={index===i} className={"min-h-11 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "+(dark?(index===i?"border-white bg-white text-[#081b3d]":"border-white/30 text-white hover:bg-white/10"):(index===i?"border-[#0453cb] bg-[#0453cb] text-white":"border-[#bdcce0] bg-transparent text-[#14345e] hover:bg-white"))}>{item[locale]}</button>)}
+    {items.map((item,i)=><button type="button" key={item.id} data-testid={`${scope}proof-${story}-${item.id}`} onClick={()=>setIndex(i)} aria-pressed={index===i} className={"min-h-11 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "+(dark?(index===i?"border-white bg-white text-[#081b3d]":"border-white/30 text-white hover:bg-white/10"):(index===i?"border-[#0453cb] bg-[#0453cb] text-white":"border-[#bdcce0] bg-transparent text-[#14345e] hover:bg-white"))}>{item[locale]}</button>)}
   </div>;
-  const picture=<div className={"story-proof-stage relative min-w-0 overflow-hidden "+(dark?"rounded-xl border border-[#6e99d6] bg-[#102c5c] shadow-[0_24px_75px_#0006]":jury?"rounded-2xl border border-[#b7c9e0] bg-white shadow-[0_18px_60px_#25456b20]":teaching?"rounded-xl border border-[#bccce5] bg-white shadow-[0_18px_48px_#25456b18]":"rounded-2xl border border-[#b9cce8] bg-white shadow-[0_24px_55px_#203f6f26]")}>
-    <div className={"flex h-9 items-center justify-between gap-3 border-b px-3 sm:px-4 "+(dark?"border-white/15 bg-[#14346a] text-white":"border-[#d3deed] bg-[#f7faff] text-[#14345e]")}>
-      <span className="flex items-center gap-1.5" aria-hidden><i className="h-2 w-2 rounded-full bg-[#f58220]"/><i className={"h-2 w-2 rounded-full "+(dark?"bg-[#789bd0]":"bg-[#b5c8e4]")}/><i className={"h-2 w-2 rounded-full "+(dark?"bg-[#789bd0]":"bg-[#b5c8e4]")}/></span>
-      <span className="truncate text-[10px] font-semibold uppercase tracking-wider">{active[locale]}</span>
-      <span className="text-[10px] font-semibold tracking-wide">KLASSCI</span>
-    </div>
-    <ParallaxMedia>
-      <button type="button" ref={triggerRef} data-testid={`story-proof-open-${story}`} aria-haspopup="dialog" aria-label={`${enlarge} : ${active[locale]}`} onClick={openViewer} className="group relative block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#0453cb]">
-        <m.span key={active.id} initial={reduced?false:{opacity:.5,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.25}} className={"block w-full overflow-hidden "+(jury?"h-[clamp(12rem,38vw,28rem)]":dark?"h-[clamp(12rem,31vw,24rem)]":teaching?"h-[clamp(12rem,35vw,26rem)]":"h-[clamp(15rem,39vw,32rem)]")}>
-          <Image src={src} width={active.width} height={active.height} alt={active[locale]} unoptimized className={"h-full w-full "+(active.height>active.width?"object-contain object-center":"object-cover object-top")} />
-        </m.span>
-        <span aria-hidden className="pointer-events-none absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full border border-[#d5e1f1] bg-white/95 text-[#0340a0] shadow-lg transition-transform group-hover:scale-110 group-focus-visible:scale-110 motion-reduce:transform-none sm:right-4 sm:top-4"><Maximize2 className="h-5 w-5"/></span>
-      </button>
-    </ParallaxMedia>
+  const picture=<div className="relative min-w-0 pb-12">
+      <div className={"relative min-w-0 overflow-hidden "+(mode==="hero"?"min-h-[14rem]":"rounded-2xl border border-[#c2d4eb] bg-[radial-gradient(ellipse_at_15%_10%,#f8fbff_0%,#dbe9fc_70%)] p-4 sm:p-7")}>
+        <m.div key={active.id} initial={reduced?false:{opacity:.65,y:10}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.3}} className={mode==="hero"?"":"mx-auto w-full max-w-[32rem]"}>
+          <ProofIllustration proofId={active.id} locale={locale} compact={mode==="hero"}/>
+        </m.div>
+      </div>
+      <button type="button" ref={triggerRef} data-testid={`${scope}story-proof-open-${story}`} aria-haspopup="dialog" aria-label={`${enlarge} : ${active[locale]}`} onClick={openViewer} className="group absolute inset-0 flex cursor-zoom-in items-end justify-end rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0453cb]"><span className={"flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors "+(dark&&mode==="chapter"?"border-white/35 bg-white/10 text-white group-hover:bg-white/20":"border-[#b8cbe7] bg-white text-[#0340a0] group-hover:bg-[#e6efff]")}><span>{enlarge}</span><Maximize2 className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" aria-hidden/></span></button>
   </div>;
   const caption=<div className={"flex flex-wrap items-start justify-between gap-x-4 gap-y-2 "+(dark?"text-[#d9e6fa]":"text-[#45536c]")}>
     <p aria-live="polite" className="min-w-0 max-w-2xl text-sm leading-relaxed" style={{color:dark?"#d9e6fa":"#45536c"}}>{fr?active.frDetail:active.enDetail}</p>
-    <span className="inline-flex min-w-0 max-w-full items-start gap-1.5 break-words text-[10px] font-semibold uppercase tracking-widest"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f58220]"/>{label}</span>
+    <span className="inline-flex min-w-0 max-w-full items-start gap-1.5 break-words text-[10px] font-semibold uppercase tracking-widest"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f58220]"/>{fr?"Capture réelle disponible au clic":"Actual screenshot available on click"}</span>
   </div>;
-  return <div data-testid={`story-gallery-${story}`} data-proof-layout={story} className={"min-w-0 "+(story==="finance"?"rounded-[1.75rem] bg-[#e6efff] p-3 sm:p-6 lg:p-8":dark?"rounded-2xl bg-[#102c5c]/70 p-3 sm:p-5":"")}>
-    {jury?<><div className="mb-4">{tabs}</div>{picture}<div className="mt-3">{caption}</div></>:teaching?<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-start">{picture}<div className="grid gap-4">{tabs}{caption}</div></div>:<>{picture}<div className="mt-4">{tabs}</div><div className="mt-3">{caption}</div></>}
-    <dialog ref={dialogRef} aria-labelledby={titleId} data-testid={`story-proof-dialog-${story}`} onClose={handleClose} onCancel={event=>{event.preventDefault();closeViewer();}} onClick={event=>{if(event.target===event.currentTarget)closeViewer();}} className="m-auto w-[94vw] max-w-[90rem] max-h-[94dvh] overflow-hidden rounded-2xl border border-[#d5e1f1] bg-white p-0 text-[#101c35] shadow-[0_24px_100px_#07163366] backdrop:bg-[#071633]/80 backdrop:backdrop-blur-sm">
+  return <div data-testid={`${scope}story-gallery-${story}`} data-proof-layout={story} className={"min-w-0 "+(mode==="hero"?"":story==="finance"?"rounded-[1.75rem] bg-[#e6efff] p-3 sm:p-6 lg:p-8":dark?"rounded-2xl bg-[#102c5c]/70 p-3 sm:p-5":"")}>
+    {mode==="hero"?picture:jury?<div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,.75fr)] lg:items-center">{picture}<div className="space-y-4">{tabs}{caption}</div></div>:teaching?<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-start">{picture}<div className="grid gap-4">{tabs}{caption}</div></div>:<>{picture}<div className="mt-4">{tabs}</div><div className="mt-3">{caption}</div></>}
+    <dialog ref={dialogRef} aria-labelledby={titleId} data-testid={`${scope}story-proof-dialog-${story}`} onClose={handleClose} onCancel={event=>{event.preventDefault();closeViewer();}} onClick={event=>{if(event.target===event.currentTarget)closeViewer();}} className="m-auto w-[94vw] max-w-[90rem] max-h-[94dvh] overflow-hidden rounded-2xl border border-[#d5e1f1] bg-white p-0 text-[#101c35] shadow-[0_24px_100px_#07163366] backdrop:bg-[#071633]/80 backdrop:backdrop-blur-sm">
       <div className="flex max-h-[94dvh] min-h-0 flex-col">
         <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#d5e1f1] px-4 py-3 sm:gap-4 sm:px-6">
           <div className="min-w-0">

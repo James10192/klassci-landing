@@ -539,3 +539,20 @@ html.dark .gradient-text {
 @media(max-width:1023px) {
   [data-proof-layout="enseignement"] .story-proof-tabs { flex-direction: row; }
 }
+
+/* Narrative hero: original KLASSCI cobalt field with orbital paths, rather
+   than the source reference's tiled pattern. Decorative and inert. */
+.narrative-hero {
+  background: radial-gradient(ellipse at 86% 32%, #164f9a 0%, #0b2b65 46%, #071a3c 100%);
+}
+.narrative-hero::before, .narrative-hero::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  border: 1px solid rgba(178,209,252,.22); border-radius: 50%;
+  width: clamp(30rem,75vw,80rem); aspect-ratio: 1;
+  right: -20%; top: -33%; transform: rotate(-12deg);
+}
+.narrative-hero::after { width:clamp(24rem,60vw,65rem); right:-11%; top:-22%; border-color:rgba(245,130,32,.33); }
+@media (prefers-reduced-motion: no-preference){
+  .narrative-hero::after { animation: narrative-orbit 12s ease-in-out infinite alternate; }
+  @keyframes narrative-orbit { from{transform:translate(0,0) rotate(-12deg)} to{transform:translate(-28px,26px) rotate(2deg)} }
+}

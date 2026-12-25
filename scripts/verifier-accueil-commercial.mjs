@@ -14,7 +14,24 @@ try {
     assert.equal(response.status(),200);
     const hero=page.getByTestId("home-demo");
     await hero.waitFor({state:"visible"});
-    await page.getByTestId("hero-editorial-feature").locator("img").evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+    const explorer=page.getByTestId("hero-editorial-feature");
+    assert.equal(await explorer.getByTestId("illustrative-proof").count(),1,"exactly one active role");
+    assert.equal(await explorer.locator("img").count(),0,"hero must not show raw screenshots");
+    for(const role of ["finance","scolarite","enseignement","gouvernance"]){
+      await explorer.getByTestId("hero-role-"+role).click();
+      assert.equal(await explorer.getByTestId("hero-role-"+role).getAttribute("aria-pressed"),"true");
+      assert.equal(await explorer.getByTestId("illustrative-proof").count(),1,"exactly one active role after switch");
+      const opener=explorer.getByTestId("hero-story-proof-open-"+role);
+      await opener.click();
+      const dialog=explorer.getByTestId("hero-story-proof-dialog-"+role);
+      await dialog.waitFor({state:"visible"});
+      await dialog.locator("img").evaluate(img=>img.decode());
+      assert.match(await dialog.locator("img").getAttribute("src"),/^\/img\/proofs\/.+\.webp$/);
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({state:"hidden"});
+    }
+    await explorer.getByTestId("hero-role-finance").click();
+    await page.evaluate(()=>window.scrollTo(0,0));
     assert.equal(await page.locator("h1").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)","hero headline remains legible on dark background");
     assert.equal(await page.getByTestId("problem-bento").locator("button").count(),4);
     assert.equal(await page.getByTestId("problem-bento").locator("img").count(),0,"editorial folders use typography, not recycled photos");
@@ -29,6 +46,16 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"horizontal overflow");
     const navAction=page.locator("nav[aria-label=Principale] a").filter({hasText:locale==="fr"?"Démo":"Demo"});
     assert.ok(await navAction.first().isVisible(),"demo nav CTA hidden");
+    const flow=page.getByTestId("connected-school");
+    await flow.getByTestId("workflow-after").click();
+    assert.equal(await flow.getByTestId("workflow-after").getAttribute("aria-pressed"),"true");
+    await flow.getByTestId("workflow-before").click();
+    assert.equal(await flow.getByTestId("workflow-before").getAttribute("aria-pressed"),"true");
+    const cost=page.getByTestId("hidden-cost"),output=cost.getByTestId("cost-amount");
+    assert.match((await output.innerText()).replace(/\s/g,""),/96000FCFA/);
+    await cost.getByTestId("cost-range-0").fill("5");
+    assert.match((await output.innerText()).replace(/\s/g,""),/120000FCFA/);
+    await cost.getByTestId("cost-range-0").fill("4");
     const chapters=["finance","scolarite","gouvernance","enseignement"];
     const layouts=await page.locator("[data-layout]").evaluateAll(elements=>elements.map(el=>el.getAttribute("data-layout")).filter(v=>["finance-console","jury-dossier","audit-investigation","teaching-planning"].includes(v)));
     assert.equal(new Set(layouts).size,4,"distinct editorial layouts");
@@ -50,19 +77,16 @@ try {
         assert.equal(await problem.getByTestId("scene-parallax-layer").evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables image parallax");
       }else assert.ok(await problem.locator("h2").isVisible(),"problem remains readable until new photography arrives");
       {
-        const evidence=solution.locator("img");
-        await evidence.scrollIntoViewIfNeeded();
-        await evidence.evaluate(img=>img.decode());
-        if(await picture.count()) assert.notEqual(await picture.getAttribute("src"),await evidence.getAttribute("src"),"problem and solution remain distinct");
+        assert.equal(await solution.locator("img").count(),0,"real screenshot is only mounted in dialog");
+        assert.ok(await solution.getByTestId("illustrative-proof").isVisible(),"illustration is visible");
         const gallery=solution.getByTestId("story-gallery-"+key);
         const tabs=gallery.getByRole("group").getByRole("button");
         assert.ok(await tabs.count()>=2);
         for(const tab of await tabs.all()){
           await tab.click();
           assert.equal(await tab.getAttribute("aria-pressed"),"true");
-          const img=gallery.getByTestId("story-proof-open-"+key).locator("img");
-          await img.evaluate(image=>image.decode());
-          assert.ok(await img.evaluate(image=>image.naturalWidth>0));
+          assert.equal(await gallery.locator("img").count(),0,"no screenshot before interaction");
+          const proofId=(await tab.getAttribute("data-testid")).replace("proof-"+key+"-","");
           const opener=gallery.getByTestId("story-proof-open-"+key);
           const dialog=gallery.getByTestId("story-proof-dialog-"+key);
           const originalUrl=page.url(), tabsBefore=page.context().pages().length, overflowBefore=await page.evaluate(()=>document.body.style.overflow);
@@ -73,7 +97,7 @@ try {
           assert.equal(page.context().pages().length,tabsBefore,"no new tab");
           const modalImage=dialog.locator("img");
           await modalImage.evaluate(image=>image.decode());
-          assert.equal(await modalImage.getAttribute("alt"),await img.getAttribute("alt"));
+          assert.equal(await modalImage.getAttribute("src"),"/img/proofs/"+proofId+".webp");
           assert.match(await modalImage.getAttribute("src"),/^\/img\/proofs\/.+\.webp$/);
           const zoom=dialog.getByTestId("proof-dialog-zoom");
           await zoom.click();
@@ -102,12 +126,12 @@ try {
       assert.equal(await page.getByTestId("story-tutorial-"+key).count(),0,"no tutorial CTA before a published link");
       await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-"+key+".png",animations:"disabled"});
       if(name==="desktop"){
-        const hideNav=await page.addStyleTag({content:'header:has(nav[aria-label="Principale"]){visibility:hidden!important}'});
+        const hideNav=await page.addStyleTag({content:'nav[aria-label="Principale"]{visibility:hidden!important}'});
         await page.getByTestId("home-problem-"+key).screenshot({path:"audit-accueil/"+locale+"-chapter-"+key+".png",animations:"disabled"});
         await hideNav.evaluate(el=>el.remove());
       }
     }
-    assert.equal(await page.getByTestId("story-parallax-layer").first().evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables parallax");
+    assert.equal(await page.getByTestId("hero-explorer-play").isVisible(),false,"reduced motion disables autoplay");
     await page.getByTestId("home-scene-link").click();
     await page.waitForFunction(()=>location.hash==="#probleme-enseignement");
     const learning=page.getByTestId("home-learning-vision");
@@ -199,14 +223,15 @@ try {
      const afterScene=await sceneLayer.evaluate(el=>getComputedStyle(el).transform);
      assert.notEqual(beforeScene,afterScene,"context image has independent scroll-linked parallax");
    }
-   const layer=animated.getByTestId("story-parallax-layer").first();
-   await layer.scrollIntoViewIfNeeded();
-   await animated.waitForTimeout(200);
-   const initial=await layer.evaluate(el=>getComputedStyle(el).transform);
+   const progress=animated.getByTestId("home-scroll-progress");
+   const initial=await progress.evaluate(el=>getComputedStyle(el).transform);
    await animated.evaluate(()=>window.scrollBy(0,220));
    await animated.waitForTimeout(300);
-   const shifted=await layer.evaluate(el=>getComputedStyle(el).transform);
-   assert.notEqual(shifted,initial,"parallax responds to real scroll");
+   const shifted=await progress.evaluate(el=>getComputedStyle(el).transform);
+   assert.notEqual(initial,shifted,"scroll progress responds to real scroll");
+   const heroExplorer=animated.getByTestId("hero-editorial-feature");
+   await heroExplorer.getByTestId("hero-role-scolarite").click();
+   assert.equal(await heroExplorer.getByTestId("hero-role-scolarite").getAttribute("aria-pressed"),"true");
    await animated.screenshot({path:"audit-accueil/fr-desktop-parallax.png"});
    assert.equal(errors.length,0,errors.join("; "));
  }finally{await animated.close()}

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { editorialAssets } from "@/lib/marketing/editorial-assets";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
 import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
 import GraduationCap from "lucide-react/dist/esm/icons/graduation-cap";
@@ -9,9 +10,10 @@ import { useState, type ReactNode } from "react";
 import { Logo } from "@/components/ui/logo";
 import { SiteNav } from "@/components/sections/site-nav";
 import { FluidBento } from "@/components/universe/fluid-bento";
-import { m, useReducedMotion } from "framer-motion";
-import { editorialAssets } from "@/lib/marketing/editorial-assets";
-import {HeroFeatureMotion, ScrollProgress, Reveal} from "@/components/universe/story-motion";
+import { m } from "framer-motion";
+import {ScrollProgress, Reveal} from "@/components/universe/story-motion";
+import { HeroExplorer } from "@/components/universe/hero-explorer";
+import { ConnectedSchool, HiddenCost } from "@/components/universe/home-narrative";
 import { StoryChapter } from "@/components/universe/story-chapter";
 import { UniversityImpact } from "@/components/universe/university-impact";
 import { HeroBento } from "@/components/universe/hero-bento";
@@ -21,10 +23,10 @@ import { track } from "@/lib/analytics/track";
 import { navigationMarketing } from "@/lib/navigation";
 
 const DOORS = [
-  {key:"universite",href:"/universite",image:"/img/dashboard/07-lmd.png"},
-  {key:"grande-ecole",href:"/grande-ecole",image:"/img/dashboard/04-results.png"},
-  {key:"college",href:"/college",image:"/img/college/current-dashboard.png"},
-  {key:"lms",href:"/lms",image:"/img/impact/virtual-class.svg"},
+  {key:"universite",href:"/universite"},
+  {key:"grande-ecole",href:"/grande-ecole"},
+  {key:"college",href:"/college"},
+  {key:"lms",href:"/lms"},
 ] as const;
 
 const FOLDER_TONES = ["bg-[#0453cb] text-white","bg-bg-card text-text border border-border","bg-[#f58220] text-[#101c35]","bg-[#e6efff] text-[#09264e]"] as const;
@@ -53,7 +55,6 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
   const demo = demoPath(locale);
   const trackDemo = (location: "hub_nav_contact" | "hub_hero_demo" | "hub_benefits_demo") => track("cta_click", {location, locale});
   const scene = s.scenes[selected];
-  const reduced=useReducedMotion();
 
   return (
     <main className="editorial-home min-h-screen overflow-clip bg-bg text-text">
@@ -63,12 +64,12 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
         action={({fermerMenu,contexte})=><a href={demo} onClick={()=>{fermerMenu();trackDemo("hub_nav_contact")}}
           className={contexte==="barre"?"inline-flex min-h-11 items-center whitespace-nowrap rounded border border-accent bg-accent px-3 text-sm font-medium text-white hover:bg-accent-hover":"min-h-11 font-serif text-[1.75rem] font-light text-accent"}>{t("conversion.nav")}</a>}/>
 
-      <section className="relative isolate overflow-hidden bg-bg pt-20 text-text lg:pt-[4.75rem]" data-testid="editorial-hero">
-        <div className={wide+" relative pt-3 pb-12 md:pt-3 md:pb-14"}>
-          <div className="editorial-main-stage relative isolate grid items-center gap-10 px-6 py-10 sm:px-10 sm:py-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] lg:gap-12 lg:px-14 lg:py-9 text-white">
+      <section className="narrative-hero relative isolate overflow-hidden pt-20 pb-10 text-white lg:pt-[4.75rem]" data-testid="editorial-hero">
+        <div className={wide+" relative pt-8 pb-7 md:pt-10 md:pb-10"}>
+          <div className="relative isolate grid items-center gap-10 py-5 lg:grid-cols-[minmax(0,1.03fr)_minmax(0,.97fr)] lg:gap-14 lg:py-8">
             <Reveal className="min-w-0">
               <p className="mb-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[.13em] text-white"><i className="h-2 w-2 rounded-full bg-[#f58220]" aria-hidden/>{s.kicker}</p>
-              <h1 className="editorial-title max-w-[12ch] font-sans font-semibold leading-[.96] tracking-[-.055em] text-white [overflow-wrap:anywhere]" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{s.title}</h1>
+              <h1 className="max-w-[14ch] font-sans text-[clamp(2.9rem,5.75vw,5.9rem)] font-semibold leading-[.99] tracking-[-.055em] text-white [overflow-wrap:anywhere]" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{locale==="fr"?<>Une école.<br/><span className="text-[#ffc18a]">Des réponses.</span></>:<>One school.<br/><span className="text-[#ffc18a]">Clear answers.</span></>}</h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#f2f6ff] md:text-lg">{s.lead}</p>
               <div className="mt-7 grid max-w-[28rem] gap-3">
                 <a href={demo} data-testid="home-demo" onClick={()=>trackDemo("hub_hero_demo")} className="group flex min-h-14 items-center justify-between gap-4 rounded-full bg-white px-5 py-2 text-base font-semibold text-[#09264e] transition hover:bg-blue-50">{s.demo}<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f58220] text-[#101c35] transition group-hover:translate-x-1"><ArrowRight className="h-5 w-5" aria-hidden/></span></a>
@@ -78,19 +79,18 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
                 className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white hover:underline"><GraduationCap className="h-4 w-4" aria-hidden/>{s.student}</a>
             </Reveal>
             <Reveal delay={.1} className="min-w-0">
-              <div className="editorial-feature relative isolate aspect-[6/5] overflow-visible rounded-[2rem] bg-[#e6efff] text-[#09264e]" data-testid="hero-editorial-feature">
-                <span className="absolute left-6 top-[13%] z-10 rounded-full border border-[#09264e]/35 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider">{s.heroVisualLabel}</span>
-                <div aria-hidden className="absolute inset-x-8 bottom-8 top-[12%] rounded-[2rem] border border-[#09264e]/15"/>
-                <HeroFeatureMotion>{editorialAssets.portrait? <m.div initial={reduced?false:{y:35,scale:.96}} animate={{y:0,scale:1}} transition={{duration:.8,ease:[.22,1,.36,1]}} className="absolute inset-0"><Image src={editorialAssets.portrait} alt="" fill priority className="object-contain object-bottom" sizes="(max-width:1023px) 92vw, 48vw"/></m.div>:<m.div initial={reduced?false:{y:34,rotate:-8}} animate={{y:0,rotate:-3}} transition={{duration:.9,ease:[.22,1,.36,1]}} className="absolute inset-x-[7%] bottom-[15%] overflow-hidden rounded-xl border border-white/80 bg-white p-1.5 shadow-[0_18px_45px_#14204440]">
-                  <Image src="/img/proofs/payments.webp" width={1500} height={925} alt={s.evidence} priority sizes="(max-width:1023px) 80vw,48vw" quality={80} className="h-auto w-full rounded-lg"/>
-                </m.div>}</HeroFeatureMotion>
-                <span className="absolute bottom-4 right-5 z-10 rounded-full bg-[#0340a0] px-4 py-2 text-xs font-semibold text-white">{editorialAssets.portrait?s.heroPortraitCaption:(locale==="fr"?"Interface réelle · démonstration":"Actual interface · demo data")}</span>
-                <span aria-hidden className="absolute -bottom-5 left-5 z-10 grid h-14 w-14 place-items-center rounded-full bg-[#f58220] text-[#101c35]"><ArrowRight className="h-7 w-7 -rotate-45"/></span>
-              </div>
+              <HeroExplorer locale={locale}/>
+
             </Reveal>
           </div>
+        </div>
+      </section>
+      {bandeauEtablissements}
+      <section className="bg-white py-14 text-[#101c35] md:py-20" data-testid="problem-questions">
+        <div className={wide}>
+          <Reveal className="relative grid items-end gap-4 sm:grid-cols-[1fr_auto]"><div><p className="text-xs font-semibold uppercase tracking-widest text-[#0453cb]">{locale==="fr"?"Dans vos couloirs, chaque jour":"In your corridors, every day"}</p><h2 className="mt-4 max-w-3xl font-sans text-[clamp(2.3rem,4.3vw,4rem)] font-semibold leading-tight tracking-tight" style={{color:"#101c35"}}>{locale==="fr"?"Ces questions vous sont familières ?":"Do these questions sound familiar?"}</h2></div>{editorialAssets.portrait&&<Image src={editorialAssets.portrait} alt="" width={300} height={270} className="h-36 w-44 object-contain object-bottom sm:h-44 sm:w-56"/>}</Reveal>
           <div className="mt-6 md:mt-7">
-            <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-[.12em] text-text" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif",fontWeight:600}}>{s.choose}</h2>
+            <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-[.12em] text-[#101c35]" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif",fontWeight:600}}>{s.choose}</h2>
             <FluidBento items={storyKeys} label={s.choose} variant="scenes" testId="problem-bento" defaultActive={storyKeys.indexOf(selected)}>
               {(_,i,expanded)=>{
                 const key=storyKeys[i],item=s.scenes[key];
@@ -105,14 +105,15 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
               }}
             </FluidBento>
             <div className="mt-4 flex min-h-12 flex-wrap items-center justify-between gap-x-5 gap-y-1" aria-live="polite" data-testid="home-scene-preview">
-              <p className="text-sm font-medium text-text-secondary">{scene.role}</p>
+              <p className="text-sm font-medium text-[#45536c]">{scene.role}</p>
               <a href={`#probleme-${selected}`} data-testid="home-scene-link" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4">{s.explore}<ArrowRight className="h-4 w-4" aria-hidden/></a>
             </div>
           </div>
         </div>
       </section>
+      <ConnectedSchool locale={locale}/>
+      <HiddenCost locale={locale}/>
 
-      {bandeauEtablissements}
 
       <div id="benefices-kl" className="scroll-mt-20">
         {storyKeys.map(key=><StoryChapter key={key} story={key} locale={locale} demo={demo} onDemo={()=>trackDemo("hub_benefits_demo")}/>)}
@@ -134,7 +135,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
           <h2 id="identity-heading" className="mt-4 max-w-3xl font-serif text-[clamp(2.4rem,5vw,4.5rem)] font-light leading-tight">{s.identity}</h2>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-text-secondary">{s.identityIntro}</p>
           <div className="mt-8">
-            <HeroBento label={t("selector.eyebrow")} conceptLabel={s.vision} cards={DOORS.map(({key,href,image})=>({key,href:`/${locale}${href}`,image,label:t(`doors.${key}.name`),detail:t(`doors.${key}.desc`),conceptual:key==="lms"}))}/>
+            <HeroBento label={t("selector.eyebrow")} conceptLabel={s.vision} cards={DOORS.map(({key,href})=>({key,href:`/${locale}${href}`,label:t(`doors.${key}.name`),detail:t(`doors.${key}.desc`),conceptual:key==="lms"}))}/>
           </div>
         </div>
       </section>
