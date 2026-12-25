@@ -30,7 +30,7 @@ function StoryHeading({story,locale,dark=false,wideHeading=false}:Pick<Props,"st
   const s=homeStory[locale],item=s.scenes[story];
   return <div data-testid={`story-problem-${story}`} className="min-w-0">
     <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[.13em]" style={{color:dark?"#f9c08d":"#0453cb"}}><span className="inline-block h-2 w-2 rounded-full bg-[#f58220]"/>0{storyKeys.indexOf(story)+1} / {sectionName[locale][story]}</p>
-    <h2 id={`story-title-${story}`} className={"mt-5 font-sans font-semibold leading-[1.04] tracking-[-.04em] text-[clamp(2.05rem,3.6vw,3.75rem)] "+(wideHeading?"max-w-[24ch]":"max-w-[17ch]")} style={{color:dark?"#fff":"#101c35",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{item.headline.replace(/ \?$/,"\u00a0?")}</h2>
+    <h2 data-gsap-title id={`story-title-${story}`} className={"mt-5 font-sans font-semibold leading-[1.04] tracking-[-.04em] text-[clamp(2.05rem,3.6vw,3.75rem)] "+(wideHeading?"max-w-[24ch]":"max-w-[17ch]")} style={{color:dark?"#fff":"#101c35",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{item.headline.replace(/ \?$/,"\u00a0?")}</h2>
     <p className="mt-4 max-w-[57ch] text-[15px] leading-relaxed md:text-lg" style={{color:dark?"#d9e6fa":"#45536c"}}>{item.pain}</p>
     <p className="mt-4 text-xs font-semibold" style={{color:dark?"#d9e6fa":"#45536c"}}>{item.role}</p>
     {editorialAssets.situations[story]&&<div className="mt-6"><ContextPhoto story={story}/></div>}
@@ -43,9 +43,10 @@ function Steps({story,locale,mode}:Pick<Props,"story"|"locale">&{mode:"line"|"ti
   return <div data-testid={`story-practical-${story}`} className="min-w-0">
     <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.12em]" style={{color:dark?"#ffc58f":"#0453cb"}}>{s.practical}</p>
     <ol className={horizontal?"grid gap-5 md:grid-cols-3":"space-y-2"}>
-      {item.moves.map((move,i)=><li key={move} className={horizontal?"relative border-t-2 border-[#0453cb]/25 pt-5":"flex gap-3 border-t pt-3 pb-2 "+(dark?"border-white/20":"border-[#b9c8dc]")}>
+      {item.moves.map((move,i)=><li key={move} data-story-step className={horizontal?"relative border-t-2 border-[#0453cb]/25 pt-5":"relative flex gap-3 border-t pt-3 pb-2 "+(dark?"border-white/20":"border-[#b9c8dc]")}>
+        <span data-step-rule aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left bg-[#f58220]"/>
         <span aria-hidden className={horizontal?"mb-3 block font-mono text-xs font-semibold text-[#0453cb]":"shrink-0 pt-0.5 font-mono text-xs font-semibold"} style={!horizontal?{color:dark?"#ffc58f":"#0453cb"}:undefined}>0{i+1}</span>
-        <div><p className="text-base font-semibold leading-tight" style={{color:dark?"#fff":"#101c35"}}>{move}</p><p className="mt-1 text-sm leading-relaxed" style={{color:dark?"#d9e6fa":"#45536c"}}>{item.details[i]}</p></div>
+        <div data-step-content><p className="text-base font-semibold leading-tight" style={{color:dark?"#fff":"#101c35"}}>{move}</p><p className="mt-1 text-sm leading-relaxed" style={{color:dark?"#d9e6fa":"#45536c"}}>{item.details[i]}</p></div>
       </li>)}
     </ol>
   </div>;
@@ -53,8 +54,8 @@ function Steps({story,locale,mode}:Pick<Props,"story"|"locale">&{mode:"line"|"ti
 
 function StoryOutcome({story,locale,demo,onDemo,dark=false,inline=false}:Props&{dark?:boolean;inline?:boolean}){
   const s=homeStory[locale],item=s.scenes[story],tutorial=storyTutorials[locale][story];
-  return <div data-testid={`story-outcome-${story}`} className={inline?"flex flex-wrap items-center justify-between gap-4":"space-y-4"}>
-    <p className="max-w-lg text-lg font-semibold leading-snug sm:text-xl" style={{color:dark?"#fff":"#101c35"}}>{item.outcome}</p>
+  return <div data-story-result data-testid={`story-outcome-${story}`} className={inline?"flex flex-wrap items-center justify-between gap-4":"space-y-4"}>
+    <div className="max-w-lg"><span data-result-rule aria-hidden className="mb-3 block h-0.5 w-16 origin-left rounded-full bg-[#f58220]"/><p className="text-lg font-semibold leading-snug sm:text-xl" style={{color:dark?"#fff":"#101c35"}}>{item.outcome}</p></div>
     <div className="flex flex-wrap items-center gap-3">
       {tutorial&&<a href={tutorial} target="_blank" rel="noopener noreferrer" data-testid={`story-tutorial-${story}`} onClick={()=>track("home_tutorial_click",{situation:story,locale})} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline" style={{color:dark?"#fff":"#0453cb"}}><Play className="h-4 w-4" aria-hidden/>{s.watchTutorial}</a>}
       <a href={demo} onClick={onDemo} className={"group inline-flex min-h-12 items-center justify-between gap-5 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors "+(dark?"bg-white text-[#101c35] hover:bg-[#e6efff]":"bg-[#0453cb] text-white hover:bg-[#0340a0]")}>{s.demo}<ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" aria-hidden/></a>
@@ -74,7 +75,7 @@ function Response({story,locale,dark=false}:Pick<Props,"story"|"locale">&{dark?:
 export function StoryChapter(props:Props){
   const {story,locale}=props;
   const gallery=<div data-testid={`story-solution-${story}`} className="min-w-0"><StoryProofGallery story={story} locale={locale}/></div>;
-  const section={id:`probleme-${story}`,"data-testid":`home-problem-${story}`,"aria-labelledby":`story-title-${story}`};
+  const section={id:`probleme-${story}`,"data-testid":`home-problem-${story}`,"data-story-scroll":story,"aria-labelledby":`story-title-${story}`};
   if(story==="finance")return <section {...section} data-layout="finance-console" className="scroll-mt-20 border-t border-[#d8e0eb] bg-white py-12 text-[#101c35] md:py-18 lg:py-20">
     <div className={wide}>
       <ChapterProgress>

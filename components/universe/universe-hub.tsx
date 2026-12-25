@@ -97,7 +97,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
       <section id="univers" className="scroll-mt-20 border-t border-border bg-bg-alt py-16 md:py-24" aria-labelledby="identity-heading">
         <div className={wide}>
           <p className="font-mono text-xs uppercase tracking-wider text-accent">{t("selector.eyebrow")}</p>
-          <h2 id="identity-heading" className="mt-4 max-w-3xl font-serif text-[clamp(2.4rem,5vw,4.5rem)] font-light leading-tight">{s.identity}</h2>
+          <h2 data-gsap-title id="identity-heading" className="mt-4 max-w-3xl font-serif text-[clamp(2.4rem,5vw,4.5rem)] font-light leading-tight">{s.identity}</h2>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-text-secondary">{s.identityIntro}</p>
           <div className="mt-8">
             <HeroBento label={t("selector.eyebrow")} conceptLabel={s.vision} cards={DOORS.map(({key,href})=>({key,href:`/${locale}${href}`,label:t(`doors.${key}.name`),detail:t(`doors.${key}.desc`),conceptual:key==="lms"}))}/>
@@ -108,15 +108,16 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
       <div className="border-t border-border bg-bg"><UniversityImpact scope="home"/></div>
 
       <section className={wide+" py-14 md:py-20"} aria-labelledby="optional-heading">
-        <h2 id="optional-heading" className="font-serif text-3xl font-light md:text-4xl">{s.optional}</h2>
+        <h2 data-gsap-title id="optional-heading" className="font-serif text-3xl font-light md:text-4xl">{s.optional}</h2>
         <p className="mt-3 text-text-secondary">{s.optionalIntro}</p>
         <div className="mt-6 grid gap-3 md:grid-cols-3">
-          {["/diagnostic","/outils/recettes","/outils/charge-administrative"].map((href,i)=><a key={href} href={`/${locale}${href}`} className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-4 text-sm font-semibold text-accent hover:underline">{s.tools[i]}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>)}
+          {["/diagnostic","/outils/recettes","/outils/charge-administrative"].map((href,i)=><a key={href} data-tool-scroll href={`/${locale}${href}`} className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-4 text-sm font-semibold text-accent hover:underline">{s.tools[i]}<span data-tool-arrow className="shrink-0" aria-hidden><ArrowRight className="h-4 w-4"/></span></a>)}
         </div>
       </section>
-      <section className="bg-[#0453cb] py-14 text-white md:py-20">
+      <section data-close-scroll className="relative isolate overflow-hidden bg-[#0453cb] py-14 text-white md:py-20">
+        <div data-close-orbit aria-hidden className="pointer-events-none absolute -right-24 -top-24 -z-10 aspect-square w-[min(65vw,35rem)] rounded-full border-[3rem] border-white/10 sm:border-[4rem]"><span className="absolute inset-8 rounded-full border border-white/20"/></div>
         <div className={wide+" grid items-end gap-8 lg:grid-cols-[1fr_auto]"}>
-          <div><h2 className="max-w-4xl font-serif text-4xl font-light leading-tight text-white md:text-6xl" style={{color:"#ffffff"}}>{s.close}</h2><p className="mt-5 max-w-2xl text-lg text-slate-200">{s.closeText}</p></div>
+          <div><span data-close-rule aria-hidden className="mb-5 block h-1 w-28 origin-left rounded-full bg-[#f58220]"/><h2 data-gsap-title className="max-w-4xl font-serif text-4xl font-light leading-tight text-white md:text-6xl" style={{color:"#ffffff"}}>{s.close}</h2><p className="mt-5 max-w-2xl text-lg text-slate-200">{s.closeText}</p></div>
           <a href={demo} onClick={()=>trackDemo("hub_benefits_demo")} className="inline-flex min-h-12 w-fit items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#08152d] hover:bg-blue-100">{s.demo}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
         </div>
       </section>

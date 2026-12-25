@@ -36,15 +36,15 @@ export function ProblemFolders({locale,selected,onSelect}:{locale:"fr"|"en";sele
  return <><div ref={root} className="problem-folders grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-4 md:gap-8" data-testid="problem-bento" role="group" aria-label={s.choose}>
  {storyKeys.map((key,i)=>{
  const {Icon,tab,face,ink}=config[i],title=config[i][locale];
- return <button key={key} type="button" data-testid={`home-scene-${key}`} aria-pressed={selected===key} aria-haspopup="dialog" data-open={opened===key?"true":"false"} onClick={event=>choose(key,event.currentTarget)}
+ return <button key={key} type="button" data-folder-scroll data-testid={`home-scene-${key}`} aria-pressed={selected===key} aria-haspopup="dialog" data-open={opened===key?"true":"false"} onClick={event=>choose(key,event.currentTarget)}
  className="problem-folder group flex min-w-0 flex-col items-start gap-3 rounded-xl p-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0453cb]"
  style={{"--folder-tab":tab,"--folder-face":face,"--folder-ink":ink} as React.CSSProperties}>
- <span className="folder-art" aria-hidden="true">
+ <span data-folder-sleeve className="block w-full" aria-hidden="true"><span className="folder-art">
    <span className="folder-back"/>
    <span className="folder-paper folder-paper--back"/>
    <span className="folder-paper folder-paper--front"><Icon className="h-5 w-5 shrink-0"/><i/><i/></span>
    <span className="folder-flap"><span className="flex items-center gap-2"><Icon className="h-5 w-5 shrink-0"/><span>{title}</span></span><ArrowUpRight className="h-4 w-4 shrink-0"/></span>
- </span>
+ </span></span>
  <span className={"block text-base font-semibold leading-snug sm:text-lg [text-wrap:balance] "+(selected===key?"text-[#0340a0]":"text-[#101c35]")}>{s.scenes[key].short.replace(/ \?/g,"\u00a0?")}</span>
  </button>
  })}

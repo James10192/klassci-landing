@@ -328,3 +328,6 @@ try {
    assert.equal(errors.length,0,errors.join("; "));
  }finally{await animated.close()}
 }finally{await browser.close()}
+
+// Scroll editorial: desktop/mobile, measurable scrub and reduced-motion.
+await import("./verifier-scroll-editorial.mjs");

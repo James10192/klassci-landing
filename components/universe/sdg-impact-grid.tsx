@@ -58,10 +58,10 @@ export function SdgImpactGrid({
   imageOverrides?: Partial<Record<string,string>>;
 }) {
   if(editorial) return <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="editorial-sdgs">
-    {items.map((item,i)=><m.article key={item.number} data-testid={`sdg-${item.number}`} whileHover={{y:-5}} transition={{type:"spring",stiffness:230,damping:25}} className="group overflow-hidden rounded-2xl border border-border bg-bg-card">
+    {items.map((item,i)=><m.article key={item.number} data-impact-scroll data-testid={`sdg-${item.number}`} whileHover={{y:-5}} transition={{type:"spring",stiffness:230,damping:25}} className="group overflow-hidden rounded-2xl border border-border bg-bg-card">
       {imageOverrides[item.number]?<div className="relative aspect-[16/9] overflow-hidden"><Image src={imageOverrides[item.number]!} alt="" fill sizes="(max-width:640px) 92vw, (max-width:1023px) 45vw,32vw" className="object-cover"/></div>:null}
-      <div className="p-6">
-        <span className="inline-flex items-center gap-2 rounded-full bg-[#11131c] px-3 py-2 font-mono text-xs font-semibold text-white"><i aria-hidden className={"h-2 w-2 rounded-full bg-gradient-to-r "+getTone(item.number,variant)}/>ODD {item.number}</span>
+      <div data-impact-content className="p-6">
+        <span data-impact-badge className="inline-flex items-center gap-2 rounded-full bg-[#11131c] px-3 py-2 font-mono text-xs font-semibold text-white"><i aria-hidden className={"h-2 w-2 rounded-full bg-gradient-to-r "+getTone(item.number,variant)}/>ODD {item.number}</span>
         <h3 className="mt-4 font-sans text-2xl font-semibold leading-tight text-text">{item.name}</h3>
         <p className="mt-3 text-sm leading-relaxed text-text-secondary">{item.text}</p>
       </div>

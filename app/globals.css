@@ -612,3 +612,8 @@ html.dark .gradient-text {
 @media(prefers-reduced-motion:reduce){.problem-dossier-dialog *{scroll-behavior:auto!important}}
 .flow-story-stage{min-width:0}
 @media(prefers-reduced-motion:reduce){[data-flow-progress]{transform:none!important}[data-gsap-hero-visual]{transform:none!important;}}
+
+/* Static readable editorial scenes if the visitor changes their OS motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  :is([data-folder-sleeve],[data-story-visual],[data-step-rule],[data-step-content],[data-result-rule],[data-edition-icon],[data-edition-copy],[data-edition-orbit],[data-impact-content],[data-impact-badge],[data-tool-arrow],[data-close-orbit],[data-close-rule]) { transform: none !important; opacity: 1 !important; }
+}

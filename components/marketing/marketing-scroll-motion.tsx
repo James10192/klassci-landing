@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import {installHomeScrollScenes} from "./home-scroll-scenes";
 
 const marketingPath=/^\/(fr|en)(?:\/(?:universite|grande-ecole|college|lms|solutions(?:\/[^/]+)?|securite|a-propos))?\/?$/;
 
@@ -35,6 +36,7 @@ export function MarketingScrollMotion(){
          });
          splits.push(split);
        });
+       installHomeScrollScenes(root,gsap,desktop);
        if(desktop){
          const hero=root.querySelector<HTMLElement>("[data-gsap-hero-stage]"),visual=root.querySelector<HTMLElement>("[data-gsap-hero-visual]");
          if(hero&&visual)gsap.fromTo(visual,{y:0,rotation:0,scale:1},{y:95,rotation:-3.5,scale:.88,ease:"none",scrollTrigger:{trigger:hero,start:"top top+=70",end:"bottom top+=110",scrub:.7,invalidateOnRefresh:true}});
@@ -42,7 +44,7 @@ export function MarketingScrollMotion(){
        const marked=Array.from(root.querySelectorAll<HTMLElement>("[data-gsap-reveal]"));
        // The older product pages do not yet have editorial wrappers. Reveal only
        // section headings, not a whole interactive card or overlapping Motion layers.
-       const headings=Array.from(root.querySelectorAll<HTMLElement>("section h2")).filter(el=>!el.closest("[data-gsap-reveal], [data-gsap-no-scroll], dialog"));
+       const headings=Array.from(root.querySelectorAll<HTMLElement>("section h2")).filter(el=>!el.closest("[data-gsap-title], [data-gsap-reveal], [data-gsap-no-scroll], dialog"));
        for(const el of [...marked,...headings]){
          // Keep viewport content, keyboard focus and header visible at all times.
          if(el.getBoundingClientRect().top<innerHeight*.70)continue;

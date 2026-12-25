@@ -67,9 +67,9 @@ export function StoryProofGallery({story, locale, mode="chapter"}: {story:StoryK
   </div>;
   const picture=<div className={"relative min-w-0 "+(mode==="hero"?"pb-11":"pb-12")}>
       <div className={"relative min-w-0 overflow-hidden "+(mode==="hero"?"min-h-[13rem]":"rounded-2xl border border-[#c2d4eb] bg-[radial-gradient(ellipse_at_15%_10%,#f8fbff_0%,#dbe9fc_70%)] p-4 sm:p-7")}>
-        <m.div key={active.id} initial={reduced?false:{opacity:.65,y:10}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.3}} className={mode==="hero"?"":"mx-auto w-full max-w-[32rem]"}>
+        <div data-story-visual={mode==="chapter"?"true":undefined}><m.div key={active.id} initial={reduced?false:{opacity:.65,y:10}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.3}} className={mode==="hero"?"":"mx-auto w-full max-w-[32rem]"}>
           <ProofIllustration proofId={active.id} locale={locale} compact={mode==="hero"}/>
-        </m.div>
+        </m.div></div>
       </div>
       <button type="button" ref={triggerRef} data-testid={`${scope}story-proof-open-${story}`} aria-haspopup="dialog" aria-label={`${enlarge} : ${active[locale]}`} onClick={openViewer} className="group absolute inset-0 flex cursor-zoom-in items-end justify-end rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0453cb]"><span className={"flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors "+(dark&&mode==="chapter"?"border-white/35 bg-white/10 text-white group-hover:bg-white/20":"border-[#b8cbe7] bg-white text-[#0340a0] group-hover:bg-[#e6efff]")}><span>{enlarge}</span><Maximize2 className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" aria-hidden/></span></button>
   </div>;
