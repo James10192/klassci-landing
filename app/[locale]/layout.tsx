@@ -12,6 +12,7 @@ import { I18nProvider } from "fumadocs-ui/i18n";
 
 import { MesuresVercel } from "@/components/analytics/mesures-vercel";
 import { PostHogProvider } from "@/components/analytics/posthog-provider";
+import { MarketingScrollMotion } from "@/components/marketing/marketing-scroll-motion";
 import { MotionConfigProvider } from "@/components/motion-config-provider";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site-url";
@@ -213,7 +214,7 @@ export default async function LocaleLayout({
               }
             >
               <PostHogProvider>
-                <MotionConfigProvider>{children}</MotionConfigProvider>
+                <MotionConfigProvider>{children}<MarketingScrollMotion/></MotionConfigProvider>
               </PostHogProvider>
             </I18nProvider>
           </RootProvider>

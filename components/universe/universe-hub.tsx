@@ -10,7 +10,7 @@ import { useState, type ReactNode } from "react";
 import { Logo } from "@/components/ui/logo";
 import { SiteNav } from "@/components/sections/site-nav";
 import { ProblemFolders } from "@/components/universe/problem-folders";
-import {ScrollProgress, Reveal} from "@/components/universe/story-motion";
+import { Reveal } from "@/components/universe/story-motion";
 import { HeroExplorer } from "@/components/universe/hero-explorer";
 import { ConnectedSchool } from "@/components/universe/home-narrative";
 import { StoryChapter } from "@/components/universe/story-chapter";
@@ -20,6 +20,7 @@ import { demoPath } from "@/lib/marketing/demo-booking";
 import { homeStory, storyKeys, type StoryKey } from "@/lib/marketing/home-story";
 import { track } from "@/lib/analytics/track";
 import { navigationMarketing } from "@/lib/navigation";
+import {LearnShowcase} from "./learn-showcase";
 import { WhatsAppContact } from "./whatsapp-contact";
 
 const DOORS = [
@@ -31,19 +32,6 @@ const DOORS = [
 
 
 const wide = "mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12";
-
-function LearningVision({locale}: {locale:"fr"|"en"}) {
-  const en=locale==="en";
-  const content=en?{title:"Semester course",subtitle:"Class · Teaching team",items:["Live class","Course resources","Activity & progress"]}:{title:"Cours du semestre",subtitle:"Classe · Équipe pédagogique",items:["Classe en direct","Ressources du cours","Activité et progression"]};
-  return <div className="rounded-xl border border-border bg-bg-alt p-4 sm:p-5" data-testid="home-learning-vision">
-    <div className="rounded-lg border border-border bg-bg-card p-3 sm:p-5">
-      <p className="text-xs font-semibold text-accent">{content.subtitle}</p>
-      <h3 className="mt-2 font-serif text-2xl font-light">{content.title}</h3>
-      <ol className="mt-3 grid gap-2">{content.items.map((label,i)=><li key={label} className="flex min-h-10 items-center gap-3 rounded-md border border-border bg-bg-alt p-2.5"><span className="font-mono text-xs text-accent">0{i+1}</span><span className="text-sm font-medium">{label}</span></li>)}</ol>
-      <p className="mt-4 text-xs text-text-secondary">{en?"Illustrative concept, not a live course or booking.":"Illustration conceptuelle, aucun cours ni inscription réelle."}</p>
-    </div>
-  </div>;
-}
 
 export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablissements?:ReactNode;whatsapp?:string}) {
   const locale = useLocale() === "en" ? "en" : "fr";
@@ -57,7 +45,6 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
 
   return (
     <main className="editorial-home min-h-screen overflow-clip bg-bg text-text">
-      <ScrollProgress/>
       <SiteNav logo={<Logo className="[&_img]:h-9"/>} libelles={{ouvrirMenu:nav("menuOpen"),fermerMenu:nav("menuClose")}}
         seuilLiens="xl" liens={navigationMarketing(locale)}
         action={({fermerMenu,contexte})=><a href={demo} onClick={()=>{fermerMenu();trackDemo("hub_nav_contact")}}
@@ -91,7 +78,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
           <div className="mt-6 md:mt-7">
             <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-[.12em] text-[#101c35]" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif",fontWeight:600}}>{s.choose}</h2>
             <ProblemFolders locale={locale} selected={selected} onSelect={key=>{setSelected(key);track("home_situation_select",{situation:key,locale})}}/>
-            <div className="mt-4 flex min-h-12 flex-wrap items-center justify-between gap-x-5 gap-y-1" aria-live="polite" data-testid="home-scene-preview">
+            <div className="mt-4 flex min-h-12 flex-wrap items-center justify-between gap-x-5 gap-y-1" aria-live="polite" id="home-scene-preview" data-testid="home-scene-preview">
               <p className="text-sm font-medium text-[#45536c]">{scene.role}</p>
               <a href={`#probleme-${selected}`} data-testid="home-scene-link" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4">{s.explore}<ArrowRight className="h-4 w-4" aria-hidden/></a>
             </div>
@@ -105,15 +92,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
         {storyKeys.map(key=><StoryChapter key={key} story={key} locale={locale} demo={demo} onDemo={()=>trackDemo("hub_benefits_demo")}/>)}
       </div>
 
-      <section data-testid="home-learn" className="border-t border-border bg-bg py-14 md:py-20">
-        <div className={wide+" grid items-center gap-8 lg:grid-cols-2"}>
-          <Reveal><p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">{s.vision}</p>
-            <h2 className="mt-3 max-w-xl font-sans text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-tight">{locale==="fr"?"Et si le cours continuait après la salle de classe ?":"What if learning continued beyond the classroom?"}</h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-text-secondary">{locale==="fr"?"KLASSCI Learn vise à aider les établissements à organiser leurs cours en ligne et à partager les ressources pédagogiques.":"KLASSCI Learn aims to help institutions organise online lessons and share learning resources."}</p>
-            <a href={`/${locale}/lms`} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:underline">{locale==="fr"?"Découvrir KLASSCI Learn":"Explore KLASSCI Learn"}<ArrowRight className="h-4 w-4" aria-hidden/></a>
-          </Reveal><Reveal delay={.12}><LearningVision locale={locale}/></Reveal>
-        </div>
-      </section>
+      <LearnShowcase locale={locale}/>
 
       <section id="univers" className="scroll-mt-20 border-t border-border bg-bg-alt py-16 md:py-24" aria-labelledby="identity-heading">
         <div className={wide}>

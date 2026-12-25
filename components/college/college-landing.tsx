@@ -266,6 +266,7 @@ export function CollegeLanding() {
             {shots.map((shot, index) => (
               <figure
                 key={shot.image}
+                data-gsap-stage
                 className={[
                   "group rounded-lg border border-border bg-bg-card shadow-[0_18px_55px_rgba(0,0,0,0.08)]",
                   index % 2 === 1 ? "lg:ml-20" : "lg:mr-20",
@@ -273,6 +274,7 @@ export function CollegeLanding() {
               >
                 <div className="grid gap-6 p-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center">
                   <div
+                    data-gsap-scrub="scale"
                     className={
                       shot.format === "mobile"
                         ? "mx-auto w-full max-w-[18rem] overflow-hidden rounded-lg border border-border bg-bg-alt"

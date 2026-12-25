@@ -587,3 +587,24 @@ html.dark .gradient-text {
 .hero-dossier.editorial-feature::before {
  clip-path:polygon(0 30px,36% 30px,45% 0,100% 0,100% 100%,0 100%);
 }
+
+/* Folder selected by click/keyboard/tap stays open. Only its own paper moves. */
+.problem-folder[data-open="true"] .folder-paper--back {transform:translate(-8%,-22%) rotate(-9deg);}
+.problem-folder[data-open="true"] .folder-paper--front {transform:translate(7%,-31%) rotate(7deg);}
+.problem-folder[data-open="true"] .folder-flap {transform:rotateX(-22deg) skewX(-3deg);}
+[data-marketing-progress] {transform:scaleX(0);transform-origin:left center;pointer-events:none}
+@media(prefers-reduced-motion:reduce){[data-marketing-progress]{display:none!important;}[data-gsap-reveal],[data-gsap-scrub]{transform:none!important}}
+
+/* Shared navbar hierarchy, current route, and a restrained open animation. */
+.nav-active-link{color:var(--accent)!important;font-weight:650;background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:.45rem;}
+.nav-dropdown{animation:nav-panel-in .18s cubic-bezier(.2,.8,.25,1);}
+@keyframes nav-panel-in{from{opacity:.5;translate:0 -5px}to{opacity:1;translate:0 0}}
+.mobile-nav-panel{overscroll-behavior:contain;animation:nav-panel-in .2s ease-out;padding-bottom:max(2rem,env(safe-area-inset-bottom));}
+@media(prefers-reduced-motion:reduce){.nav-dropdown,.mobile-nav-panel{animation:none}}
+
+.learn-stage{background-image:radial-gradient(ellipse at 80% 0%,#1459a6,transparent 62%),linear-gradient(135deg,#092451,#071a3c);}
+.learn-showcase h2,.learn-showcase h3,.learn-preview h3{color:inherit;}
+.learn-showcase h2 > span{color:#0453cb;}
+.learn-whiteboard{background-image:linear-gradient(135deg,#102f60,#071a38);}
+.learn-stage-orbit{pointer-events:none;}
+@media(max-width:1023px){.learn-stage-orbit{transform:none!important}}

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
 import Menu from "lucide-react/dist/esm/icons/menu";
 import X from "lucide-react/dist/esm/icons/x";
@@ -191,8 +192,10 @@ const CLASSES_PAR_TAILLE: Record<Taille, (lien: LienNav) => string> = {
 function GroupeDeroulant({
   groupe,
   rendreLien,
+  active,
 }: {
   groupe: GroupeNav;
+  active: boolean;
   rendreLien: (lien: LienNav, taille: Taille) => ReactNode;
 }) {
   const [ouvert, setOuvert] = useState(false);
@@ -235,7 +238,7 @@ function GroupeDeroulant({
         aria-haspopup="true"
         aria-controls={idPanneau}
         className={`${CLASSE_LIEN} inline-flex items-center gap-1 ${
-          ouvert ? "text-text" : "text-text-secondary hover:text-text"
+          ouvert || active ? "text-accent font-semibold" : "text-text-secondary hover:text-text"
         }`}
       >
         {groupe.libelle}
@@ -248,7 +251,7 @@ function GroupeDeroulant({
       {ouvert && (
         <div
           id={idPanneau}
-          className="absolute right-0 top-full z-[101] mt-2 w-max min-w-[15rem] max-w-[22rem] rounded-lg border border-border bg-bg-card p-2 shadow-lg"
+          className="nav-dropdown absolute left-1/2 top-full z-[101] mt-2 w-max min-w-[17rem] max-w-[22rem] -translate-x-1/2 rounded-xl border border-border bg-bg-card p-2 shadow-xl"
         >
           {groupe.liens.map((lien) => (
             <div key={lien.cle} onClick={() => setOuvert(false)}>
@@ -276,18 +279,41 @@ export function SiteNav({
 }) {
   const [menuOuvert, setMenuOuvert] = useState(false);
   const [ready, setReady] = useState(false);
+  const pathname=usePathname();
+  const menuRef=useRef<HTMLDivElement>(null);
+  const toggleRef=useRef<HTMLButtonElement>(null);
+  const idMenu=useId();
+  const activePath=(href:string)=>{
+    if(!href.startsWith("/")||href.startsWith("//"))return false;
+    const normalize=(value:string)=>value.replace(/^\/(fr|en)(?=\/|$)/,"").replace(/\/$/,"")||"/";
+    return normalize(pathname||"/")===normalize(href);
+  };
   useEffect(()=>setReady(true), []);
   const seuil = SEUILS[seuilLiens];
 
-  useEffect(() => {
-    document.body.style.overflow = menuOuvert ? "hidden" : "";
-
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOuvert]);
-
   const fermerMenu = useCallback(() => setMenuOuvert(false), []);
+  useEffect(()=>{fermerMenu()},[pathname,fermerMenu]);
+  useEffect(()=>{
+    if(!menuOuvert)return;
+    const previous=document.body.style.overflow;
+    document.body.style.overflow="hidden";
+    const mq=window.matchMedia(seuilLiens==="xl"?"(min-width: 1280px)":"(min-width: 1024px)");
+    const onResize=()=>{if(mq.matches)fermerMenu()};
+    const getControls=()=>Array.from(menuRef.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),[tabindex="0"]')||[]).filter(el=>el.getClientRects().length>0);
+    const onKey=(event:KeyboardEvent)=>{
+      if(event.key==="Escape"){event.preventDefault();fermerMenu();toggleRef.current?.focus({preventScroll:true});}
+      if(event.key==="Tab"){
+        const controls=[toggleRef.current,...getControls()].filter((el):el is HTMLElement=>!!el);
+        const first=controls[0],last=controls[controls.length-1];
+        if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+        else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+      }
+    };
+    const frame=requestAnimationFrame(()=>getControls()[0]?.focus({preventScroll:true}));
+    document.addEventListener("keydown",onKey);
+    mq.addEventListener("change",onResize);
+    return ()=>{cancelAnimationFrame(frame);document.removeEventListener("keydown",onKey);mq.removeEventListener("change",onResize);document.body.style.overflow=previous;};
+  },[menuOuvert,fermerMenu,seuilLiens]);
 
   function contenuLien(lien: LienNav, taille: Taille) {
     const Icone = lien.icone;
@@ -318,7 +344,8 @@ export function SiteNav({
   }
 
   function rendreLien(lien: LienNav, taille: Taille) {
-    const classe = CLASSES_PAR_TAILLE[taille](lien);
+    const actif=activePath(lien.href);
+    const classe = CLASSES_PAR_TAILLE[taille](lien)+(actif?" nav-active-link":"");
 
     const auClic = () => {
       lien.onClick?.();
@@ -329,14 +356,14 @@ export function SiteNav({
 
     if (lien.interne) {
       return (
-        <Link key={lien.cle} href={lien.href} onClick={auClic} className={classe}>
+        <Link key={lien.cle} href={lien.href} onClick={auClic} className={classe} aria-current={actif?"page":undefined}>
           {contenuLien(lien, taille)}
         </Link>
       );
     }
 
     return (
-      <a key={lien.cle} href={lien.href} onClick={auClic} className={classe}>
+      <a key={lien.cle} href={lien.href} onClick={auClic} className={classe} aria-current={actif?"page":undefined}>
         {contenuLien(lien, taille)}
       </a>
     );
@@ -345,7 +372,7 @@ export function SiteNav({
   return (
     <>
       <nav
-        className="fixed left-0 right-0 top-0 z-[100] flex h-[57px] items-center border-b border-border bg-[var(--nav-bg)] backdrop-blur-md backdrop-saturate-150 transition-colors"
+        className="site-navbar fixed left-0 right-0 top-0 z-[100] flex h-[57px] items-center border-b border-border bg-[var(--nav-bg)] backdrop-blur-md backdrop-saturate-150 transition-colors"
         aria-label="Principale"
         data-navigation-ready={ready?"true":"false"}
       >
@@ -360,6 +387,7 @@ export function SiteNav({
                 <GroupeDeroulant
                   key={entree.cle}
                   groupe={entree}
+                  active={entree.liens.some(lien=>activePath(lien.href))}
                   rendreLien={rendreLien}
                 />
               ) : (
@@ -375,12 +403,14 @@ export function SiteNav({
 
             {/* h-11 w-11 : 44 pixels, la cible tactile recommandée. */}
             <button
+              ref={toggleRef}
               type="button"
               disabled={!ready}
               onClick={() => setMenuOuvert((ouvert) => !ouvert)}
               className={seuil.bascule}
               aria-label={menuOuvert ? libelles.fermerMenu : libelles.ouvrirMenu}
               aria-expanded={menuOuvert}
+              aria-controls={idMenu}
             >
               {menuOuvert ? (
                 <X className="h-5 w-5" aria-hidden />
@@ -390,11 +420,14 @@ export function SiteNav({
             </button>
           </div>
         </div>
+        <div aria-hidden data-marketing-progress data-testid="home-scroll-progress" className="absolute inset-x-0 bottom-0 h-[2px] bg-[#f58220] origin-left"/>
       </nav>
 
       {menuOuvert && (
         <div
-          className={seuil.menu}
+          ref={menuRef}
+          id={idMenu}
+          className={seuil.menu+" mobile-nav-panel"}
           role="dialog"
           aria-modal="true"
           aria-label={libelles.ouvrirMenu}

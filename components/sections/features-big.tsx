@@ -65,11 +65,13 @@ export function FeaturesBig() {
           return (
             <article
               key={feature.key}
+              data-gsap-stage
               className={`grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-10 lg:gap-16 items-center py-16 lg:py-20 ${
                 isFirst ? "" : "border-t border-border"
               }`}
             >
               <div
+                data-gsap-scrub="scale"
                 className={`relative w-full rounded-lg overflow-hidden border border-border bg-bg-card ${
                   imageRight ? "lg:order-2" : "lg:order-1"
                 }`}

@@ -47,3 +47,10 @@ MD demande une expérience de type produit vivant, pas une collection de screens
 - Hero reprend le panneau bleu KLASSCI avec découpe diagonale validé par MD, conserve le dossier vivant et les preuves authentiques dans le dialogue.
 - Retirer le simulateur de recherches/ressaisies de l'accueil ; l'outil autonome existe toujours dans Ressources.
 - Le bouton WhatsApp est prêt et affiché seulement si `KLASSCI_WHATSAPP_BUSINESS` désigne une ligne commerciale publique confirmée. Aucune donnée personnelle ou numéro de test exposé.
+
+## Retour visuel MD — 25 décembre, 02:37
+- [GSAP Scroll](https://gsap.com/scroll/) : démonstrations de scrub/parallaxe observées ; limiter l'effet aux couches visuelles et aux titres, sans hijack du scroll ou épinglage de la navbar. [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) et [matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia%28%29/) : contrôleur unique, nettoyage des animations à chaque changement de route. Respect de prefers-reduced-motion.
+- [TalentLMS](https://www.talentlms.com/) : mise en scène d'une interface en largeur, panneau pédagogique et détails utiles ; [LearnWorlds](https://www.learnworlds.com/online-course-platform/) : focus visuel par usage. Pas de reprise de leurs écrans, photographies, chiffres, logo ou palette.
+- KLASSCI Learn : section autonome avec maquette de cours en ligne en trois vues (séance, supports, activité). Les contrôles ne créent aucun cours ou compte réel. Le volet produit détaillé conserve son parcours LMS existant.
+- Les dossiers s'ouvrent au clic, gardent la sélection et se referment lorsque l'autre est choisi ; une animation GSAP distincte accompagne le geste, sans déplacer la grille.
+- Navigation commune : page active en FR/EN, menu mobile Escape/focus/scroll, fermeture au changement de largeur ou de route. Les déclencheurs de scroll n'affectent ni menus, ni formulaires, ni modales.

@@ -143,6 +143,15 @@ try {
     await page.waitForFunction(()=>location.hash==="#probleme-enseignement");
     const learning=page.getByTestId("home-learning-vision");
     assert.match(await learning.innerText(),locale==="fr"?/Classe en direct/:/Live class/);
+    for(const mode of ["resources","activity","live"]){
+      const button=learning.getByTestId("learn-view-"+mode);
+      await button.click();
+      assert.equal(await button.getAttribute("aria-pressed"),"true");
+      const content=learning.getByTestId("learn-mode-content");
+      assert.ok(await content.isVisible());
+      if(mode==="resources")assert.match(await content.innerText(),locale==="fr"?/Exercices d’application/:/Practice exercises/);
+      if(mode==="activity")assert.match(await content.innerText(),locale==="fr"?/À faire/:/To do/);
+    }
     assert.doesNotMatch(await page.getByTestId("home-problem-enseignement").innerText(),/formateur indépendant|Independent trainer|cohortes|cohort programmes/i);
     assert.equal(await page.getByTestId("learning-mode-1").count(),0);
     assert.ok(await page.evaluate(()=>document.querySelector("#probleme-enseignement").getBoundingClientRect().top<document.querySelector("#univers").getBoundingClientRect().top),"editions must follow situations");
@@ -192,6 +201,16 @@ try {
    const errors=[];animated.on("pageerror",error=>errors.push(error.message));
    await animated.goto(site+"/fr",{waitUntil:"domcontentloaded"});
    await animated.waitForFunction(()=>document.querySelector('nav[aria-label="Principale"]')?.getAttribute("data-navigation-ready")==="true");
+   await animated.waitForFunction(()=>document.querySelector("main")?.dataset.gsapReady==="true");
+   const learnScene=animated.getByTestId("learn-scroll-scene");
+   await learnScene.evaluate(el=>window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-innerHeight+80));
+   await animated.waitForTimeout(900);
+   const sceneBefore=await learnScene.evaluate(el=>getComputedStyle(el).transform);
+   await learnScene.evaluate(el=>window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top-innerHeight*.25));
+   await animated.waitForTimeout(900);
+   const sceneAfter=await learnScene.evaluate(el=>getComputedStyle(el).transform);
+   assert.notEqual(sceneBefore,sceneAfter,"actual GSAP scrub moves the Learn scene");
+   await animated.evaluate(()=>window.scrollTo(0,0));
    const grid=animated.getByTestId("problem-bento");
    const box=await grid.boundingBox();
    const first=animated.getByTestId("home-scene-finance");
@@ -224,6 +243,14 @@ try {
    assert.ok(Math.abs(after.width-box.width)<1,"desktop grid width remains stable");
    await first.click();
    assert.equal(await first.getAttribute("aria-pressed"),"true");
+   assert.equal(await first.getAttribute("data-open"),"true","click opens selected folder persistently");
+   await animated.mouse.move(0,0);
+   await animated.waitForTimeout(650);
+   assert.notEqual(await first.locator(".folder-paper--front").evaluate(el=>getComputedStyle(el).transform),closed,"click keeps folder open after pointer leaves");
+   await second.click();
+   assert.equal(await first.getAttribute("data-open"),"false","previous folder closes on selection");
+   assert.equal(await second.getAttribute("data-open"),"true");
+   await first.click();
    assert.equal(await animated.getByTestId("home-scene-link").getAttribute("href"),"#probleme-finance");
    assert.ok(await animated.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    assert.equal(errors.length,0,errors.join("; "));

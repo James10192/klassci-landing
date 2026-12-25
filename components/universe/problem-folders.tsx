@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef, useState, useEffect } from "react";
+import { gsap } from "gsap";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right";
 import Receipt from "lucide-react/dist/esm/icons/receipt";
 import GraduationCap from "lucide-react/dist/esm/icons/graduation-cap";
@@ -18,10 +20,21 @@ const config=[
 
 export function ProblemFolders({locale,selected,onSelect}:{locale:"fr"|"en";selected:StoryKey;onSelect:(key:StoryKey)=>void}){
  const s=homeStory[locale];
- return <div className="problem-folders grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-4 md:gap-8" data-testid="problem-bento" role="group" aria-label={s.choose}>
+ const [opened,setOpened]=useState<StoryKey|null>(null);
+ const root=useRef<HTMLDivElement>(null);
+ useEffect(()=>{const el=root.current;return ()=>{if(el)gsap.killTweensOf(el.querySelectorAll(".folder-art"))}},[]);
+ function choose(key:StoryKey,button:HTMLButtonElement){
+   setOpened(key);
+   onSelect(key);
+   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+   const target=button.querySelector(".folder-art");
+   if(target){gsap.killTweensOf(target);gsap.fromTo(target,{scale:.94,y:5},{scale:1,y:0,duration:.55,ease:"back.out(2.15)",clearProps:"transform"});}
+ }
+
+ return <div ref={root} className="problem-folders grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-4 md:gap-8" data-testid="problem-bento" role="group" aria-label={s.choose}>
  {storyKeys.map((key,i)=>{
  const {Icon,tab,face,ink}=config[i],title=config[i][locale];
- return <button key={key} type="button" data-testid={`home-scene-${key}`} aria-pressed={selected===key} onClick={()=>onSelect(key)}
+ return <button key={key} type="button" data-testid={`home-scene-${key}`} aria-pressed={selected===key} aria-controls="home-scene-preview" data-open={opened===key?"true":"false"} onClick={event=>choose(key,event.currentTarget)}
  className="problem-folder group flex min-w-0 flex-col items-start gap-3 rounded-xl p-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0453cb]"
  style={{"--folder-tab":tab,"--folder-face":face,"--folder-ink":ink} as React.CSSProperties}>
  <span className="folder-art" aria-hidden="true">
