@@ -3,7 +3,7 @@ import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import {mkdir} from "node:fs/promises";
 const site=process.env.SITE_URL||"http://127.0.0.1:3100";
-const browser=await chromium.launch({args:["--no-sandbox"]});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:["--no-sandbox"]});
 await mkdir("audit-navigation",{recursive:true});
 try{
  for(const locale of ["fr","en"]){
@@ -16,6 +16,7 @@ try{
      assert.equal(response.status(),200);
      const nav=page.locator("nav[aria-label=Principale]");
      await nav.waitFor({state:"visible"});
+     await page.waitForFunction(()=>document.querySelector('nav[aria-label="Principale"]')?.getAttribute("data-navigation-ready")==="true");
      if(name==="desktop"){
       for(const [group,links] of [["produits",["/universite","/grande-ecole","/college","/lms"]],["solutions",["/solutions/finance","/solutions/scolarite","/solutions/gouvernance"]],["ressources",["/docs","/blog","/demonstration","/diagnostic","/outils/recettes","/outils/charge-administrative"]],["entreprise",["/securite"]]]){
        const trigger=nav.locator("button[data-menu-groupe="+group+"]");

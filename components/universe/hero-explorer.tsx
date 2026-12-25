@@ -25,7 +25,7 @@ export function HeroExplorer({locale}:{locale:"fr"|"en"}){
    return ()=>window.clearInterval(timer);
  },[running]);
  const select=(i:number)=>{setIndex(i);setPlaying(false)};
- return <div data-testid="hero-editorial-feature" className="relative min-w-0 rounded-[1.8rem] border border-white/45 bg-[#f8fbff] p-4 text-[#101c35] shadow-[0_28px_90px_#02122b55] sm:p-6"
+ return <div data-testid="hero-editorial-feature" className="hero-dossier editorial-feature relative isolate min-w-0 px-3 pb-4 pt-10 text-[#101c35] sm:px-5 sm:pb-5 sm:pt-12"
   onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}}>
   <div className="flex flex-wrap items-center justify-between gap-3">
    <div className="flex min-w-0 items-center gap-3">
@@ -34,17 +34,17 @@ export function HeroExplorer({locale}:{locale:"fr"|"en"}){
    </div>
    <span className="rounded-full border border-[#d1e1f5] bg-[#eef5ff] px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#0453cb]">{fr?"Dossier fictif":"Fictional record"}</span>
   </div>
-  <div role="group" aria-label={fr?"Choisir un service":"Choose a department"} className="mt-5 grid grid-cols-2 gap-1 rounded-xl bg-[#e7effa] p-1 sm:grid-cols-4">
+  <div role="group" aria-label={fr?"Choisir un service":"Choose a department"} className="mt-3 grid grid-cols-2 gap-1 rounded-lg border border-[#b7cdeb] bg-[#d9e7fc] p-1 sm:grid-cols-4">
    {roles.map((key,i)=><button key={key} type="button" data-testid={`hero-role-${key}`} aria-pressed={role===key} onClick={()=>select(i)} className={"relative flex min-h-11 items-center justify-center rounded-lg px-1.5 py-2 text-center text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent "+(role===key?"bg-white text-[#0340a0] shadow-sm":"text-[#526987] hover:bg-white/60")}>{copy[locale][key].role}</button>)}
   </div>
-  <div className="mt-4" onPointerDownCapture={()=>setPlaying(false)}>
-    <div className="mb-3 min-h-[4rem]" aria-live={playing?"off":"polite"}>
+  <div className="mt-3" onPointerDownCapture={()=>setPlaying(false)}>
+    <div className="mb-2 min-h-[3.1rem]" aria-live={playing?"off":"polite"}>
       <span className="block text-lg font-semibold leading-snug text-[#101c35] sm:text-xl">{item.question}</span>
       <span className="mt-1 block text-sm text-[#526987]">{item.detail}</span>
     </div>
     <StoryProofGallery key={role} story={role} locale={locale} mode="hero"/>
   </div>
-  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#cedcf0] pt-3">
+  <div className="mt-2 flex flex-wrap items-center justify-between gap-1 border-t border-[#bdceea] pt-2">
     <a href={`#probleme-${role}`} className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[#0453cb] underline-offset-4 hover:underline">{fr?"Découvrir ce parcours":"Explore this workflow"}<ArrowRight className="h-4 w-4" aria-hidden/></a>
     <button type="button" data-testid="hero-explorer-play" aria-label={playing?(fr?"Mettre en pause le défilement":"Pause rotation"):(fr?"Reprendre le défilement":"Resume rotation")} onClick={()=>setPlaying(p=>!p)} className="grid h-11 w-11 place-items-center rounded-full border border-[#c2d4eb] text-[#0340a0] hover:bg-[#e6efff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent motion-reduce:hidden">{playing?<Pause className="h-4 w-4" aria-hidden/>:<Play className="h-4 w-4" aria-hidden/>}</button>
   </div>

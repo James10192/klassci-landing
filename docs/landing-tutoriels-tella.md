@@ -39,3 +39,11 @@ Références de composition (pas de reprise de palette, de code ou d'images) : [
 
 ### Inspiration éditoriale GEERD — 25/12 à 01:56
 MD demande une expérience de type produit vivant, pas une collection de screenshots. Référence directe [GEERD](https://geerd.io/) : alternance rythme, récit concret, dossier interactif et coût configurable. Proposition KLASSCI originale (aucun code, texte, actif ou palette de GEERD repris) : fond orbital cobalt/orange, dossier fictif animé par quatre services, captures authentiques uniquement au clic via la visionneuse native éprouvée, quatre micro-illustrations liées aux preuves réelles, scénario avant/avec KLASSCI et coût administratif calculé sur quatre semaines en FCFA. Les données fictives des illustrations sont explicitement identifiées, les résultats clients ne sont pas inventés. Le bandeau existant d'établissements/portails vérifiables est conservé ; les témoignages et métriques non corroborés ne sont pas ajoutés. Les photos Create Image sont toujours attendues et ont leur place dans les situations et à côté des questions, sans remplacer le dossier interactif.
+
+## Retour visuel MD — 25 décembre, 02:18
+- [Référence GEERD](https://geerd.io/), capture observée : hub central avec les documents qui convergent, résultats à droite, sans commutateur.
+- [React Bits — Folder](https://reactbits.dev/components/folder), observé fermé et ouvert au survol : forme compacte avec papier et rabat. Reprise **du geste**, géométrie CSS indépendante ; pas de redistribution du code React Bits.
+- [Magic UI Animated Beam](https://magicui.design/docs/components/animated-beam), démo observée puis composant du registre MIT intégré (licence dans docs/licenses/magic-ui-MIT.md, adaptation framer-motion m). Les lignes convergent vers le **véritable logo KLASSCI** ; le sens est organisationnel, pas une promesse d'intégration automatique.
+- Hero reprend le panneau bleu KLASSCI avec découpe diagonale validé par MD, conserve le dossier vivant et les preuves authentiques dans le dialogue.
+- Retirer le simulateur de recherches/ressaisies de l'accueil ; l'outil autonome existe toujours dans Ressources.
+- Le bouton WhatsApp est prêt et affiché seulement si `KLASSCI_WHATSAPP_BUSINESS` désigne une ligne commerciale publique confirmée. Aucune donnée personnelle ou numéro de test exposé.

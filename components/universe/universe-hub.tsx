@@ -9,11 +9,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { Logo } from "@/components/ui/logo";
 import { SiteNav } from "@/components/sections/site-nav";
-import { FluidBento } from "@/components/universe/fluid-bento";
-import { m } from "framer-motion";
+import { ProblemFolders } from "@/components/universe/problem-folders";
 import {ScrollProgress, Reveal} from "@/components/universe/story-motion";
 import { HeroExplorer } from "@/components/universe/hero-explorer";
-import { ConnectedSchool, HiddenCost } from "@/components/universe/home-narrative";
+import { ConnectedSchool } from "@/components/universe/home-narrative";
 import { StoryChapter } from "@/components/universe/story-chapter";
 import { UniversityImpact } from "@/components/universe/university-impact";
 import { HeroBento } from "@/components/universe/hero-bento";
@@ -21,6 +20,7 @@ import { demoPath } from "@/lib/marketing/demo-booking";
 import { homeStory, storyKeys, type StoryKey } from "@/lib/marketing/home-story";
 import { track } from "@/lib/analytics/track";
 import { navigationMarketing } from "@/lib/navigation";
+import { WhatsAppContact } from "./whatsapp-contact";
 
 const DOORS = [
   {key:"universite",href:"/universite"},
@@ -29,7 +29,6 @@ const DOORS = [
   {key:"lms",href:"/lms"},
 ] as const;
 
-const FOLDER_TONES = ["bg-[#0453cb] text-white","bg-bg-card text-text border border-border","bg-[#f58220] text-[#101c35]","bg-[#e6efff] text-[#09264e]"] as const;
 
 const wide = "mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12";
 
@@ -46,7 +45,7 @@ function LearningVision({locale}: {locale:"fr"|"en"}) {
   </div>;
 }
 
-export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: ReactNode}) {
+export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablissements?:ReactNode;whatsapp?:string}) {
   const locale = useLocale() === "en" ? "en" : "fr";
   const t = useTranslations("welcome");
   const nav = useTranslations("nav");
@@ -64,12 +63,12 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
         action={({fermerMenu,contexte})=><a href={demo} onClick={()=>{fermerMenu();trackDemo("hub_nav_contact")}}
           className={contexte==="barre"?"inline-flex min-h-11 items-center whitespace-nowrap rounded border border-accent bg-accent px-3 text-sm font-medium text-white hover:bg-accent-hover":"min-h-11 font-serif text-[1.75rem] font-light text-accent"}>{t("conversion.nav")}</a>}/>
 
-      <section className="narrative-hero relative isolate overflow-hidden pt-20 pb-10 text-white lg:pt-[4.75rem]" data-testid="editorial-hero">
-        <div className={wide+" relative pt-8 pb-7 md:pt-10 md:pb-10"}>
-          <div className="relative isolate grid items-center gap-10 py-5 lg:grid-cols-[minmax(0,1.03fr)_minmax(0,.97fr)] lg:gap-14 lg:py-8">
+      <section className="relative pt-[5rem] pb-8 text-white lg:pt-[5.5rem]" data-testid="editorial-hero">
+        <div className={wide+" relative"}>
+          <div className="editorial-main-stage relative isolate grid items-center gap-7 px-5 py-9 sm:px-8 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,.96fr)] lg:gap-10 lg:px-14 lg:py-14">
             <Reveal className="min-w-0">
               <p className="mb-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[.13em] text-white"><i className="h-2 w-2 rounded-full bg-[#f58220]" aria-hidden/>{s.kicker}</p>
-              <h1 className="max-w-[14ch] font-sans text-[clamp(2.9rem,5.75vw,5.9rem)] font-semibold leading-[.99] tracking-[-.055em] text-white [overflow-wrap:anywhere]" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{locale==="fr"?<>Une école.<br/><span className="text-[#ffc18a]">Des réponses.</span></>:<>One school.<br/><span className="text-[#ffc18a]">Clear answers.</span></>}</h1>
+              <h1 className="max-w-[13ch] font-sans text-[clamp(2.75rem,5.5vw,5.75rem)] font-semibold leading-[.99] tracking-[-.055em] text-white [overflow-wrap:anywhere]" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{locale==="fr"?<>Une école.<br/><span className="text-white">Des réponses.</span></>:<>One school.<br/><span className="text-white">Clear answers.</span></>}</h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#f2f6ff] md:text-lg">{s.lead}</p>
               <div className="mt-7 grid max-w-[28rem] gap-3">
                 <a href={demo} data-testid="home-demo" onClick={()=>trackDemo("hub_hero_demo")} className="group flex min-h-14 items-center justify-between gap-4 rounded-full bg-white px-5 py-2 text-base font-semibold text-[#09264e] transition hover:bg-blue-50">{s.demo}<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f58220] text-[#101c35] transition group-hover:translate-x-1"><ArrowRight className="h-5 w-5" aria-hidden/></span></a>
@@ -91,19 +90,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
           <Reveal className="relative grid items-end gap-4 sm:grid-cols-[1fr_auto]"><div><p className="text-xs font-semibold uppercase tracking-widest text-[#0453cb]">{locale==="fr"?"Dans vos couloirs, chaque jour":"In your corridors, every day"}</p><h2 className="mt-4 max-w-3xl font-sans text-[clamp(2.3rem,4.3vw,4rem)] font-semibold leading-tight tracking-tight" style={{color:"#101c35"}}>{locale==="fr"?"Ces questions vous sont familières ?":"Do these questions sound familiar?"}</h2></div>{editorialAssets.portrait&&<Image src={editorialAssets.portrait} alt="" width={300} height={270} className="h-36 w-44 object-contain object-bottom sm:h-44 sm:w-56"/>}</Reveal>
           <div className="mt-6 md:mt-7">
             <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-[.12em] text-[#101c35]" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif",fontWeight:600}}>{s.choose}</h2>
-            <FluidBento items={storyKeys} label={s.choose} variant="scenes" testId="problem-bento" defaultActive={storyKeys.indexOf(selected)}>
-              {(_,i,expanded)=>{
-                const key=storyKeys[i],item=s.scenes[key];
-                return <button type="button" data-testid={`home-scene-${key}`} data-featured={expanded?"true":"false"} aria-pressed={selected===key} onClick={()=>{setSelected(key);track("home_situation_select",{situation:key,locale});}}
-                  className={"editorial-folder group relative isolate flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-[1.25rem] p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:p-5 "+FOLDER_TONES[i]+(selected===key?" ring-2 ring-accent ring-offset-2 ring-offset-bg":"")}>
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-wider">0{i+1}</span>
-                    <span className={"flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-current "+(selected===key?"bg-[#09264e] text-white":"")}><ArrowRight className="h-4 w-4 -rotate-45" aria-hidden/></span>
-                  </span>
-                  <m.span layout="position" className="mt-4 block max-w-[20ch] text-[clamp(.9rem,1.4vw,1.3rem)] font-semibold leading-tight">{item.short}</m.span>
-                </button>;
-              }}
-            </FluidBento>
+            <ProblemFolders locale={locale} selected={selected} onSelect={key=>{setSelected(key);track("home_situation_select",{situation:key,locale})}}/>
             <div className="mt-4 flex min-h-12 flex-wrap items-center justify-between gap-x-5 gap-y-1" aria-live="polite" data-testid="home-scene-preview">
               <p className="text-sm font-medium text-[#45536c]">{scene.role}</p>
               <a href={`#probleme-${selected}`} data-testid="home-scene-link" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4">{s.explore}<ArrowRight className="h-4 w-4" aria-hidden/></a>
@@ -112,7 +99,6 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
         </div>
       </section>
       <ConnectedSchool locale={locale}/>
-      <HiddenCost locale={locale}/>
 
 
       <div id="benefices-kl" className="scroll-mt-20">
@@ -155,6 +141,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
           <a href={demo} onClick={()=>trackDemo("hub_benefits_demo")} className="inline-flex min-h-12 w-fit items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#08152d] hover:bg-blue-100">{s.demo}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
         </div>
       </section>
+      <WhatsAppContact href={whatsapp} locale={locale}/>
     </main>
   );
 }

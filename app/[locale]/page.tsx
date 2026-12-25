@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { JsonLd } from "@/components/seo/json-ld";
 import { Footer } from "@/components/sections/footer";
+import { whatsappContactUrl } from "@/lib/marketing/whatsapp-contact";
 import { UniverseHub } from "@/components/universe/universe-hub";
 import { LogosEtablissements } from "@/components/vitrine/logos-etablissements";
 import { routing, type Locale } from "@/i18n/routing";
@@ -56,6 +57,7 @@ export default async function HomePage({
     <>
       <JsonLd graph={graphe} />
       <UniverseHub
+        whatsapp={whatsappContactUrl(process.env.KLASSCI_WHATSAPP_BUSINESS, safeLocale)}
         bandeauEtablissements={
           <LogosEtablissements etablissements={etablissements} locale={locale} />
         }

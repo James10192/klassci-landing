@@ -557,21 +557,33 @@ html.dark .gradient-text {
   @keyframes narrative-orbit { from{transform:translate(0,0) rotate(-12deg)} to{transform:translate(-28px,26px) rotate(2deg)} }
 }
 
-/* Native range semantics, brand-specific track and thumb. */
-.cost-range::-webkit-slider-runnable-track {
-  height: .5rem; border-radius: 999px;
-  background: linear-gradient(to right,#0453cb 0 var(--range-progress),#cfdef2 var(--range-progress) 100%);
+/* Folder reference: flap opens on pointer/focus; no changing grid tracks. */
+.problem-folder { --folder-open:0; }
+.folder-art { position:relative; display:block; width:100%; max-width:13.4rem; aspect-ratio:1.38; margin-block:.9rem .3rem; perspective:450px; }
+.folder-back {position:absolute; top:15%; inset-inline:0; bottom:0; border-radius:.8rem; background:var(--folder-tab); box-shadow:0 12px 18px #10274817;}
+.folder-back::before {content:""; position:absolute; width:50%; height:32%; top:-14%; right:8%; background:var(--folder-tab); border-radius:.8rem .8rem 0 0; clip-path:polygon(0 32%,17% 0,83% 0,100% 40%,100% 100%,0 100%);}
+.folder-paper {position:absolute; display:block; left:12%; width:76%; height:69%; top:20%; border:1px solid #d4dfed; border-radius:.5rem; background:#fff; box-shadow:0 3px 8px #07152e16; transform-origin:50% 90%; transition:transform .55s cubic-bezier(.2,.8,.24,1);}
+.folder-paper--back {transform:translate(-5%,-4%) rotate(-5deg);}
+.folder-paper--front {display:flex; flex-direction:column; align-items:flex-start; gap:.3rem; padding:.6rem; color:#0453cb; transform:translate(5%,-6%) rotate(4deg);}
+.folder-paper i {display:block; height:4px; border-radius:4px; width:90%; background:#d2dfef;}
+.folder-paper i:last-child {width:62%;}
+.folder-flap {position:absolute; display:flex; align-items:flex-end; justify-content:space-between; gap:.3rem; inset:42% 0 0; padding:.8rem .65rem; border-radius:.7rem; background:var(--folder-face); color:var(--folder-ink); border-top:1px solid #ffffff55; box-shadow:0 5px 12px #10274817; font-size:clamp(.62rem,1.05vw,.94rem); font-weight:600; transform-origin:center bottom; transition:transform .55s cubic-bezier(.2,.8,.24,1);}
+.problem-folder:hover .folder-paper--back,.problem-folder:focus-visible .folder-paper--back {transform:translate(-8%,-22%) rotate(-9deg);}
+.problem-folder:hover .folder-paper--front,.problem-folder:focus-visible .folder-paper--front {transform:translate(7%,-31%) rotate(7deg);}
+.problem-folder:hover .folder-flap,.problem-folder:focus-visible .folder-flap {transform:rotateX(-22deg) skewX(-3deg);}
+.problem-folder[aria-pressed="true"] .folder-flap {outline:2px solid #0453cb;outline-offset:3px;}
+@media (max-width:639px){.folder-flap{padding:.6rem .4rem}.folder-flap svg{width:1rem;height:1rem}.folder-flap span{gap:.25rem}.folder-art{max-width:10rem}.folder-paper--front{padding:.4rem}}
+@media (prefers-reduced-motion:reduce){.folder-flap,.folder-paper{transition:none!important}}
+/* Graphic rather than a collection of dashboard cards. */
+.connection-grid {background-image:radial-gradient(ellipse at 48% 65%,#16498580,transparent 60%),linear-gradient(#80abf30b 1px,transparent 1px),linear-gradient(90deg,#80abf30b 1px,transparent 1px);background-size:100% 100%,36px 36px,36px 36px;mask-image:linear-gradient(transparent,#000 35%,#000 85%,transparent);}
+.hero-dossier .story-proof-tabs {display:none;}
+.editorial-feature::before {box-shadow:0 24px 65px #072b7670;}
+@media (hover:none) {
+ .problem-folder[aria-pressed="true"] .folder-paper--back {transform:translate(-8%,-22%) rotate(-9deg);}
+ .problem-folder[aria-pressed="true"] .folder-paper--front {transform:translate(7%,-31%) rotate(7deg);}
+ .problem-folder[aria-pressed="true"] .folder-flap {transform:rotateX(-22deg) skewX(-3deg);}
 }
-.cost-range::-webkit-slider-thumb {
-  appearance: none; width: 1.4rem; height: 1.4rem; margin-top: -.45rem;
-  border: 3px solid #0453cb; border-radius: 50%; background: #fff;
-  box-shadow: 0 2px 7px #102c5833;
-}
-.cost-range::-moz-range-track {
-  height: .5rem; border-radius: 999px;
-  background: linear-gradient(to right,#0453cb 0 var(--range-progress),#cfdef2 var(--range-progress) 100%);
-}
-.cost-range::-moz-range-thumb {
-  width: 1.05rem; height: 1.05rem; border: 3px solid #0453cb;
-  border-radius: 50%; background: #fff; box-shadow: 0 2px 7px #102c5833;
+/* The notch is shallow and independent of the content height. */
+.hero-dossier.editorial-feature::before {
+ clip-path:polygon(0 30px,36% 30px,45% 0,100% 0,100% 100%,0 100%);
 }

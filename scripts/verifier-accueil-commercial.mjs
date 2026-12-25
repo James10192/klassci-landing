@@ -14,6 +14,7 @@ try {
     assert.equal(response.status(),200);
     const hero=page.getByTestId("home-demo");
     await hero.waitFor({state:"visible"});
+    await page.waitForFunction(()=>document.querySelector('nav[aria-label="Principale"]')?.getAttribute("data-navigation-ready")==="true");
     const explorer=page.getByTestId("hero-editorial-feature");
     assert.equal(await explorer.getByTestId("illustrative-proof").count(),1,"exactly one active role");
     assert.equal(await explorer.locator("img").count(),0,"hero must not show raw screenshots");
@@ -38,7 +39,7 @@ try {
     assert.equal(await page.getByTestId("home-sdg-impact").count(),1,"SDG section retained on homepage");
     assert.equal(await page.getByTestId("editorial-sdgs").locator("article").count(),9,"all nine SDGs retained");
     assert.ok(await page.getByTestId("editorial-sdgs").locator("img").evaluateAll(images=>images.every(img=>!img.getAttribute("src").includes("odd-"))),"no recycled ODD photos in homepage");
-    assert.ok((await page.getByTestId("home-scene-finance").boundingBox()).height>=140,"folder cards retain useful area");
+    assert.ok((await page.getByTestId("home-scene-finance").boundingBox()).height>=90,"folder has a usable touch target");
     await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-hero.png",animations:"disabled"});
     assert.equal(await page.locator("h1").count(),1);
     assert.ok(await page.locator("#benefices-kl").count());
@@ -47,15 +48,21 @@ try {
     const navAction=page.locator("nav[aria-label=Principale] a").filter({hasText:locale==="fr"?"Démo":"Demo"});
     assert.ok(await navAction.first().isVisible(),"demo nav CTA hidden");
     const flow=page.getByTestId("connected-school");
-    await flow.getByTestId("workflow-after").click();
-    assert.equal(await flow.getByTestId("workflow-after").getAttribute("aria-pressed"),"true");
-    await flow.getByTestId("workflow-before").click();
-    assert.equal(await flow.getByTestId("workflow-before").getAttribute("aria-pressed"),"true");
-    const cost=page.getByTestId("hidden-cost"),output=cost.getByTestId("cost-amount");
-    assert.match((await output.innerText()).replace(/[\s,]/g,""),/96000FCFA/);
-    await cost.getByTestId("cost-range-0").fill("5");
-    assert.match((await output.innerText()).replace(/[\s,]/g,""),/120000FCFA/);
-    await cost.getByTestId("cost-range-0").fill("4");
+    assert.ok(await flow.getByTestId("workflow-logo").locator('img[alt="KLASSCI"]').isVisible(),"the brand mark is the convergence hub");
+    assert.equal(await flow.getByTestId("workflow-outcomes").locator("li").count(),5);
+    await flow.getByTestId("workflow-logo").scrollIntoViewIfNeeded();
+    if(width>=768){
+      await page.waitForFunction(()=>[...document.querySelectorAll('[data-testid="workflow-stage"] svg > path[d]')].filter(el=>el.getAttribute("d").startsWith("M ")).length>=12);
+    }
+    assert.equal(await page.getByTestId("hidden-cost").count(),0,"the rejected calculator is absent from homepage");
+    assert.ok(await page.locator('a[href$="/outils/charge-administrative"]').count(),"the independent tool remains reachable");
+    assert.equal(await page.getByTestId("home-whatsapp").count(),0,"no WhatsApp link without an approved business line");
+    if(name==="desktop"){
+      const hiddenNav=await page.addStyleTag({content:'nav[aria-label="Principale"]{visibility:hidden!important}'});
+      await flow.screenshot({path:"audit-accueil/"+locale+"-convergence.png",animations:"disabled"});
+      await page.getByTestId("problem-questions").screenshot({path:"audit-accueil/"+locale+"-dossiers.png",animations:"disabled"});
+      await hiddenNav.evaluate(el=>el.remove());
+    }
     const chapters=["finance","scolarite","gouvernance","enseignement"];
     const layouts=await page.locator("[data-layout]").evaluateAll(elements=>elements.map(el=>el.getAttribute("data-layout")).filter(v=>["finance-console","jury-dossier","audit-investigation","teaching-planning"].includes(v)));
     assert.equal(new Set(layouts).size,4,"distinct editorial layouts");
@@ -184,18 +191,28 @@ try {
  try{
    const errors=[];animated.on("pageerror",error=>errors.push(error.message));
    await animated.goto(site+"/fr",{waitUntil:"domcontentloaded"});
+   await animated.waitForFunction(()=>document.querySelector('nav[aria-label="Principale"]')?.getAttribute("data-navigation-ready")==="true");
    const grid=animated.getByTestId("problem-bento");
    const box=await grid.boundingBox();
    const first=animated.getByTestId("home-scene-finance");
    const second=animated.getByTestId("home-scene-scolarite");
    await animated.mouse.move(0,0);
    const before=await second.boundingBox();
+   const paper=second.locator(".folder-paper--front"),flap=second.locator(".folder-flap");
+   const closed=await paper.evaluate(el=>getComputedStyle(el).transform);
+   const flapClosed=await flap.evaluate(el=>getComputedStyle(el).transform);
    await second.hover();
-   await animated.waitForFunction(()=>document.querySelector("[data-testid=problem-bento]")?.getAttribute("data-active")==="1");
-   await animated.waitForTimeout(700);
-   const expanded=await second.boundingBox();
-   assert.ok(expanded.width>before.width*1.25,"spring visibly expands hovered scene");
-   assert.equal(await second.getAttribute("data-featured"),"true");
+   await animated.waitForTimeout(650);
+   const opened=await paper.evaluate(el=>getComputedStyle(el).transform);
+   const flapOpened=await flap.evaluate(el=>getComputedStyle(el).transform);
+   assert.notEqual(opened,closed,"paper slides out of folder at hover");
+   assert.notEqual(flapOpened,flapClosed,"front flap opens at hover");
+   const openedBounds=await second.boundingBox();
+   assert.ok(Math.abs(openedBounds.width-before.width)<1,"opening a folder does not expand the card");
+   await animated.getByTestId("problem-questions").screenshot({path:"audit-accueil/fr-dossier-ouvert.png"});
+   await animated.mouse.move(0,0);
+   await animated.waitForTimeout(650);
+   assert.equal(await paper.evaluate(el=>getComputedStyle(el).transform),closed,"folder closes when the pointer leaves");
    // Cross cards quickly while springs are settling; the hero never changes size.
    for(const key of ["scolarite","gouvernance","enseignement","finance"]){
      await animated.getByTestId("home-scene-"+key).hover();

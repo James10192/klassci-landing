@@ -275,6 +275,8 @@ export function SiteNav({
   seuilLiens?: keyof typeof SEUILS;
 }) {
   const [menuOuvert, setMenuOuvert] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(()=>setReady(true), []);
   const seuil = SEUILS[seuilLiens];
 
   useEffect(() => {
@@ -345,6 +347,7 @@ export function SiteNav({
       <nav
         className="fixed left-0 right-0 top-0 z-[100] flex h-[57px] items-center border-b border-border bg-[var(--nav-bg)] backdrop-blur-md backdrop-saturate-150 transition-colors"
         aria-label="Principale"
+        data-navigation-ready={ready?"true":"false"}
       >
         <div className="container flex items-center justify-between gap-2 md:gap-4">
           {/* shrink-0 : sans lui, le logo est la premiere victime quand la
@@ -373,6 +376,7 @@ export function SiteNav({
             {/* h-11 w-11 : 44 pixels, la cible tactile recommandée. */}
             <button
               type="button"
+              disabled={!ready}
               onClick={() => setMenuOuvert((ouvert) => !ouvert)}
               className={seuil.bascule}
               aria-label={menuOuvert ? libelles.fermerMenu : libelles.ouvrirMenu}
