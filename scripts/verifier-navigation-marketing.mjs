@@ -7,7 +7,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||u
 await mkdir("audit-navigation",{recursive:true});
 try{
  for(const locale of ["fr","en"]){
-  for(const route of ["","/universite","/grande-ecole","/college","/lms","/nanan","/diagnostic","/demonstration","/outils/recettes","/outils/charge-administrative","/securite","/a-propos","/solutions/finance","/solutions/scolarite","/solutions/gouvernance"]){
+  for(const route of ["","/universite","/grande-ecole","/college","/lms","/nanan","/diagnostic","/demonstration","/outils/recettes","/outils/charge-administrative","/securite","/a-propos","/confidentialite","/mentions-legales",...(locale==="fr"?["/blog"]:[]),"/solutions/finance","/solutions/scolarite","/solutions/gouvernance"]){
    for(const [name,width,height] of [["desktop",1440,900],["mobile",390,844],["small",320,700]]){
     const page=await browser.newPage({viewport:{width,height},reducedMotion:"reduce"});
     const id=locale+"-"+(route.slice(1)||"home")+"-"+name;
@@ -84,3 +84,6 @@ try{
   console.log("PASS GSAP marketing routes, navigation and live motion preference");
  }finally{await moving.close()}
 }finally{await browser.close()}
+
+// Nanan role examples, local validation, shared animated closing.
+await import("./verifier-nanan.mjs");
