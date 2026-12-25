@@ -38,7 +38,7 @@ export function HeroExplorer({locale}:{locale:"fr"|"en"}){
    {roles.map((key,i)=><button key={key} type="button" data-testid={`hero-role-${key}`} aria-pressed={role===key} onClick={()=>select(i)} className={"relative flex min-h-11 items-center justify-center rounded-lg px-1.5 py-2 text-center text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent "+(role===key?"bg-white text-[#0340a0] shadow-sm":"text-[#526987] hover:bg-white/60")}>{copy[locale][key].role}</button>)}
   </div>
   <div className="mt-4" onPointerDownCapture={()=>setPlaying(false)}>
-    <div className="mb-3 min-h-[4rem]" aria-live={running?"off":"polite"}>
+    <div className="mb-3 min-h-[4rem]" aria-live={playing?"off":"polite"}>
       <span className="block text-lg font-semibold leading-snug text-[#101c35] sm:text-xl">{item.question}</span>
       <span className="mt-1 block text-sm text-[#526987]">{item.detail}</span>
     </div>

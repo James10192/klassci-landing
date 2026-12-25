@@ -556,3 +556,22 @@ html.dark .gradient-text {
   .narrative-hero::after { animation: narrative-orbit 12s ease-in-out infinite alternate; }
   @keyframes narrative-orbit { from{transform:translate(0,0) rotate(-12deg)} to{transform:translate(-28px,26px) rotate(2deg)} }
 }
+
+/* Native range semantics, brand-specific track and thumb. */
+.cost-range::-webkit-slider-runnable-track {
+  height: .5rem; border-radius: 999px;
+  background: linear-gradient(to right,#0453cb 0 var(--range-progress),#cfdef2 var(--range-progress) 100%);
+}
+.cost-range::-webkit-slider-thumb {
+  appearance: none; width: 1.4rem; height: 1.4rem; margin-top: -.45rem;
+  border: 3px solid #0453cb; border-radius: 50%; background: #fff;
+  box-shadow: 0 2px 7px #102c5833;
+}
+.cost-range::-moz-range-track {
+  height: .5rem; border-radius: 999px;
+  background: linear-gradient(to right,#0453cb 0 var(--range-progress),#cfdef2 var(--range-progress) 100%);
+}
+.cost-range::-moz-range-thumb {
+  width: 1.05rem; height: 1.05rem; border: 3px solid #0453cb;
+  border-radius: 50%; background: #fff; box-shadow: 0 2px 7px #102c5833;
+}

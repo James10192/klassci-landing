@@ -52,9 +52,9 @@ try {
     await flow.getByTestId("workflow-before").click();
     assert.equal(await flow.getByTestId("workflow-before").getAttribute("aria-pressed"),"true");
     const cost=page.getByTestId("hidden-cost"),output=cost.getByTestId("cost-amount");
-    assert.match((await output.innerText()).replace(/\s/g,""),/96000FCFA/);
+    assert.match((await output.innerText()).replace(/[\s,]/g,""),/96000FCFA/);
     await cost.getByTestId("cost-range-0").fill("5");
-    assert.match((await output.innerText()).replace(/\s/g,""),/120000FCFA/);
+    assert.match((await output.innerText()).replace(/[\s,]/g,""),/120000FCFA/);
     await cost.getByTestId("cost-range-0").fill("4");
     const chapters=["finance","scolarite","gouvernance","enseignement"];
     const layouts=await page.locator("[data-layout]").evaluateAll(elements=>elements.map(el=>el.getAttribute("data-layout")).filter(v=>["finance-console","jury-dossier","audit-investigation","teaching-planning"].includes(v)));
