@@ -85,7 +85,7 @@ export function CollegeLaunchAssurance({ onRequestQuote }: CollegeLaunchAssuranc
           <button
             type="button"
             onClick={onRequestQuote}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-hover"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-brand-orange px-5 text-sm font-semibold text-[#101c35] transition-colors hover:bg-brand-orange-hover"
           >
             {t("cta")}
             <ArrowRight className="h-4 w-4" aria-hidden />

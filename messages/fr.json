@@ -221,7 +221,7 @@
           "Parcours étudiant avec validation progressive des crédits",
           "Bulletins LMD avec moyennes pondérées et crédits",
           "Formules de calcul configurables (AQ, NAQ, APC)",
-          "Compatible BTS classique et LMD dans le même établissement"
+          "Suivi des parcours universitaires LMD par semestre"
         ],
         "outro": ""
       },
@@ -251,7 +251,7 @@
         ],
         "outro": "L'objectif est simple : mieux accompagner chaque étudiant sans disperser les informations sensibles dans des fichiers séparés."
       },
-      "ctaPrimary": "Demander une démo",
+      "ctaPrimary": "Demander un diagnostic gratuit",
       "ctaSecondary": "Voir les tarifs",
       "close": "Fermer"
     }
@@ -571,7 +571,7 @@
       },
       {
         "q": "KLASSCI fonctionne-t-il avec le système LMD ?",
-        "a": "Oui. KLASSCI supporte le système BTS classique et le système LMD (Licence-Master-Doctorat) avec gestion des UE, ECUE, crédits et semestres conforme aux standards UEMOA."
+        "a": "Oui. KLASSCI Université est dédié aux cursus LMD (Licence-Master-Doctorat), avec gestion des UE, ECUE, crédits et semestres. Pour le BTS, découvrez l’édition Grande École."
       },
       {
         "q": "Combien de temps pour être opérationnel ?",
@@ -588,8 +588,8 @@
     ]
   },
   "contact": {
-    "title": "Demandez une démonstration",
-    "intro": "Vous avez des questions ou souhaitez voir KLASSCI en action ? Remplissez le formulaire et notre équipe vous recontactera sous 24h.",
+    "title": "Demandez un diagnostic gratuit",
+    "intro": "Échangeons sur les besoins de votre établissement et les solutions possibles.",
     "info": {
       "email": "klassci@africandigitconsulting.com",
       "location": "Abidjan, Côte d'Ivoire",
@@ -784,7 +784,7 @@
     }
   },
   "footer": {
-    "tagline": "Plateforme de gestion scolaire conçue pour les établissements d'enseignement supérieur en Afrique.",
+    "tagline": "Gestion scolaire et apprentissage numérique, conçus pour les établissements africains.",
     "columns": {
       "product": {
         "title": "Produit",
@@ -876,7 +876,7 @@
     "liens": {
       "universite": {
         "titre": "KLASSCI Universite",
-        "texte": "Grandes ecoles et universites, BTS et LMD."
+        "texte": "Universités, semestres et cursus LMD."
       },
       "college": {
         "titre": "KLASSCI College",
@@ -894,8 +894,8 @@
   },
   "universite": {
     "meta": {
-      "title": "Logiciel de gestion universitaire, LMD et BTS",
-      "description": "Inscriptions, notes, bulletins, présences et frais de scolarité : KLASSCI équipe les universités et grandes écoles d'Afrique de l'Ouest, en BTS comme en LMD UEMOA."
+      "title": "Logiciel de gestion universitaire LMD",
+      "description": "KLASSCI Université accompagne les cursus LMD : inscriptions, UE, ECUE, crédits, notes, présences et frais de scolarité."
     }
   }
 }

@@ -1,4 +1,5 @@
 "use client";
+import NextLink from "next/link";
 
 import Image from "next/image";
 import { X } from "lucide-react";
@@ -161,14 +162,14 @@ export function FeatureModal({ openKey, onClose }: FeatureModalProps) {
               )}
 
               <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
-                <a
+                <NextLink
                   href={`/${locale}/demonstration`}
                   onClick={handleCtaClick}
                   className="inline-flex items-center gap-2 bg-accent text-white px-5 py-2.5 rounded text-[0.875rem] font-medium border border-accent transition-all duration-200 ease-klassci hover:bg-accent-hover hover:border-accent-hover hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(4,83,203,0.25)]"
                   style={{ letterSpacing: "-0.02em" }}
                 >
                   {t("ctaPrimary")}
-                </a>
+                </NextLink>
                 <a
                   href="#tarifs"
                   onClick={handleCtaClick}

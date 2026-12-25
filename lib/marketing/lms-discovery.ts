@@ -1,8 +1,8 @@
 export const lmsDiscovery = {
   "fr": {
-    "badge": "KLASSCI LMS · En développement",
-    "title": "Apprendre et transmettre, sans frontières.",
-    "subtitle": "Un espace d’apprentissage numérique pour les établissements, centres de formation, formateurs indépendants et apprenants. Notre vision : rendre la transmission du savoir plus accessible, sur ordinateur comme sur mobile.",
+    "badge": "KLASSCI Learn · En développement",
+    "title": "Prolongez la classe. Ouvrez de nouveaux parcours de formation.",
+    "subtitle": "Notre cœur de métier reste l’accompagnement des établissements dans leurs cours en ligne. Le nouveau LMS élargit cette vision aux centres de formation, formateurs indépendants et apprenants : cohortes, ateliers en direct et parcours à leur rythme.",
     "preview": "Explorer la simulation",
     "contact": "Manifester mon intérêt",
     "profiles": "À chacun son parcours",
@@ -11,9 +11,9 @@ export const lmsDiscovery = {
       "etablissement": {
         "label": "Établissement",
         "title": "Prolongez la salle de classe",
-        "description": "Une expérience hybride qui complète la scolarité.",
+        "description": "Le cœur du LMS : prolonger les cours de votre établissement et suivre les apprenants en ligne.",
         "features": [
-          "Cours et ressources par classe",
+          "Cours en ligne et ressources par classe (vision)",
           "Évaluations et suivi pédagogique",
           "Intégration prévue avec KLASSCI"
         ],
@@ -28,7 +28,7 @@ export const lmsDiscovery = {
         "title": "Structurez vos sessions de formation",
         "description": "Des parcours courts ou longs adaptés à vos cohortes.",
         "features": [
-          "Catalogue de formations envisagé",
+          "Catalogue de formations, ateliers et cohortes envisagés",
           "Suivi des sessions et des apprenants",
           "Attestations et statistiques envisagées"
         ],
@@ -41,7 +41,7 @@ export const lmsDiscovery = {
       "formateur": {
         "label": "Formateur indépendant",
         "title": "Transformez votre expertise en formation",
-        "description": "Un espace envisagé pour proposer vos propres contenus, sans dépendre d’un établissement.",
+        "description": "Créez, organisez et partagez vos formations par cohortes ou à votre rythme : parcours indépendant envisagé.",
         "features": [
           "Espace de formation personnalisé envisagé",
           "Inscriptions et vente de cours envisagées",
@@ -92,13 +92,13 @@ export const lmsDiscovery = {
     "roadmap": "Une nouvelle vision de l’apprentissage",
     "roadmapText": "Le socle d’intégration est documenté. Le parcours d’inscription sans compte préalable, les offres indépendantes, paiements, abonnements, certificats et sessions en direct restent à valider. La simulation ci-dessus ne crée ni compte ni inscription réelle. Aucun tarif ni calendrier de lancement n’est annoncé.",
     "docs": "Consulter la documentation",
-    "subject": "KLASSCI LMS — intérêt",
-    "emailBody": "Bonjour, je souhaite être informé des prochaines étapes de KLASSCI LMS. Mon profil : "
+    "subject": "KLASSCI Learn — intérêt",
+    "emailBody": "Bonjour, je souhaite être informé des prochaines étapes de KLASSCI Learn. Mon profil : "
   },
   "en": {
-    "badge": "KLASSCI LMS · In development",
-    "title": "Learning and teaching without borders.",
-    "subtitle": "A digital learning space for institutions, training centres, independent trainers and learners. Our vision is to make knowledge sharing more accessible, on desktop and mobile.",
+    "badge": "KLASSCI Learn · In development",
+    "title": "Extend the classroom. Open new learning pathways.",
+    "subtitle": "Our core remains helping schools deliver courses online. The new LMS expands that vision to training centres, independent trainers and learners through cohorts, live workshops and self-paced pathways.",
     "preview": "Explore the simulation",
     "contact": "Register interest",
     "profiles": "A pathway for every profile",
@@ -107,9 +107,9 @@ export const lmsDiscovery = {
       "etablissement": {
         "label": "Institution",
         "title": "Extend the classroom",
-        "description": "A hybrid experience to complement academic operations.",
+        "description": "The core of the LMS: extend your institution’s classroom and follow learners online.",
         "features": [
-          "Courses and resources by class",
+          "Online courses and resources by class (vision)",
           "Assessments and academic tracking",
           "Planned KLASSCI integration"
         ],
@@ -124,7 +124,7 @@ export const lmsDiscovery = {
         "title": "Structure your training sessions",
         "description": "Short or long learning pathways for your cohorts.",
         "features": [
-          "Proposed training catalogue",
+          "Proposed catalogue, workshops and cohorts",
           "Session and learner tracking",
           "Proposed certificates and statistics"
         ],
@@ -137,7 +137,7 @@ export const lmsDiscovery = {
       "formateur": {
         "label": "Independent trainer",
         "title": "Turn expertise into learning",
-        "description": "A proposed space for your own content, independent of an institution.",
+        "description": "Build, organise and share cohort-based or self-paced courses: a proposed independent training pathway.",
         "features": [
           "Proposed personalised learning space",
           "Proposed enrolment and course sales",
@@ -188,8 +188,8 @@ export const lmsDiscovery = {
     "roadmap": "A new learning vision",
     "roadmapText": "The integration foundation is documented. Enrolment without a pre-existing account, independent offerings, payments, subscriptions, certificates and live sessions remain subject to validation. The simulation above creates no account or actual enrolment. No price or launch date is announced.",
     "docs": "Read the documentation",
-    "subject": "KLASSCI LMS — interest",
-    "emailBody": "Hello, I would like updates on KLASSCI LMS. My profile: "
+    "subject": "KLASSCI Learn — interest",
+    "emailBody": "Hello, I would like updates on KLASSCI Learn. My profile: "
   }
 } as const;
 export type LmsRole = keyof typeof lmsDiscovery.fr.roles;

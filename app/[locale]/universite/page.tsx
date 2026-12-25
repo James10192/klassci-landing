@@ -17,7 +17,9 @@ import { Pricing } from "@/components/sections/pricing";
 import { Security } from "@/components/sections/security";
 import { Support } from "@/components/sections/support";
 import { Testimonials } from "@/components/sections/testimonials";
-import { VideoTestimonial } from "@/components/sections/video-testimonial";
+import { InstitutionJourney } from "@/components/marketing/institution-journey";
+import { DiagnosticApproach } from "@/components/marketing/diagnostic-approach";
+import { ClientTestimonial } from "@/components/universe/client-testimonial";
 import { JsonLd } from "@/components/seo/json-ld";
 import { UniversityImpact } from "@/components/universe/university-impact";
 import { LogosEtablissements } from "@/components/vitrine/logos-etablissements";
@@ -84,12 +86,12 @@ export default async function UniversitePage({
             deja confiance » se lit en deux secondes, la liste des
             fonctionnalites demande de s'installer. */}
         <LogosEtablissements etablissements={etablissements} locale={locale} />
+        <InstitutionJourney edition="universite" locale={safeLocale}/>
         <Pillars />
         <FeaturesBig />
         <FeaturesSmall />
-        <Testimonials />
         <PartnershipBanner />
-        <VideoTestimonial />
+        <ClientTestimonial locale={safeLocale}/>
         <Security />
         <UniversityImpact />
         <Support />
@@ -97,8 +99,7 @@ export default async function UniversitePage({
         <Deployment />
         <Pricing />
         <Faq />
-        <Contact />
-        <LetterCta />
+        <div id="contact" className="scroll-mt-20"><DiagnosticApproach locale={safeLocale}/></div>
       </main>
       <Footer />
     </>

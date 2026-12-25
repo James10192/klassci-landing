@@ -34,6 +34,8 @@ export type AnalyticsEventMap = {
     location: CtaLocation;
     locale: "fr" | "en";
   };
+  home_situation_select: { situation: "finance" | "scolarite" | "gouvernance" | "enseignement"; locale: "fr" | "en" };
+  home_tutorial_click: { situation: "finance" | "scolarite" | "gouvernance" | "enseignement"; locale: "fr" | "en" };
   solution_demo_click: { solution: "finance" | "scolarite" | "gouvernance"; locale: "fr" | "en" };
   lms_profile_select: { role: "etablissement" | "centre" | "formateur" | "apprenant"; locale: "fr" | "en" };
   lms_interest_click: { role: "etablissement" | "centre" | "formateur" | "apprenant"; locale: "fr" | "en" };

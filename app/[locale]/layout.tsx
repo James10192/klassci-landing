@@ -1,7 +1,7 @@
 import "../globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -12,6 +12,8 @@ import { I18nProvider } from "fumadocs-ui/i18n";
 
 import { MesuresVercel } from "@/components/analytics/mesures-vercel";
 import { PostHogProvider } from "@/components/analytics/posthog-provider";
+import { MarketingScrollMotion } from "@/components/marketing/marketing-scroll-motion";
+import { InitialNavigationBoundary } from "@/components/marketing/initial-navigation-boundary";
 import { MotionConfigProvider } from "@/components/motion-config-provider";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site-url";
@@ -52,35 +54,11 @@ const FUMADOCS_LOCALES = [
   { name: "English", locale: "en" },
 ];
 
-// `latin-ext` couvre le polonais, le tcheque, le turc. Le site est en
-// francais et en anglais : le sous-ensemble `latin` (u+00??) porte deja tous
-// les accents dont ces deux langues ont besoin, oe/OE compris. Les charger
-// tous les deux ajoutait quatre fichiers et 57 ko au chemin critique, sur des
-// connexions ou chaque kilo-octet se paie.
-const plexSerif = IBM_Plex_Serif({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  display: "swap",
-  variable: "--font-plex-serif",
-  fallback: ["Georgia", "serif"],
-});
-
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-plex-sans",
-  fallback: ["system-ui", "sans-serif"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--font-plex-mono",
-  fallback: ["ui-monospace", "monospace"],
-});
-
+// IBM Plex Latin WOFF2, same assets formerly downloaded from Google Fonts.
+// Bundled under SIL OFL: build deterministically even if the font CDN fails.
+const plexSerif = localFont({src:[{path:"../fonts/plex-serif-300.woff2",weight:"300"},{path:"../fonts/plex-serif-400.woff2",weight:"400"},{path:"../fonts/plex-serif-500.woff2",weight:"500"}],display:"swap",variable:"--font-plex-serif",fallback:["Georgia","serif"]});
+const plexSans = localFont({src:"../fonts/plex-sans.woff2",weight:"400 700",display:"swap",variable:"--font-plex-sans",fallback:["system-ui","sans-serif"]});
+const plexMono = localFont({src:[{path:"../fonts/plex-mono-400.woff2",weight:"400"},{path:"../fonts/plex-mono-500.woff2",weight:"500"}],display:"swap",variable:"--font-plex-mono",fallback:["ui-monospace","monospace"]});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -213,7 +191,7 @@ export default async function LocaleLayout({
               }
             >
               <PostHogProvider>
-                <MotionConfigProvider>{children}</MotionConfigProvider>
+                <MotionConfigProvider><InitialNavigationBoundary>{children}<MarketingScrollMotion/></InitialNavigationBoundary></MotionConfigProvider>
               </PostHogProvider>
             </I18nProvider>
           </RootProvider>

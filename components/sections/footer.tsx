@@ -3,6 +3,8 @@
 import { Facebook, Linkedin } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback } from "react";
+import {usePathname} from "next/navigation";
+import {DiagnosticClosing} from "@/components/marketing/diagnostic-closing";
 
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/ui/logo";
@@ -38,6 +40,8 @@ export function Footer() {
   const t = useTranslations("footer");
   const locale = useLocale() as "fr" | "en";
   const year = new Date().getFullYear();
+  const pathname=usePathname();
+  const hasClosing=/^\/(fr|en)\/(universite|grande-ecole|college|lms|nanan|solutions(?:\/[^/]+)?|a-propos|securite|blog(?:\/[^/]+)?)\/?$/.test(pathname||"");
 
   // On boucle sur ce que le catalogue déclare, au lieu de nommer chaque
   // colonne. La version précédente en lisait trois : ajouter la quatrième —
@@ -50,7 +54,8 @@ export function Footer() {
   // Dedicated school segment while preserving existing footer translations.
   const produit = columns.find(column => column.links.some(link => link.href === "/universite"));
   if (produit) {
-    produit.links = produit.links.flatMap(link => link.href === "/universite" ? [{...link,label:locale === "en" ? "University" : "Université"},{label:locale === "en" ? "Higher education schools" : "Grande École",href:"/grande-ecole"}] : [link]);
+    produit.links = produit.links.flatMap(link => link.href === "/universite" ? [{...link,label:locale === "en" ? "University · LMD" : "Université · LMD"},{label:locale === "en" ? "Higher education schools · BTS" : "Grande École · BTS",href:"/grande-ecole"}] : link.href === "/lms" ? [{...link,label:"KLASSCI Learn"}] : [link]);
+    produit.links.push({label:"Nanan · IA",href:"/nanan"});
   }
   const social = t.raw("social") as Record<string, string>;
 
@@ -73,13 +78,9 @@ export function Footer() {
           className="text-footer-link hover:text-footer-text transition-colors text-[0.875rem] [overflow-wrap:anywhere]"
           {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
-          {link.label}
+          {link.href.startsWith("mailto:")&&link.label.includes("@")?<>{link.label.split("@")[0]}@<wbr/>{link.label.split("@")[1]}</>:link.label}
         </a>
       );
-    }
-
-    if (link.href === "/grande-ecole") {
-      return <a href={`/${locale}${link.href}`} onClick={onLinkClick} className="text-footer-link hover:text-footer-text transition-colors text-[0.875rem] [overflow-wrap:anywhere]">{link.label}</a>;
     }
 
     return (
@@ -94,9 +95,10 @@ export function Footer() {
   }
 
   return (
+    <>{hasClosing&&<DiagnosticClosing locale={locale}/>}
     <footer className="bg-footer-bg text-footer-text">
       <div className="container py-16 lg:py-20">
-        <div className="grid grid-cols-2 gap-12 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] lg:gap-10">
+        <div className="grid grid-cols-2 gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.25fr] lg:gap-10">
           {/* Brand column */}
           <div className="col-span-2 lg:col-span-1 max-w-sm">
             <Logo variant="footer" />
@@ -140,6 +142,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-    </footer>
+    </footer></>
   );
 }

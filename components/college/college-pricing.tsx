@@ -93,7 +93,7 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
             backgroundSize: "32px 32px",
           }}
         />
-        <span className="absolute right-4 top-4 z-10 rounded bg-brand-orange px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-white lg:right-6 lg:top-6">
+        <span className="absolute right-4 top-4 z-10 rounded bg-brand-orange px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-[#101c35] lg:right-6 lg:top-6">
           {offer("badge")}
         </span>
 
@@ -132,7 +132,7 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
           <button
             type="button"
             onClick={() => onRequestQuote("elite")}
-            className="mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded bg-brand-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-hover sm:w-auto"
+            className="mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded bg-brand-orange px-6 text-sm font-semibold text-[#101c35] transition-colors hover:bg-brand-orange-hover sm:w-auto"
           >
             {elite.cta}
             <ArrowRight className="h-4 w-4" aria-hidden />

@@ -94,16 +94,17 @@ export function navigationMarketing(locale: string, contexte: LienNav[] = []): E
   return [
     groupe("produits", en ? "Products" : "Produits", [
       page("universite", en ? "Universities" : "Université", "/universite", en ? "Academic operations, finance and LMD" : "Scolarité, finance et cursus LMD"),
-      { ...page("grande-ecole", en ? "Higher education schools" : "Grande École", `/${locale}/grande-ecole`, en ? "BTS, LMD and vocational programmes" : "BTS, LMD et formations professionnelles"), interne: false },
+      page("grande-ecole", en ? "Higher education schools" : "Grande École", "/grande-ecole", en ? "BTS programmes and cohorts" : "Filières et promotions BTS"),
       page("college", en ? "Secondary schools" : "Collège & Lycée", "/college", en ? "School operations and family access" : "Gestion scolaire et lien avec les familles"),
-      page("lms", "KLASSCI LMS", "/lms", en ? "Online learning — in development" : "Formation en ligne — en préparation"),
+      page("lms", "KLASSCI Learn", "/lms", en ? "School online courses — in development" : "Cours en ligne — en développement"),
+      page("nanan","Nanan","/nanan",en?"AI assistant for higher education":"Assistante IA pour le supérieur"),
     ]),
     groupe("solutions", "Solutions", solutionKeys.map(key => page(key, solutions[key][en ? "en" : "fr"].label, solutionPath(key)))),
     ...(contexte.length ? [groupe("sur-cette-page", en ? "On this page" : "Sur cette page", contexte)] : []),
     groupe("ressources", en ? "Resources" : "Ressources", [
-      { ...page("demonstration", en ? "Request a demo" : "Demander une démonstration", `/${locale}/demonstration`),interne:false },
-      page("diagnostic", en ? "Free digital readiness assessment" : "Diagnostic numérique gratuit", "/diagnostic"),
-      ...toolKeys.map(key=>({ ...page(key,toolContent[key][en?"en":"fr"].title,`/${locale}${toolPath(key)}`),interne:false })),
+      page("demonstration", en ? "Free consultation" : "Diagnostic gratuit", "/demonstration"),
+      page("diagnostic", en ? "Digital self-assessment" : "Auto-évaluation numérique", "/diagnostic"),
+      ...toolKeys.map(key=>({ ...page(key,toolContent[key][en?"en":"fr"].title,toolPath(key)) })),
       { cle: "docs", libelle: en ? "Documentation" : "Documentation", href: `/${locale}/docs` },
       { cle: "blog", libelle: en ? "Guides & articles (French)" : "Guides & articles", href: "/fr/blog" },
     ]),

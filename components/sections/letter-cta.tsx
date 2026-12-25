@@ -1,4 +1,5 @@
 "use client";
+import NextLink from "next/link";
 
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback } from "react";
@@ -31,7 +32,7 @@ export function LetterCta() {
           {t("text")}
         </p>
 
-        <a
+        <NextLink
           href={`/${locale}/demonstration`}
           onClick={onCtaClick}
           className={[
@@ -47,7 +48,7 @@ export function LetterCta() {
           <span aria-hidden className="opacity-80">
             →
           </span>
-        </a>
+        </NextLink>
       </div>
 
       <style jsx>{`

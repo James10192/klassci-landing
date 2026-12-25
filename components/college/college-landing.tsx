@@ -1,4 +1,5 @@
 "use client";
+import NextLink from "next/link";
 
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
 import BookOpen from "lucide-react/dist/esm/icons/book-open";
@@ -14,7 +15,8 @@ import { useCallback, useState } from "react";
 import { CollegeCommercial } from "@/components/college/college-commercial";
 import { CollegeMockupStage } from "@/components/college/college-mockup-stage";
 import { CollegeQuoteDialog } from "@/components/college/college-quote-dialog";
-import { SiteNav } from "@/components/sections/site-nav";
+import { InstitutionJourney } from "@/components/marketing/institution-journey";
+import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { Footer } from "@/components/sections/footer";
 import { SdgImpactGrid } from "@/components/universe/sdg-impact-grid";
 import { Link } from "@/i18n/navigation";
@@ -105,39 +107,14 @@ export function CollegeLanding() {
   return (
     <>
       <main className="overflow-hidden bg-bg text-text">
-        <SiteNav
-          logo={
-            <Link href="/" aria-label="KLASSCI College">
-              <CollegeLogo />
-            </Link>
-          }
-          libelles={{ ouvrirMenu: t("nav.menuOpen"), fermerMenu: t("nav.menuClose") }}
-          seuilLiens="xl"
-          liens={navigationMarketing(locale, [
-            { cle: "features", libelle: t("nav.features"), href: "#fonctionnalites" },
-            { cle: "interfaces", libelle: t("nav.interfaces"), href: "#interfaces" },
-            { cle: "quote", libelle: t("nav.quote"), href: "#tarifs" },
-            { cle: "docs", libelle: t("nav.docs"), href: docsHref, icone: BookOpen, iconeDansLaBarre: true },
-          ])}
-          action={({ fermerMenu, contexte }) => (
-            <button
-              type="button"
-              onClick={() => {
-                fermerMenu();
-                openQuote(null, 600);
-              }}
-              className={
-                contexte === "barre"
-                  ? "inline-flex min-h-11 items-center rounded border border-accent bg-accent px-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
-                  : "min-h-11 font-serif text-[1.75rem] font-light text-accent"
-              }
-            >
-              {locale === "en" ? "Quote" : "Devis"}
-            </button>
-          )}
-        />
+        <MarketingNav locale={locale} context={[
+    { cle: "features", libelle: t("nav.features"), href: "#fonctionnalites" },
+    { cle: "interfaces", libelle: t("nav.interfaces"), href: "#interfaces" },
+    { cle: "quote", libelle: t("nav.quote"), href: "#tarifs" },
+    { cle: "docs", libelle: t("nav.docs"), href: docsHref, icone: BookOpen },
+  ]}/>
 
-        <section className="relative min-h-screen pt-[5.5rem]">
+        <section className="relative min-h-[85vh] pt-[5.5rem]">
           <div className="absolute inset-0" aria-hidden>
             <div className="college-grid absolute inset-0" />
             <div className="absolute left-1/2 top-24 h-[34rem] w-[72rem] -translate-x-1/2 rounded-[3rem] bg-[linear-gradient(135deg,rgba(4,83,203,0.16),rgba(245,130,32,0.12))] [clip-path:polygon(0_12%,92%_0,100%_72%,12%_100%)]" />
@@ -151,9 +128,9 @@ export function CollegeLanding() {
                 id="college-launch-offer"
                 data-offer="launch"
                 href="#tarifs"
-                className="offer-spotlight mb-4 inline-flex w-full max-w-full flex-col rounded-2xl border border-brand-orange/35 bg-[linear-gradient(110deg,#eaf3ff_0%,#fff7ed_60%,#f5f8ff_100%)] bg-blend-multiply px-4 py-3 text-left shadow-[0_18px_35px_rgba(4,83,203,0.18)] md:max-w-[42rem] md:p-4"
+                className="offer-spotlight mb-4 inline-flex w-full max-w-full flex-col rounded-xl border border-brand-orange/35 bg-[linear-gradient(110deg,#eaf3ff_0%,#fff7ed_60%,#f5f8ff_100%)] bg-blend-multiply px-3 py-2 text-left shadow-sm md:max-w-[42rem] md:p-3"
               >
-                <span className="offer-pill inline-flex items-center gap-2 rounded-full border border-brand-orange/50 bg-brand-orange px-2.5 py-1 text-[0.65rem] font-semibold text-white uppercase tracking-[0.08em]">
+                <span className="offer-pill inline-flex items-center gap-2 rounded-full border border-brand-orange/50 bg-brand-orange px-2.5 py-1 text-[0.65rem] font-semibold text-[#101c35] uppercase tracking-[0.08em]">
                   {locale === "en" ? "Now live" : "Disponible maintenant"}
                 </span>
                 <span aria-live="polite" className="mt-2 block font-serif text-[1.02rem] font-light leading-tight text-[#0f3f8c] md:text-[1.2rem]">
@@ -167,7 +144,7 @@ export function CollegeLanding() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                 </span>
               </a>
-              <h1 className="max-w-[12ch] font-serif text-[clamp(2.7rem,7vw,5.3rem)] font-light leading-none text-[#0f3f8c] dark:text-white">
+              <h1 className="max-w-[13ch] font-sans font-semibold text-[clamp(2.6rem,5.8vw,4.8rem)] leading-[1.03] tracking-[-.04em] text-[#0f3f8c] dark:text-white">
                 {t("hero.title")}
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
@@ -177,14 +154,14 @@ export function CollegeLanding() {
                 <button
                   type="button"
                   onClick={() => openQuote(null, 600)}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-[#f58220] px-5 text-sm font-semibold text-white shadow-[0_16px_38px_rgba(245,130,32,0.28)] hover:bg-[#e87512]"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-[#f58220] px-5 text-sm font-semibold text-[#101c35] shadow-[0_16px_38px_rgba(245,130,32,0.28)] hover:bg-[#e87512]"
                 >
                   {t("hero.primaryCta")}
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </button>
-                <a href={`/${locale}/demonstration`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-accent bg-bg-card px-5 text-sm font-semibold text-accent hover:underline">
-                  {locale === "en" ? "Book a demonstration" : "Réserver une démonstration"}
-                </a>
+                <NextLink href={`/${locale}/demonstration`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-accent bg-bg-card px-5 text-sm font-semibold text-accent hover:underline">
+                  {locale === "en" ? "Book a free consultation" : "Réserver un diagnostic gratuit"}
+                </NextLink>
                 <a
                   href="#interfaces"
                   className="inline-flex min-h-11 items-center justify-center rounded border border-border bg-bg-card px-5 text-sm font-medium text-text hover:border-border-strong"
@@ -226,6 +203,7 @@ export function CollegeLanding() {
           </div>
         </section>
 
+        <InstitutionJourney edition="college" locale={locale==="en"?"en":"fr"}/>
         <section id="fonctionnalites" className="container scroll-mt-24 py-16" aria-labelledby="roles-title">
           <SectionIntro eyebrow={t("roles.eyebrow")} title={t("roles.title")} intro={t("roles.intro")} id="roles-title" />
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -266,6 +244,7 @@ export function CollegeLanding() {
             {shots.map((shot, index) => (
               <figure
                 key={shot.image}
+                data-gsap-stage
                 className={[
                   "group rounded-lg border border-border bg-bg-card shadow-[0_18px_55px_rgba(0,0,0,0.08)]",
                   index % 2 === 1 ? "lg:ml-20" : "lg:mr-20",
@@ -273,6 +252,7 @@ export function CollegeLanding() {
               >
                 <div className="grid gap-6 p-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center">
                   <div
+                    data-gsap-scrub="scale"
                     className={
                       shot.format === "mobile"
                         ? "mx-auto w-full max-w-[18rem] overflow-hidden rounded-lg border border-border bg-bg-alt"

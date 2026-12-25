@@ -45,3 +45,15 @@ if (ennuis.length > 0) {
   process.exit(1);
 }
 console.log(`✓ Aiguillage du contact : ${ETUDIANTS.length} messages d'étudiants reconnus, ${ETABLISSEMENTS.length} d'établissements laissés passer.`);
+
+// The WhatsApp CTA must never invent a destination. When configured, it
+// opens a conversation with the confirmed business number without sending.
+const {whatsappContactUrl}=await import("../lib/marketing/whatsapp-contact.ts");
+for(const input of [undefined,"","https://example.org","123","0","00 123456789","abc"]){
+ if(whatsappContactUrl(input,"fr")!==undefined)throw new Error("Unexpected WhatsApp destination for invalid config");
+}
+const testDestination="+1 202 555 0100"; // Reserved fictional NANP number, test only.
+const frUrl=new URL(whatsappContactUrl(testDestination,"fr"));
+const enUrl=new URL(whatsappContactUrl(testDestination,"en"));
+if(frUrl.origin!=="https://wa.me" || frUrl.pathname!=="/12025550100" || !frUrl.searchParams.get("text")?.startsWith("Bonjour") || !enUrl.searchParams.get("text")?.startsWith("Hello"))throw new Error("Invalid localised WhatsApp destination");
+console.log("✓ WhatsApp : lien localisé, aucun numéro de secours.");

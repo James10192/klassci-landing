@@ -1,19 +1,38 @@
-import Image from "next/image";
+"use client";
+import NextLink from "next/link";
+
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right";
+import GraduationCap from "lucide-react/dist/esm/icons/graduation-cap";
+import Building2 from "lucide-react/dist/esm/icons/building-2";
+import BookOpen from "lucide-react/dist/esm/icons/book-open";
+import MonitorPlay from "lucide-react/dist/esm/icons/monitor-play";
+import {m} from "framer-motion";
+import {FluidBento} from "@/components/universe/fluid-bento";
 
-type Card = { key: string; href: string; label: string; detail: string; image: string; conceptual?: boolean };
-
-export function HeroBento({cards, label, conceptLabel}: {cards: Card[]; label: string; conceptLabel: string}) {
-  return <nav aria-label={label} data-testid="hero-bento" className="hero-bento grid min-w-0 gap-3">
-    {cards.map(card => <a key={card.key} href={card.href} data-testid={`hero-bento-${card.key}`}
-      className="hero-bento-card group relative isolate flex min-w-0 flex-col justify-end overflow-hidden rounded-2xl border border-white/20 bg-[#08152d] p-4 text-white shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:p-5">
-      <Image src={card.image} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 35vw" quality={70}
-        className={`object-cover object-top opacity-70 transition-transform duration-500 motion-reduce:transition-none group-hover:scale-105 group-focus-visible:scale-105 ${card.conceptual ? "object-center" : ""}`}/>
-      <span className="absolute inset-0 bg-gradient-to-t from-[#08152d] via-[#08152d]/85 to-[#08152d]/20" aria-hidden/>
-      <span className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-[#08152d]/70"><ArrowUpRight className="h-4 w-4" aria-hidden/></span>
-      <span className="relative z-10 text-sm font-semibold leading-tight md:text-base">{card.label}</span>
-      <span className="relative z-10 mt-1 text-xs leading-snug text-white/90">{card.detail}</span>
-      {card.conceptual && <span className="relative z-10 mt-2 text-[0.65rem] font-medium text-white/90">{conceptLabel}</span>}
-    </a>)}
-  </nav>;
+type Card = { key: string; href: string; label: string; detail: string; conceptual?: boolean };
+const identity = [
+  {Icon:GraduationCap,tone:"bg-[#0453cb] text-white",art:"bg-white/15 border-white/30 text-white"},
+  {Icon:Building2,tone:"bg-[#e6efff] text-[#09264e]",art:"bg-white/70 border-[#bad0ed] text-[#0453cb]"},
+  {Icon:BookOpen,tone:"bg-[#f58220] text-[#101c35]",art:"bg-white/40 border-[#c76816] text-[#101c35]"},
+  {Icon:MonitorPlay,tone:"bg-[#081b3d] text-white",art:"bg-white/10 border-white/30 text-white"},
+];
+export function HeroBento({cards,label,conceptLabel}: {cards:Card[];label:string;conceptLabel:string}) {
+  return <FluidBento items={cards.map(card=>card.key)} label={label} variant="editions" testId="hero-bento">
+    {(_,index)=>{
+      const card=cards[index],{Icon,tone,art}=identity[index];
+      return <NextLink href={card.href} data-edition-scroll data-testid={`hero-bento-${card.key}`} className={"group relative isolate flex h-full min-h-[11rem] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#9fb9dd]/35 p-4 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:p-5 "+tone}>
+        <span data-edition-orbit aria-hidden className="absolute -right-16 -top-24 h-64 w-64 rounded-full border border-current opacity-10"/>
+        <span aria-hidden className="absolute -right-8 -top-16 h-44 w-44 rounded-full border border-current opacity-10"/>
+        <span className="relative z-10 flex items-start justify-between gap-2">
+           <span data-edition-icon className={"grid h-12 w-12 shrink-0 place-items-center rounded-xl border "+art}><Icon className="h-7 w-7" aria-hidden/></span>
+           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-current"><ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden/></span>
+        </span>
+        <span data-edition-copy className="relative z-10 mt-5">
+         <m.span layout="position" className="block text-sm font-semibold leading-tight md:text-lg">{card.label}</m.span>
+         <m.span layout="position" className="mt-1 block text-xs leading-snug">{card.detail}</m.span>
+         {card.conceptual&&<m.span layout="position" className="mt-2 block text-[0.65rem] font-medium">{conceptLabel}</m.span>}
+        </span>
+      </NextLink>
+    }}
+  </FluidBento>;
 }

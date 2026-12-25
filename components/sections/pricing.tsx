@@ -211,7 +211,7 @@ function EliteHero({ elite, onPrimary, onTrial }: EliteHeroProps) {
       />
 
       {/* Recommended badge — pinned top-right */}
-      <span className="absolute top-4 right-4 lg:top-6 lg:right-6 z-10 inline-flex items-center gap-1 bg-brand-orange text-white px-3 py-1 rounded-full font-mono uppercase tracking-[0.10em] text-[0.65rem] shadow-[0_4px_12px_rgba(245,130,32,0.40)]">
+      <span className="absolute top-4 right-4 lg:top-6 lg:right-6 z-10 inline-flex items-center gap-1 bg-brand-orange text-[#101c35] px-3 py-1 rounded-full font-mono uppercase tracking-[0.10em] text-[0.65rem] shadow-[0_4px_12px_rgba(245,130,32,0.40)]">
         {elite.badge}
       </span>
 
@@ -255,7 +255,7 @@ function EliteHero({ elite, onPrimary, onTrial }: EliteHeroProps) {
           <a
             href="#contact"
             onClick={onPrimary}
-            className="inline-flex items-center justify-center bg-brand-orange text-white px-6 py-3 rounded text-[0.95rem] font-medium hover:bg-[#e07b1c] transition-colors shadow-[0_4px_14px_rgba(245,130,32,0.40)]"
+            className="inline-flex items-center justify-center bg-brand-orange text-[#101c35] px-6 py-3 rounded text-[0.95rem] font-medium hover:bg-[#e07b1c] transition-colors shadow-[0_4px_14px_rgba(245,130,32,0.40)]"
             style={{ letterSpacing: "-0.01em" }}
           >
             {elite.ctaPrimary}
@@ -529,7 +529,7 @@ function ComparisonPanel({
                     onChoose("pricing_elite");
                     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="inline-flex items-center justify-center w-full max-w-[180px] bg-brand-orange text-white rounded px-3 py-2 text-[0.8rem] font-medium hover:bg-[#e07b1c] transition-colors shadow-[0_3px_10px_rgba(245,130,32,0.30)]"
+                  className="inline-flex items-center justify-center w-full max-w-[180px] bg-brand-orange text-[#101c35] rounded px-3 py-2 text-[0.8rem] font-medium hover:bg-[#e07b1c] transition-colors shadow-[0_3px_10px_rgba(245,130,32,0.30)]"
                 >
                   {ctas.elite}
                 </button>

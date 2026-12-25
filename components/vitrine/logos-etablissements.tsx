@@ -168,7 +168,7 @@ export async function LogosEtablissements({
           {t("eyebrow")}
         </p>
         <h2
-          id="etablissements-titre"
+          data-gsap-title id="etablissements-titre"
           className="mx-auto max-w-[40ch] font-serif text-section-h2 font-light text-accent"
         >
           {t("title")}

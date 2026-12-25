@@ -4,7 +4,8 @@ import BookOpen from "lucide-react/dist/esm/icons/book-open";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback } from "react";
 
-import { SiteNav, type LienNav } from "@/components/sections/site-nav";
+import type {LienNav} from "@/components/sections/site-nav";
+import {MarketingNav} from "@/components/marketing/marketing-nav";
 import { Logo } from "@/components/ui/logo";
 import { navigationMarketing } from "@/lib/navigation";
 import type { CtaLocation } from "@/lib/analytics/events";
@@ -46,27 +47,6 @@ export function Nav() {
   ];
 
   return (
-    <SiteNav
-      logo={<Logo />}
-      liens={navigationMarketing(locale, liens)}
-      seuilLiens="xl"
-      libelles={{ ouvrirMenu: t("menuOpen"), fermerMenu: t("menuClose") }}
-      action={({ fermerMenu, contexte }) => (
-        <a
-          href={`/${locale}/demonstration`}
-          onClick={() => {
-            fermerMenu();
-            track("cta_click", { location: "nav", locale });
-          }}
-          className={
-            contexte === "barre"
-              ? "inline-flex min-h-11 items-center gap-2 rounded border border-accent bg-accent px-3 text-sm font-medium text-white transition-all hover:bg-accent-hover"
-              : "min-h-11 font-serif text-[1.75rem] font-light text-accent"
-          }
-        >
-          {locale === "en" ? "Demo" : "Démo"}
-        </a>
-      )}
-    />
+    <MarketingNav locale={locale} context={liens}/>
   );
 }
