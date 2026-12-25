@@ -81,7 +81,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
             <ProblemFolders locale={locale} selected={selected} onSelect={key=>{setSelected(key);track("home_situation_select",{situation:key,locale})}}/>
             <div className="mt-4 flex min-h-12 flex-wrap items-center justify-between gap-x-5 gap-y-1" aria-live="polite" id="home-scene-preview" data-testid="home-scene-preview">
               <p className="text-sm font-medium text-[#45536c]">{scene.role}</p>
-              <a href={`#probleme-${selected}`} data-testid="home-scene-link" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline underline-offset-4">{s.explore}<ArrowRight className="h-4 w-4" aria-hidden/></a>
+              <a href={`#probleme-${selected}`} data-testid="home-scene-link" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0340a0] underline underline-offset-4">{s.explore}<ArrowRight className="h-4 w-4" aria-hidden/></a>
             </div>
           </div>
         </div>
@@ -115,7 +115,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
         <h2 data-gsap-title id="optional-heading" className="font-serif text-3xl font-light md:text-4xl">{s.optional}</h2>
         <p className="mt-3 text-text-secondary">{s.optionalIntro}</p>
         <div className="mt-6 grid gap-3 md:grid-cols-3">
-          {["/diagnostic","/outils/recettes","/outils/charge-administrative"].map((href,i)=><NextLink key={href} data-tool-scroll href={`/${locale}${href}`} className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-4 text-sm font-semibold text-accent hover:underline">{s.tools[i]}<span data-tool-arrow className="shrink-0" aria-hidden><ArrowRight className="h-4 w-4"/></span></NextLink>)}
+          {["/diagnostic","/outils/recettes","/outils/charge-administrative"].map((href,i)=><NextLink key={href} data-tool-scroll href={`/${locale}${href}`} className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-4 text-sm font-semibold text-accent dark:text-accent-hover hover:underline">{s.tools[i]}<span data-tool-arrow className="shrink-0" aria-hidden><ArrowRight className="h-4 w-4"/></span></NextLink>)}
         </div>
       </section>
       <DiagnosticApproach locale={locale}/>

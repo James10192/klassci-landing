@@ -126,7 +126,7 @@ html.dark {
 
   --text: #dce0e5;
   --text-secondary: #9da3ae;
-  --text-muted: #6b7280;
+  --text-muted: #98a1ae;
 
   --accent: #4b8af0;
   --accent-hover: #6da3f7;
@@ -602,10 +602,10 @@ html.dark .gradient-text {
 .mobile-nav-panel{overscroll-behavior:contain;animation:nav-panel-in .2s ease-out;padding-bottom:max(2rem,env(safe-area-inset-bottom));}
 @media(prefers-reduced-motion:reduce){.nav-dropdown,.mobile-nav-panel{animation:none}}
 
-.learn-stage{background-image:radial-gradient(ellipse at 80% 0%,#1459a6,transparent 62%),linear-gradient(135deg,#092451,#071a3c);}
+.learn-stage{background-image:radial-gradient(ellipse at 80% 0%,#5A4365,transparent 62%),linear-gradient(135deg,#392744,#271B36);}
 .learn-showcase h2,.learn-showcase h3,.learn-preview h3{color:inherit;}
-.learn-showcase h2 > span{color:#0453cb;}
-.learn-whiteboard{background-image:linear-gradient(135deg,#102f60,#071a38);}
+.learn-showcase h2 > span{color:#271B36;box-shadow:inset 0 -.14em #FFC665;}
+.learn-whiteboard{background-image:linear-gradient(135deg,#49395A,#271B36);}
 .learn-stage-orbit{pointer-events:none;}
 @media(max-width:1023px){.learn-stage-orbit{transform:none!important}}
 .problem-dossier-dialog::backdrop{background:rgba(7,24,54,.78);backdrop-filter:blur(4px)}
@@ -621,3 +621,33 @@ html.dark .gradient-text {
 @media (prefers-reduced-motion: reduce) {
   :is([data-approach-line],[data-approach-inner],[data-close-tile],[data-journey-panel]) { transform:none!important; opacity:1!important; }
 }
+
+/* Wewr: the learning product's approved prune, honey and ivory identity.
+   Scope the tokens so the common KLASSCI navigation and other editions keep
+   their own theme, while the learning page remains legible in both themes. */
+.wewr-page {
+  --bg: #FBF5E9;
+  --bg-alt: #F3EADB;
+  --bg-card: #FFFCF5;
+  --text: #271B36;
+  --text-secondary: #594B62;
+  --text-muted: #66586D;
+  --border: #D8CCBE;
+  --border-strong: #B5A9B9;
+  --accent: #271B36;
+  --accent-hover: #49395A;
+}
+html.dark .wewr-page {
+  --bg: #271B36;
+  --bg-alt: #30213D;
+  --bg-card: #392B48;
+  --text: #FBF5E9;
+  --text-secondary: #E1D8CA;
+  --text-muted: #C8BCCB;
+  --border: #5D4F68;
+  --border-strong: #8F8099;
+  --accent: #FFC665;
+  --accent-hover: #FFD58A;
+}
+
+html.dark .wewr-page .wewr-logo-symbol { color: #FFC665; }

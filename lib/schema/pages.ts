@@ -133,7 +133,7 @@ function formules(edition: Edition, locale: Locale): Formule[] | undefined {
 const NOM_EDITION: Record<Edition, string> = {
   universite: "KLASSCI",
   college: "KLASSCI College",
-  lms: "KLASSCI Learn",
+  lms: "Wewr · KLASSCI Learn",
 };
 
 const LIBELLE_EDITION: Record<Locale, Record<Edition, string>> = {

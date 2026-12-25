@@ -1,13 +1,13 @@
 {
   "lms": {
     "meta": {
-      "title": "KLASSCI Learn — digital learning and interactive preview",
-      "description": "Explore planned use cases for institutions, training centres, independent trainers and learners. Free simulation, product in development."
+      "title": "Wewr · KLASSCI Learn — digital learning",
+      "description": "Wewr: online courses, learning resources and training pathways for institutions, trainers and learners. Explore an interactive example."
     },
-    "badge": "KLASSCI Learn",
-    "title": "Digital learning is coming to KLASSCI.",
-    "subtitle": "The LMS will complete the University and College universes with online courses, assignments, resources and assessments.",
-    "cta": "Stay informed",
+    "badge": "Wewr · KLASSCI Learn",
+    "title": "Learn. Share. Grow.",
+    "subtitle": "Online courses, resources and learning pathway tracking.",
+    "cta": "Explore Wewr",
     "docs": "Docs",
     "items": [
       {

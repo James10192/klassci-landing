@@ -24,8 +24,8 @@ const examples={
   en:{title:"A day in school, from attendance to oversight.",note:"Illustrative workflow · depends on school configuration",items:[["School office","Attendance","Consult attendance and identify absences."],["Teacher","Assessment","Enter assessments and track class results."],["Administration","Records and fees","Organise student records and fee follow-up."],["Leadership","Indicators","Find information for school organisation and oversight."]]}
  },
  lms:{
-  fr:{title:"Une séance se prépare, se partage, se poursuit.",note:"Scénario conceptuel KLASSCI Learn · produit en développement",items:[["Établissement","Organiser la séance","Préparer un espace de cours en ligne pour l’équipe."],["Enseignant","Partager les supports","Mettre à disposition les ressources de la leçon."],["Étudiant","Participer et apprendre","Retrouver la séance et les ressources associées."],["Enseignant","Accompagner","Explorer le suivi des activités et les prochaines étapes du cours."]]},
-  en:{title:"Prepare, share and continue a lesson.",note:"KLASSCI Learn concept · product in development",items:[["Institution","Organise the session","Prepare an online classroom space for the team."],["Teacher","Share resources","Make lesson materials available."],["Student","Participate and learn","Find the session and associated resources."],["Teacher","Support progress","Explore activity tracking and next learning steps."]]}
+  fr:{title:"Une séance se prépare, se partage, se poursuit.",note:"Exemple de parcours Wewr · données illustratives",items:[["Établissement","Organiser la séance","Préparer un espace de cours en ligne pour l’équipe."],["Enseignant","Partager les supports","Mettre à disposition les ressources de la leçon."],["Étudiant","Participer et apprendre","Retrouver la séance et les ressources associées."],["Enseignant","Accompagner","Explorer le suivi des activités et les prochaines étapes du cours."]]},
+  en:{title:"Prepare, share and continue a lesson.",note:"Wewr learning pathway · illustrative data",items:[["Institution","Organise the session","Prepare an online classroom space for the team."],["Teacher","Share resources","Make lesson materials available."],["Student","Participate and learn","Find the session and associated resources."],["Teacher","Support progress","Explore activity tracking and next learning steps."]]}
  }
 } as const;
 
@@ -36,7 +36,7 @@ const identity={
  universite:{label:"Université · LMD",enLabel:"University · LMD",background:"#EFF4FC",ink:"#102E56",stage:"#102E56",light:"#B7D7FF",signal:"#FBB86D",visuals:["record","schedule","credits","overview"]},
  "grande-ecole":{label:"Grande École · BTS",enLabel:"Grande École · BTS",background:"#FFF4E6",ink:"#102E56",stage:"#152944",light:"#FFD6AE",signal:"#FFAE5D",visuals:["admissions","cohort","invoice","promotions"]},
  college:{label:"Collège & Lycée",enLabel:"Secondary school",background:"#E8F3FD",ink:"#113C78",stage:"#06449F",light:"#D3E7FF",signal:"#F9C577",visuals:["attendance","assessment","school-record","school-overview"]},
- lms:{label:"KLASSCI Learn",enLabel:"KLASSCI Learn",background:"#EEF3FC",ink:"#142D55",stage:"#071C3D",light:"#B6D4FF",signal:"#FFB56B",visuals:["classroom","resources","lesson","activity"]},
+ lms:{label:"Wewr · KLASSCI Learn",enLabel:"Wewr · KLASSCI Learn",background:"#FBF5E9",ink:"#271B36",stage:"#271B36",light:"#FBF5E9",signal:"#FFC665",visuals:["classroom","resources","lesson","activity"]},
 } satisfies Record<Edition,{label:string;enLabel:string;background:string;ink:string;stage:string;light:string;signal:string;visuals:Artifact[]}>;
 
 const artCaptions:Record<Artifact,{fr:[string,string,string];en:[string,string,string]}>={
@@ -125,7 +125,7 @@ export function InstitutionJourney({edition,locale}:{edition:Edition;locale:"fr"
   <div className="container">
    <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
     <div className="min-w-0">
-     <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em]"><span className="size-2 rounded-full bg-[color:var(--journey-ink)]"/>{french?"Le parcours":"The journey"} · {french?theme.label:theme.enLabel}</p>
+     <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em]" style={{color:theme.ink}}><span className="size-2 rounded-full bg-[color:var(--journey-ink)]"/>{french?"Le parcours":"The journey"} · {french?theme.label:theme.enLabel}</p>
      <h2 data-gsap-title className="max-w-[22ch] font-sans text-[clamp(2.25rem,4.2vw,4.4rem)] font-semibold leading-[1.08] tracking-[-.04em]" style={{color:theme.ink}}>{t.title}</h2>
     </div>
     <p className="max-w-[32ch] text-sm leading-relaxed" style={{color:theme.ink}}>{t.note}</p>
