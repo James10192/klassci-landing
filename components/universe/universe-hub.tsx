@@ -12,7 +12,8 @@ import { SiteNav } from "@/components/sections/site-nav";
 import { FluidBento } from "@/components/universe/fluid-bento";
 import { m, useReducedMotion } from "framer-motion";
 import { editorialAssets } from "@/lib/marketing/editorial-assets";
-import {HeroFeatureMotion, ScrollProgress, Reveal, ParallaxMedia, SceneParallax, ChapterProgress} from "@/components/universe/story-motion";
+import {HeroFeatureMotion, ScrollProgress, Reveal, SceneParallax, ChapterProgress} from "@/components/universe/story-motion";
+import { StoryProofGallery } from "@/components/universe/story-proof-gallery";
 import { UniversityImpact } from "@/components/universe/university-impact";
 import { HeroBento } from "@/components/universe/hero-bento";
 import { demoPath } from "@/lib/marketing/demo-booking";
@@ -29,10 +30,10 @@ const DOORS = [
 ] as const;
 
 const VISUALS = {
-  finance: {position:"50% 45%",image:"/img/dashboard/finance.png", width:1874,height:929, href:"/solutions/finance"},
-  scolarite: {position:"50% 45%",image:"/img/dashboard/03-enrolment.png",width:1874,height:922,href:"/solutions/scolarite"},
-  gouvernance: {position:"50% 45%",image:"/img/dashboard/01-dashboard.png",width:1873,height:921,href:"/solutions/gouvernance"},
-  enseignement: {position:"50% 40%",image:"/img/impact/virtual-class.svg",width:900,height:560,href:"/lms"},
+  finance: {position:"50% 45%",href:"/solutions/finance"},
+  scolarite: {position:"50% 45%",href:"/solutions/scolarite"},
+  gouvernance: {position:"50% 45%",href:"/solutions/gouvernance"},
+  enseignement: {position:"50% 40%",href:"/solutions/scolarite"},
 } as const;
 
 const FOLDER_TONES = ["bg-[#0453cb] text-white","bg-bg-card text-text border border-border","bg-[#f58220] text-[#101c35]","bg-[#e6efff] text-[#09264e]"] as const;
@@ -90,9 +91,9 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
                 <span className="absolute left-6 top-[13%] z-10 rounded-full border border-[#09264e]/35 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider">{s.heroVisualLabel}</span>
                 <div aria-hidden className="absolute inset-x-8 bottom-8 top-[12%] rounded-[2rem] border border-[#09264e]/15"/>
                 <HeroFeatureMotion>{editorialAssets.portrait? <m.div initial={reduced?false:{y:35,scale:.96}} animate={{y:0,scale:1}} transition={{duration:.8,ease:[.22,1,.36,1]}} className="absolute inset-0"><Image src={editorialAssets.portrait} alt="" fill priority className="object-contain object-bottom" sizes="(max-width:1023px) 92vw, 48vw"/></m.div>:<m.div initial={reduced?false:{y:34,rotate:-8}} animate={{y:0,rotate:-3}} transition={{duration:.9,ease:[.22,1,.36,1]}} className="absolute inset-x-[7%] bottom-[15%] overflow-hidden rounded-xl border border-white/80 bg-white p-1.5 shadow-[0_18px_45px_#14204440]">
-                  <Image src="/img/dashboard/01-dashboard.png" width={1873} height={921} alt={s.evidence} priority sizes="(max-width:1023px) 80vw,48vw" quality={80} className="h-auto w-full rounded-lg"/>
+                  <Image src="/img/proofs/payments.webp" width={1500} height={925} alt={s.evidence} priority sizes="(max-width:1023px) 80vw,48vw" quality={80} className="h-auto w-full rounded-lg"/>
                 </m.div>}</HeroFeatureMotion>
-                <span className="absolute bottom-4 right-5 z-10 rounded-full bg-[#0340a0] px-4 py-2 text-xs font-semibold text-white">{editorialAssets.portrait?s.heroPortraitCaption:s.evidence}</span>
+                <span className="absolute bottom-4 right-5 z-10 rounded-full bg-[#0340a0] px-4 py-2 text-xs font-semibold text-white">{editorialAssets.portrait?s.heroPortraitCaption:(locale==="fr"?"Interface réelle · démonstration":"Actual interface · demo data")}</span>
                 <span aria-hidden className="absolute -bottom-5 left-5 z-10 grid h-14 w-14 place-items-center rounded-full bg-[#f58220] text-[#101c35]"><ArrowRight className="h-7 w-7 -rotate-45"/></span>
               </div>
             </Reveal>
@@ -124,7 +125,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
 
       <div id="benefices-kl" className="scroll-mt-20">
         {storyKeys.map((key,i)=>{
-          const item=s.scenes[key],visual=VISUALS[key],concept=key==="enseignement";
+          const item=s.scenes[key],visual=VISUALS[key];
           const tutorial=storyTutorials[locale][key];
           return <section key={key} id={`probleme-${key}`} data-testid={`home-problem-${key}`} aria-labelledby={`story-title-${key}`}
             className={"scroll-mt-20 border-t border-border "+(i%2===0?"bg-bg":"bg-bg-alt")}>
@@ -143,37 +144,30 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
                   </article>
                 </Reveal>
               </ChapterProgress>
-              <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,.95fr)_minmax(0,.8fr)]">
+              <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
                 <Reveal direction="left" className="min-w-0">
                   <article className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-bg-card" data-testid={`story-solution-${key}`}>
-                    <div className={"relative flex items-center justify-center overflow-hidden bg-[#e6efff] px-4 pt-12 pb-4 sm:px-6 "+(concept?"min-h-[20rem]":"aspect-[16/10]")}>
-                      <span className="absolute left-4 top-4 rounded-full bg-[#0453cb] px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white">{concept?s.vision:s.after}</span>
-                      <div className="w-full min-w-0">
-                        {concept?<LearningVision locale={locale}/>:<ParallaxMedia><Image src={visual.image} width={visual.width} height={visual.height} alt={s.evidence} sizes="(max-width:1023px) 86vw, 36vw" quality={80} className="h-auto w-full rounded-lg bg-bg-alt object-contain"/></ParallaxMedia>}
-                      </div>
-                    </div>
+                    <StoryProofGallery story={key} locale={locale}/>
                     <div className="flex flex-1 flex-col p-6">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{concept?s.vision:s.evidence}</p>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{s.evidence}</p>
                       <p className="mt-3 text-base leading-relaxed text-text">{item.response}</p>
                       <a href={`/${locale}${visual.href}`} className="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-sm font-semibold text-accent hover:underline">{item.link}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
                     </div>
                   </article>
                 </Reveal>
-                <Reveal delay={.12} className="min-w-0">
-                  <article className="h-full rounded-[1.5rem] border border-border bg-bg-card p-6 sm:p-7" data-testid={`story-practical-${key}`}>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-wide text-text-secondary">{concept?s.aim:s.practical}</p>
+                <Reveal delay={.12} className="flex min-w-0 flex-col gap-4">
+                  <article className="flex-1 rounded-[1.5rem] border border-border bg-bg-card p-6 sm:p-7" data-testid={`story-practical-${key}`}>
+                    <p className="font-mono text-xs font-semibold uppercase tracking-wide text-text-secondary">{s.practical}</p>
                     <h3 className="mt-3 font-sans text-2xl font-semibold leading-tight" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif",fontWeight:600}}>{s.steps}</h3>
                     <ol className="mt-5 space-y-4">
                       {item.moves.map((move,j)=><li key={move} className="flex items-start gap-3 border-t border-border pt-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#e6efff] font-mono text-xs font-semibold text-[#0340a0]">0{j+1}</span><div><p className="text-sm font-semibold text-text" style={{fontWeight:600}}>{move}</p><p className="mt-1 text-sm leading-relaxed text-text-secondary">{item.details[j]}</p></div></li>)}
                     </ol>
                   </article>
-                </Reveal>
-                <Reveal direction="right" delay={.2} className="min-w-0">
-                  <article className="flex h-full flex-col justify-between rounded-[1.5rem] bg-[#f58220] p-6 text-[#101c35] sm:p-7" data-testid={`story-outcome-${key}`}>
-                    <div><p className="font-mono text-xs font-semibold uppercase tracking-wide" style={{color:"#101c35"}}>{concept?s.aim:s.outcomeLabel}</p><p className="mt-5 font-sans text-[clamp(1.6rem,2.4vw,2.2rem)] font-semibold leading-[1.08] tracking-tight" style={{color:"#101c35"}}>{item.outcome}</p></div>
+                  <article className="flex flex-col justify-between rounded-[1.5rem] bg-[#f58220] p-6 text-[#101c35] sm:p-7" data-testid={`story-outcome-${key}`}>
+                    <div><p className="font-mono text-xs font-semibold uppercase tracking-wide" style={{color:"#101c35"}}>{s.outcomeLabel}</p><p className="mt-5 font-sans text-[clamp(1.6rem,2.4vw,2.2rem)] font-semibold leading-[1.08] tracking-tight" style={{color:"#101c35"}}>{item.outcome}</p></div>
                     <div className="mt-8 grid gap-3">
                       {tutorial&&<a href={tutorial} target="_blank" rel="noopener noreferrer" onClick={()=>track("home_tutorial_click",{situation:key,locale})} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#101c35] px-4 text-sm font-semibold text-[#101c35] hover:underline" data-testid={`story-tutorial-${key}`}><Play className="h-4 w-4" aria-hidden/>{s.watchTutorial}</a>}
-                      <a href={concept?`/${locale}${visual.href}`:demo} className="group inline-flex min-h-12 items-center justify-between gap-2 rounded-full bg-[#101c35] px-4 py-2 text-sm font-semibold text-white hover:bg-[#09264e]" onClick={()=>{if(!concept)trackDemo("hub_benefits_demo")}}>{concept?item.link:s.demo}<ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-0.5" aria-hidden/></a>
+                      <a href={demo} className="group inline-flex min-h-12 items-center justify-between gap-2 rounded-full bg-[#101c35] px-4 py-2 text-sm font-semibold text-white hover:bg-[#09264e]" onClick={()=>trackDemo("hub_benefits_demo")}>{s.demo}<ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-0.5" aria-hidden/></a>
                     </div>
                   </article>
                 </Reveal>
@@ -182,6 +176,16 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
           </section>;
         })}
       </div>
+
+      <section data-testid="home-learn" className="border-t border-border bg-bg py-14 md:py-20">
+        <div className={wide+" grid items-center gap-8 lg:grid-cols-2"}>
+          <Reveal><p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">{s.vision}</p>
+            <h2 className="mt-3 max-w-xl font-sans text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-tight">{locale==="fr"?"Et si le cours continuait après la salle de classe ?":"What if learning continued beyond the classroom?"}</h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-text-secondary">{locale==="fr"?"KLASSCI Learn vise à aider les établissements à organiser leurs cours en ligne et à partager les ressources pédagogiques.":"KLASSCI Learn aims to help institutions organise online lessons and share learning resources."}</p>
+            <a href={`/${locale}/lms`} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:underline">{locale==="fr"?"Découvrir KLASSCI Learn":"Explore KLASSCI Learn"}<ArrowRight className="h-4 w-4" aria-hidden/></a>
+          </Reveal><Reveal delay={.12}><LearningVision locale={locale}/></Reveal>
+        </div>
+      </section>
 
       <section id="univers" className="scroll-mt-20 border-t border-border bg-bg-alt py-16 md:py-24" aria-labelledby="identity-heading">
         <div className={wide}>

@@ -6,10 +6,10 @@ export type StoryKey = typeof storyKeys[number];
 export const homeStory = {
   fr: {
     kicker: "Une école, des centaines de décisions chaque jour.",
-    title: "Une école. Un seul espace.",
+    title: "Une école. Des réponses.",
     heroVisualLabel:"Le quotidien, simplifié",
     heroPortraitCaption:"Au service de vos équipes",
-    lead: "Paiements égarés, notes ressaisies, réponses qui tardent. KLASSCI relie vos équipes et vos données dans un même espace.",
+    lead: "Qui a payé ? Qui a modifié une moyenne ? Les cours ont-ils été dispensés ? KLASSCI relie vos équipes et leurs données pour que ces questions trouvent une réponse.",
     choose: "Quelle situation vous parle le plus ?",
     explore: "Voir la réponse de KLASSCI",
     situation: "Situation du quotidien",
@@ -34,8 +34,8 @@ export const homeStory = {
     closeText: "Découvrez comment KLASSCI pourrait s’intégrer à vos méthodes de travail. Aucun questionnaire de qualification préalable.",
     scenes: {
       finance: {
-        role: "Direction · Comptabilité", short: "Un paiement introuvable.",
-        headline: "À la fin du mois, savez-vous vraiment qui a payé ?",
+        role: "Direction · Comptabilité", short: "Un étudiant a payé. Où est la preuve ?",
+        headline: "Pourquoi un étudiant qui a déjà payé doit-il encore le prouver ?",
         pain: "Les reçus, listes Excel et preuves Mobile Money ne racontent pas toujours la même histoire. La caisse sollicite la scolarité, un étudiant revient avec son reçu, et le directeur attend le total exact.",
         response: "Sur KLASSCI, les encaissements, les frais et le dossier étudiant sont reliés. Retrouvez le solde, suivez les échéances et vérifiez les sommes attendues par classe.",
         moves: ["Retrouver un paiement et son reçu", "Identifier les soldes et impayés", "Consulter la situation financière par classe"],
@@ -44,43 +44,43 @@ export const homeStory = {
         link: "Explorer la gestion financière"
       },
       scolarite: {
-        role: "Scolarité · Enseignants", short: "Des notes dans plusieurs fichiers.",
-        headline: "Pourquoi ressaisir le même dossier à chaque étape ?",
-        pain: "À la rentrée, les dossiers s’accumulent. Aux examens, les notes arrivent par plusieurs canaux. La scolarité réconcilie les listes, corrige les doublons et les bulletins prennent du retard.",
-        response: "KLASSCI rassemble les inscriptions, les classes, les présences, les notes et les résultats autour du dossier étudiant. Les équipes disposent d’un suivi adapté à leur cursus et à leurs droits.",
-        moves: ["Centraliser les inscriptions et dossiers", "Suivre classes, présences et évaluations", "Préparer les résultats et documents académiques"],
-        details: ["Partir d’un dossier étudiant partagé plutôt que ressaisir les mêmes données.", "Retrouver le suivi de la classe et les résultats selon les droits de chacun.", "Préparer les pièces académiques à partir des données déjà enregistrées."],
-        outcome: "Des dossiers plus fiables, de la rentrée aux résultats.",
+        role: "Scolarité · Enseignants · Jurys", short: "Une décision de jury contestée.",
+        headline: "Comment justifier une décision de jury à un étudiant ?",
+        pain: "Une moyenne n’explique pas toujours une décision. Entre les feuilles de calcul, les échanges du jury et les résultats publiés, retrouver ce qui a motivé une décision peut devenir difficile. Et si un étudiant conteste sa note ?",
+        response: "KLASSCI permet de consulter les résultats LMD, de gérer les jurys et leurs procès-verbaux ainsi que les réclamations de notes. L’enseignant donne son avis, le personnel habilité tranche.",
+        moves: ["Consulter les résultats par classe", "Retrouver le jury et son PV", "Suivre une réclamation de note"],
+        details: ["Examiner les résultats et bulletins selon le cursus.", "Suivre la composition, le quorum et le statut de publication du jury LMD.", "L’étudiant peut soumettre une contestation ; les équipes habilitées suivent son traitement."],
+        outcome: "Des décisions académiques expliquées et documentées.",
         link: "Explorer la gestion académique"
       },
       gouvernance: {
-        role: "Direction · Administration · Familles", short: "Trois appels pour une réponse.",
-        headline: "Diriger une école ne devrait pas dépendre d’un fichier envoyé sur WhatsApp.",
-        pain: "Les informations restent chez différentes personnes. Quand un collaborateur est absent ou qu’un parent pose une question, il faut reconstituer la situation à partir de messages, fichiers et appels.",
-        response: "KLASSCI propose des espaces par rôle, des tableaux de bord et des permissions pour que les équipes habilitées puissent suivre les opérations et coordonner leur travail. Les familles accèdent aux parcours qui leur sont dédiés.",
-        moves: ["Consulter des indicateurs communs", "Attribuer les accès selon les responsabilités", "Suivre les opérations et communiquer"],
-        details: ["Rassembler les indicateurs utiles aux équipes de direction.", "Définir les permissions au lieu de partager un accès commun.", "Retrouver les opérations et les informations disponibles pour chaque rôle."],
-        outcome: "Une direction qui peut décider sur une information mieux partagée.",
+        role: "Direction · Administration · Enseignants", short: "Une moyenne a changé. Par qui ?",
+        headline: "Qui a modifié cette moyenne, et quand ?",
+        pain: "Un résultat change après une saisie ou un recalcul. Sans historique, la direction doit interroger les collaborateurs pour comprendre l’origine de la modification. Les accès partagés compliquent encore le suivi.",
+        response: "Le journal d’audit de KLASSCI présente l’historique des opérations enregistrées, les personnes, les dates et les valeurs avant/après. Les permissions permettent de répartir les actions selon les rôles.",
+        moves: ["Retrouver l’origine d’une modification", "Comparer les valeurs avant et après", "Adapter les permissions du personnel"],
+        details: ["Consulter la chronologie des événements audités.", "Examiner le détail d’un changement ou recalcul de résultat.", "Configurer les autorisations du personnel, selon les droits disponibles."],
+        outcome: "Une responsabilité identifiable, sans devoir reconstituer l’histoire.",
         link: "Explorer le pilotage et les accès"
       },
       enseignement: {
-        role: "Établissements · Enseignants · Étudiants", short: "Le cours s’arrête à la sortie.",
-        headline: "Et si apprendre ne s’arrêtait plus à la porte de la classe ?",
-        pain: "Les supports se perdent entre groupes de discussion, les cours à distance sont difficiles à organiser et l’enseignant manque parfois de visibilité sur ce que ses apprenants ont réellement suivi.",
-        response: "KLASSCI Learn, notre espace de cours en ligne en développement, a pour objectif d’aider les établissements à organiser leurs classes en direct, partager les ressources pédagogiques et suivre la progression des étudiants.",
-        moves: ["Prolonger les cours des écoles", "Partager les ressources pédagogiques", "Apprendre, pratiquer et suivre sa progression"],
-        details: ["Prévoir des classes en direct adaptées aux cours des établissements.", "Rendre les ressources pédagogiques disponibles dans le même espace.", "Donner aux enseignants une meilleure visibilité sur la progression."],
-        outcome: "La continuité pédagogique, même hors de la salle de classe.",
-        link: "Découvrir KLASSCI Learn"
+        role: "Direction des études · Coordonnateurs", short: "Des heures de cours manquantes.",
+        headline: "Les heures de cours prévues ont-elles réellement été dispensées ?",
+        pain: "Un volume horaire figure au programme, mais les absences, les reports et les séances incomplètes rendent le suivi difficile. L’écart peut passer inaperçu jusqu'à l'approche des examens.",
+        response: "La charge pédagogique KLASSCI rapproche les heures planifiées et réalisées, par classe et matière. Elle met en évidence le volume restant et les enseignants affectés.",
+        moves: ["Comparer prévu et réalisé", "Identifier les heures restantes", "Retrouver les enseignants concernés"],
+        details: ["Consulter la charge par classe et par période.", "Repérer les matières dont le volume enregistré reste à couvrir.", "Identifier les enseignants affectés pour organiser la suite."],
+        outcome: "Repérer les écarts avant la fin du semestre.",
+        link: "Explorer la gestion académique"
       }
     }
   },
   en: {
     kicker: "One institution, hundreds of decisions every day.",
-    title: "One school. One workspace.",
+    title: "One school. Clear answers.",
     heroVisualLabel:"Everyday work, simplified",
     heroPortraitCaption:"Built for your teams",
-    lead: "Missing payments, duplicate grades, delayed answers. KLASSCI connects your people and information in one place.",
+    lead: "Who has paid? Who changed a grade? Were planned classes delivered? KLASSCI connects your people and information so these questions can be answered.",
     choose: "Which situation feels most familiar?",
     explore: "See how KLASSCI helps",
     situation: "An everyday situation",
@@ -105,8 +105,8 @@ export const homeStory = {
     closeText: "Explore how KLASSCI could fit your team’s workflows. No preliminary qualification questionnaire.",
     scenes: {
       finance: {
-        role: "Leadership · Accounting", short: "A payment you cannot find.",
-        headline: "At the end of the month, do you really know who has paid?",
+        role: "Leadership · Accounting", short: "A student paid. Where is the proof?",
+        headline: "Why should a student who has paid have to prove it again?",
         pain: "Receipts, spreadsheets and mobile-money confirmations do not always tell the same story. Cashiers ask academic staff, a student returns with a receipt and leadership waits for the exact total.",
         response: "KLASSCI connects collections, fees and student records. Find balances, follow due dates and review expected amounts by class.",
         moves: ["Find a payment and its receipt", "Identify balances and outstanding fees", "Review financial status by class"],
@@ -115,34 +115,34 @@ export const homeStory = {
         link: "Explore financial management"
       },
       scolarite: {
-        role: "Academic administration · Teachers", short: "Grades in scattered files.",
-        headline: "Why enter the same student record at every step?",
-        pain: "Applications pile up at intake. At exams, grades arrive through multiple channels. Academic staff reconcile lists and duplicates, while report cards take longer.",
-        response: "KLASSCI brings enrolment, classes, attendance, grades and results together around the student record. Teams use workflows suited to their programme and access rights.",
-        moves: ["Centralise student records and enrolment", "Follow classes, attendance and assessments", "Prepare results and academic documents"],
-        details: ["Start with a shared student record instead of entering information again.", "Review class activity and results according to each role’s access.", "Prepare academic documents from information already recorded."],
-        outcome: "More reliable records, from intake to results.",
+        role: "Academic staff · Teachers · Juries", short: "A jury decision is challenged.",
+        headline: "How do you explain a jury decision to a student?",
+        pain: "A grade alone may not explain a decision. Spreadsheets, jury discussions and published results can make it difficult to reconstruct why a decision was made. What happens if a student challenges a grade?",
+        response: "KLASSCI provides LMD results, jury and minutes workflows and grade appeals. Teachers give an opinion and authorised staff decide.",
+        moves: ["Review results by class", "Find the jury and minutes", "Follow a grade appeal"],
+        details: ["Review results and report cards suited to the programme.", "Follow the composition, quorum and publication status of an LMD jury.", "Students can submit an appeal; authorised staff track its progress."],
+        outcome: "Academic decisions that can be explained and documented.",
         link: "Explore academic management"
       },
       gouvernance: {
-        role: "Leadership · Administration · Families", short: "Three calls for one answer.",
-        headline: "Running a school should not depend on a file sent over WhatsApp.",
-        pain: "Information sits with different people. If a colleague is absent or a parent asks a question, the team must reconstruct the situation from messages, files and calls.",
-        response: "KLASSCI provides role-based workspaces, dashboards and permissions so authorised teams can follow operations and coordinate. Families can access their dedicated pathways.",
-        moves: ["Review shared indicators", "Assign access according to responsibilities", "Track operations and communicate"],
-        details: ["Bring leadership indicators together.", "Define permissions instead of sharing one common login.", "Review operations and information available to each role."],
-        outcome: "Leadership can make decisions using better-shared information.",
+        role: "Leadership · Administration · Teachers", short: "A grade changed. Who changed it?",
+        headline: "Who changed this grade, and when?",
+        pain: "A result changes after an update or recalculation. Without an audit trail, leadership must ask colleagues to understand why. Shared access makes it even harder to trace.",
+        response: "KLASSCI's audit log shows recorded events, people, dates and before-and-after values. Permissions help distribute actions according to staff roles.",
+        moves: ["Trace a modification", "Compare before and after values", "Adjust staff permissions"],
+        details: ["Review the timeline of audited events.", "Examine a result change or recalculation in detail.", "Configure staff authorisations according to available rights."],
+        outcome: "Traceable responsibilities without reconstructing the story.",
         link: "Explore governance and access"
       },
       enseignement: {
-        role: "Institutions · Teachers · Students", short: "Learning ends at the classroom door.",
-        headline: "What if learning continued beyond the classroom door?",
-        pain: "Materials get lost in group chats, remote classes are hard to organise and teachers may struggle to see what their learners have actually completed.",
-        response: "KLASSCI Learn, our online classroom space in development, aims to help schools organise live classes, share learning materials and track student progress.",
-        moves: ["Extend school courses online", "Share course resources", "Learn, practise and track progress"],
-        details: ["Plan online classes suited to school subjects.", "Keep learning resources available in the same space.", "Give teachers clearer visibility into learner progress."],
-        outcome: "Learning continuity, even outside the classroom.",
-        link: "Explore KLASSCI Learn"
+        role: "Academic leadership · Coordinators", short: "Missing teaching hours.",
+        headline: "Were the planned teaching hours actually delivered?",
+        pain: "A programme specifies teaching hours, but absences, rescheduling and incomplete sessions make tracking difficult. Gaps can go unnoticed until exams approach.",
+        response: "KLASSCI compares planned and completed teaching hours by class and subject, highlighting remaining hours and assigned teachers.",
+        moves: ["Compare planned and completed hours", "Identify remaining teaching hours", "Find the assigned teachers"],
+        details: ["Review teaching workload by class and period.", "Identify subjects where recorded hours are still outstanding.", "Find the assigned teachers to plan next steps."],
+        outcome: "Identify gaps before the end of the semester.",
+        link: "Explore academic management"
       }
     }
   }

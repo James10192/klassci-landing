@@ -49,11 +49,23 @@ try {
         assert.doesNotMatch(await picture.getAttribute("src"),/odd-|scenarios%2F.*svg/,"no recycled imagery");
       }else assert.ok(await problem.getByTestId("story-text-"+key).isVisible(),"text-only story until new generated photo arrives");
       assert.equal(await problem.getByTestId("scene-parallax-layer").evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables image parallax");
-      if(key!=="enseignement"){
+      {
         const evidence=solution.locator("img");
         await evidence.scrollIntoViewIfNeeded();
         await evidence.evaluate(img=>img.decode());
         if(await picture.count()) assert.notEqual(await picture.getAttribute("src"),await evidence.getAttribute("src"),"problem and solution remain distinct");
+        const gallery=solution.getByTestId("story-gallery-"+key);
+        const tabs=gallery.getByRole("button");
+        assert.ok(await tabs.count()>=2);
+        for(const tab of await tabs.all()){
+          await tab.click();
+          assert.equal(await tab.getAttribute("aria-pressed"),"true");
+          const img=gallery.locator("img");
+          await img.evaluate(image=>image.decode());
+          assert.ok(await img.evaluate(image=>image.naturalWidth>0));
+          assert.match(await gallery.locator("a").getAttribute("href"),/^\/img\/proofs\/.+\.webp$/);
+        }
+        await tabs.first().click();
       }
       assert.equal(await page.getByTestId("story-tutorial-"+key).count(),0,"no tutorial CTA before a published link");
       await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-"+key+".png",animations:"disabled"});

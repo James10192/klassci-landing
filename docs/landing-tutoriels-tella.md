@@ -30,3 +30,6 @@ Inspiration : référence utilisateur (capture 24/12), typographie et cartes asy
 
 ## Direction visuelle 24/12 23:33
 Référence Cognix fournie par MD : grand bandeau à découpe, visuel humain à droite et cartes de détail asymétriques en-dessous. Conserver exclusivement les couleurs de marque KLASSCI (bleu #0453cb et orange #f58220, dérivés bleu foncé/pâle et neutres). Ne pas reprendre la palette de la référence ; aucune statistique inventée. Chaque problème comporte un bandeau (contexte/photo), une carte preuve produit, trois gestes concrets expliqués et une carte bénéfice/action, tutoriel Tella si publié.
+
+### Lot preuves réelles KLASSCIv2 — 25 décembre
+Quatre situations prioritaires : reçu/recouvrement, décision de jury et réclamation, audit et permissions, charge pédagogique par classe/matière. Galerie d'écrans de l'instance presentation, recadrés et anonymisés avant publication ; les chiffres sont ceux d'un environnement de démonstration, jamais des résultats clients. Le parcours complet de réclamation reste à filmer plus tard : les deux écrans reçus montrent un état vide. KLASSCI Learn reste séparé, présenté uniquement comme espace de cours en ligne en développement. Les captures Collège seront ajoutées après réception, sans confusion avec les fonctionnalités LMD/BTS. Les photos contextuelles générées et les ODD restent à renouveler.
