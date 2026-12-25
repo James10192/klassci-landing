@@ -54,6 +54,15 @@ export function installHomeScrollScenes(root:HTMLElement,gsap:typeof GSAP,deskto
      if(line)gsap.fromTo(line,{scaleX:0},{scaleX:1,ease:"none",transformOrigin:"left center",scrollTrigger:play(outcome,"top 94%","top 57%")});
    }
  }
+ // Story proof from an actual client: background moves independently while
+ // quote sheet and the two factual highlights settle into place.
+ const testimonial=one("[data-testimonial-scroll]");
+ if(testimonial){
+   const photo=one("[data-testimonial-photo]",testimonial),card=one("[data-testimonial-card]",testimonial);
+   if(photo)gsap.fromTo(photo,{scale:1.16,y:desktop?32:0},{scale:1.10,y:desktop?-24:0,ease:"none",scrollTrigger:play(testimonial,"top bottom","bottom top")});
+   if(card)gsap.fromTo(card,{x:desktop?58:0,y:desktop?45:22,scale:.96},{x:0,y:0,scale:1,ease:"none",scrollTrigger:play(testimonial,"top 95%","center 59%")});
+   for(const [i,point] of all("[data-testimonial-point]",testimonial).entries())gsap.fromTo(point,{y:desktop?25+i*16:16},{y:0,ease:"none",scrollTrigger:play(point,"top 96%","top 60%")});
+ }
  // Editions: decorative icon and copy enter in opposition; hover expansion
  // stays with Motion, never GSAP's pinned/layout transform.
  for(const [i,card] of all("[data-edition-scroll]").entries()){

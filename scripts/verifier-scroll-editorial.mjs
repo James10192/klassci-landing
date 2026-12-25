@@ -13,6 +13,7 @@ const cases=[
   [`${s}-preuve`,`[data-story-scroll="${s}"] [data-story-visual]`,null],
   [`${s}-etape`,`[data-story-scroll="${s}"] [data-story-step]`,"[data-step-rule]"],
  ]),
+ ["temoignage","[data-testimonial-scroll]","[data-testimonial-card]"],
  ["editions","[data-edition-scroll]","[data-edition-icon]"],
  ["odd-debut","[data-impact-scroll]","[data-impact-content]"],
  ["odd-fin","[data-impact-scroll]:last-child","[data-impact-content]"],
@@ -54,6 +55,19 @@ try{
    await page.getByTestId("home-scene-finance").click();
    const dialog=page.getByTestId("problem-dossier-dialog");await dialog.waitFor({state:"visible"});
    await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
+   const testimonial=page.getByTestId("esbtp-testimonial-play");
+   assert.equal(await page.getByTestId("esbtp-testimonial-video").count(),0,"no video download before opt-in");
+   await testimonial.click();
+   const testimonialDialog=page.getByTestId("esbtp-testimonial-dialog");
+   await testimonialDialog.waitFor({state:"visible"});
+   const video=page.getByTestId("esbtp-testimonial-video");
+   await video.waitFor({state:"visible"});
+   assert.equal(await video.getAttribute("src"),"/videos/testimonial.mp4");
+   assert.equal(await video.evaluate(el=>el.controls),true);
+   await page.screenshot({path:`audit-scroll/${viewport.width}-temoignage-video.png`});
+   await page.keyboard.press("Escape");await testimonialDialog.waitFor({state:"hidden"});
+   assert.equal(await video.count(),0,"video is removed on close");
+   assert.equal(await testimonial.evaluate(el=>document.activeElement===el),true);
    // A live reduced-motion toggle reverts all editorial transforms and
    // returns the unanimated DOM, without remounting or losing content.
    await page.emulateMedia({reducedMotion:"reduce"});

@@ -615,5 +615,5 @@ html.dark .gradient-text {
 
 /* Static readable editorial scenes if the visitor changes their OS motion preference. */
 @media (prefers-reduced-motion: reduce) {
-  :is([data-folder-sleeve],[data-story-visual],[data-step-rule],[data-step-content],[data-result-rule],[data-edition-icon],[data-edition-copy],[data-edition-orbit],[data-impact-content],[data-impact-badge],[data-tool-arrow],[data-close-orbit],[data-close-rule]) { transform: none !important; opacity: 1 !important; }
+  :is([data-testimonial-photo],[data-testimonial-card],[data-testimonial-point],[data-folder-sleeve],[data-story-visual],[data-step-rule],[data-step-content],[data-result-rule],[data-edition-icon],[data-edition-copy],[data-edition-orbit],[data-impact-content],[data-impact-badge],[data-tool-arrow],[data-close-orbit],[data-close-rule]) { transform: none !important; opacity: 1 !important; }
 }

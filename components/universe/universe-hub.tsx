@@ -21,6 +21,7 @@ import { homeStory, storyKeys, type StoryKey } from "@/lib/marketing/home-story"
 import { track } from "@/lib/analytics/track";
 import { navigationMarketing } from "@/lib/navigation";
 import {LearnShowcase} from "./learn-showcase";
+import {ClientTestimonial} from "./client-testimonial";
 import { WhatsAppContact } from "./whatsapp-contact";
 
 const DOORS = [
@@ -91,6 +92,8 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
       <div id="benefices-kl" className="scroll-mt-20">
         {storyKeys.map(key=><StoryChapter key={key} story={key} locale={locale} demo={demo} onDemo={()=>trackDemo("hub_benefits_demo")}/>)}
       </div>
+
+      <ClientTestimonial locale={locale}/>
 
       <LearnShowcase locale={locale}/>
 
