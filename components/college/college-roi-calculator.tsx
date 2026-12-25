@@ -144,7 +144,7 @@ export function CollegeRoiCalculator({
             <button
               type="button"
               onClick={onRequestQuote}
-              className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-hover sm:w-auto"
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded bg-brand-orange px-5 text-sm font-semibold text-[#101c35] transition-colors hover:bg-brand-orange-hover sm:w-auto"
             >
               {t("cta")}
               <ArrowRight className="h-4 w-4" aria-hidden />

@@ -118,7 +118,7 @@ export function InstitutionJourney({edition,locale}:{edition:Edition;locale:"fr"
 
  useGSAP(()=>{
   if(!root.current||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  gsap.fromTo("[data-journey-reveal]",{y:10,opacity:.5},{y:0,opacity:1,duration:.34,ease:"power2.out",clearProps:"transform,opacity"});
+  gsap.fromTo("[data-journey-reveal]",{y:10},{y:0,duration:.34,ease:"power2.out",clearProps:"transform"});
  },{scope:root,dependencies:[chosen],revertOnUpdate:true});
 
  return <section ref={root} data-testid={`institution-journey-${edition}`} style={styles} className="border-y border-black/10 bg-[color:var(--journey-background)] py-14 text-[color:var(--journey-ink)] md:py-20">
@@ -139,7 +139,7 @@ export function InstitutionJourney({edition,locale}:{edition:Edition;locale:"fr"
      </button>)}
     </div>
     <div data-journey-panel aria-live="polite" aria-atomic="true" className="relative isolate grid min-w-0 gap-6 px-5 pb-7 pt-7 sm:px-8 md:px-12 md:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-8">
-     <span aria-hidden="true" className="pointer-events-none absolute -bottom-[.23em] -left-[.06em] -z-10 font-sans text-[clamp(11rem,27vw,28rem)] font-black leading-none tracking-[-.11em] text-white/[.055]">0{chosen+1}</span>
+     <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-24 -z-10 size-[clamp(19rem,46vw,42rem)] rounded-full border-[clamp(2rem,4.5vw,5rem)] border-white/[.055]"><div className="m-[12%] aspect-square rounded-full border border-white/[.13]"/></div>
      <div data-journey-reveal className="min-w-0">
       <p className="text-xs font-bold uppercase tracking-[.14em] text-[color:var(--journey-light)]">{french?"Étape":"Step"} 0{chosen+1} / 0{t.items.length} · {item[0]}</p>
       <h3 className="mt-4 max-w-[19ch] font-sans text-[clamp(2rem,4vw,3.65rem)] font-semibold leading-[1.07] tracking-[-.04em]" style={{color:"#fff"}}>{item[1]}</h3>

@@ -24,7 +24,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`inline-flex items-center text-[0.72rem] font-mono uppercase tracking-[0.08em] text-text-muted ${className}`}
+      className={`inline-flex items-center text-[0.72rem] font-mono uppercase tracking-[0.08em] text-text-muted dark:text-text-secondary ${className}`}
       aria-label={t("languageSwitcherAria")}
     >
       {routing.locales.map((loc, idx) => (

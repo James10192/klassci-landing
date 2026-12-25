@@ -16,7 +16,7 @@ export function MarketingNav({locale,context=[],location="nav"}:{locale:string;c
  return <SiteNav logo={<Logo className="[&_img]:h-8 sm:[&_img]:h-9"/>} seuilLiens="xl"
    libelles={{ouvrirMenu:t("menuOpen"),fermerMenu:t("menuClose")}} liens={navigationMarketing(lang,context)}
    action={({fermerMenu,contexte})=>{
-    const css=contexte==="barre"?"inline-flex min-h-11 items-center whitespace-nowrap rounded border border-accent bg-accent px-2.5 text-xs font-semibold text-white hover:bg-accent-hover sm:text-sm":"min-h-11 font-serif text-[1.65rem] font-light text-accent";
+    const css=contexte==="barre"?"inline-flex min-h-11 items-center whitespace-nowrap rounded border border-accent bg-accent px-2.5 text-xs font-semibold text-white dark:text-[#101c35] hover:bg-accent-hover sm:text-sm":"min-h-11 font-serif text-[1.65rem] font-light text-accent";
     return current?<a href="#prendre-rendez-vous" data-testid="nav-diagnostic" onClick={()=>onClick(fermerMenu)} className={css}>{label}</a>:<Link href="/demonstration" data-testid="nav-diagnostic" onClick={()=>onClick(fermerMenu)} className={css}>{label}</Link>;
    }}/>
 }

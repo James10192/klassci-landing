@@ -130,7 +130,7 @@ export function CollegeLanding() {
                 href="#tarifs"
                 className="offer-spotlight mb-4 inline-flex w-full max-w-full flex-col rounded-xl border border-brand-orange/35 bg-[linear-gradient(110deg,#eaf3ff_0%,#fff7ed_60%,#f5f8ff_100%)] bg-blend-multiply px-3 py-2 text-left shadow-sm md:max-w-[42rem] md:p-3"
               >
-                <span className="offer-pill inline-flex items-center gap-2 rounded-full border border-brand-orange/50 bg-brand-orange px-2.5 py-1 text-[0.65rem] font-semibold text-white uppercase tracking-[0.08em]">
+                <span className="offer-pill inline-flex items-center gap-2 rounded-full border border-brand-orange/50 bg-brand-orange px-2.5 py-1 text-[0.65rem] font-semibold text-[#101c35] uppercase tracking-[0.08em]">
                   {locale === "en" ? "Now live" : "Disponible maintenant"}
                 </span>
                 <span aria-live="polite" className="mt-2 block font-serif text-[1.02rem] font-light leading-tight text-[#0f3f8c] md:text-[1.2rem]">
@@ -154,7 +154,7 @@ export function CollegeLanding() {
                 <button
                   type="button"
                   onClick={() => openQuote(null, 600)}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-[#f58220] px-5 text-sm font-semibold text-white shadow-[0_16px_38px_rgba(245,130,32,0.28)] hover:bg-[#e87512]"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-[#f58220] px-5 text-sm font-semibold text-[#101c35] shadow-[0_16px_38px_rgba(245,130,32,0.28)] hover:bg-[#e87512]"
                 >
                   {t("hero.primaryCta")}
                   <ArrowRight className="h-4 w-4" aria-hidden />

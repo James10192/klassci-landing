@@ -203,7 +203,7 @@ export function CollegeQuoteDialog({ open, plan, studentCount, onClose }: Colleg
                       type="submit"
                       disabled={status === "submitting"}
                       aria-describedby={status === "error" ? errorId : undefined}
-                      className="order-1 inline-flex min-h-11 items-center justify-center gap-2 rounded bg-brand-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-orange-hover disabled:cursor-not-allowed disabled:opacity-60 sm:order-2"
+                      className="order-1 inline-flex min-h-11 items-center justify-center gap-2 rounded bg-brand-orange px-5 text-sm font-semibold text-[#101c35] transition-colors hover:bg-brand-orange-hover disabled:cursor-not-allowed disabled:opacity-60 sm:order-2"
                     >
                       {status === "submitting" ? t("submitting") : t("submit")}
                       {status !== "submitting" && <Send className="h-4 w-4" aria-hidden />}

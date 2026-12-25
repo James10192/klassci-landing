@@ -72,6 +72,8 @@ const PAGES = [
   ['/en/lms','LMS EN'],
   ['/fr/nanan','Nanan FR'],
   ['/en/nanan','Nanan EN'],
+  ['/fr/nanan','Nanan FR sombre','dark'],
+  ['/en/nanan','Nanan EN dark','dark'],
   ['/fr/universite','Université FR'],
   ['/en/universite','University EN'],
   ['/fr/college','Collège FR'],
@@ -153,8 +155,8 @@ console.log('  ----------------------------------------');
 let total = 0;
 const enAttente = new Set();
 
-for (const [chemin, libelle] of PAGES) {
-  const page = await nav.newPage({ viewport: { width: 1280, height: 900 } });
+for (const [chemin, libelle, colorScheme = "light"] of PAGES) {
+  const page = await nav.newPage({ viewport: { width: 1280, height: 900 }, colorScheme });
 
   try {
     await page.goto(SITE + chemin, { waitUntil: 'domcontentloaded', timeout: 45000 });
