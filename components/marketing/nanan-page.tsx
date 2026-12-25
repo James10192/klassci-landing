@@ -146,14 +146,19 @@ const copy = {
   },
 } as const;
 
-function NananMark({ className = "size-9" }: { className?: string }) {
+/** Exact header/empty-state mark from KLASSCIv2:
+ * resources/views/components/chatbot/assistant.blade.php and .ast-mark/.ast-nanan
+ * in public/css/assistant.css. The sparkle is the separate launcher icon.
+ */
+function NananMark({ className = "size-[34px] rounded-[11px]" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 32 32" className={className} fill="none">
-      <rect x="3" y="4" width="26" height="24" rx="11" fill="currentColor" />
-      <circle cx="12" cy="15" r="2" fill="white" />
-      <circle cx="20" cy="15" r="2" fill="white" />
-      <path d="M12 20c2.5 2 5.5 2 8 0" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
-    </svg>
+    <span aria-hidden="true" className={`inline-grid shrink-0 place-items-center bg-[linear-gradient(135deg,#033a8e,#0453cb_55%,#3b7ddb)] text-white ${className}`}>
+      <svg viewBox="0 0 24 24" className="h-[59%] w-[59%]" fill="none">
+        <rect x="2.5" y="3" width="19" height="18" rx="8" fill="currentColor"/>
+        <g><circle cx="9" cy="11" r="1.6" fill="#0453cb"/><circle cx="15" cy="11" r="1.6" fill="#0453cb"/></g>
+        <path d="M9.2 15.2c1.6 1.3 4 1.3 5.6 0" stroke="#0453cb" strokeWidth="1.4" strokeLinecap="round"/>
+      </svg>
+    </span>
   );
 }
 
@@ -181,7 +186,7 @@ export function NananPage({ locale }: { locale: Locale }) {
   }, { scope: panel, dependencies: [role], revertOnUpdate: true });
 
   const cta = (
-    <Link href={`/${locale}/demonstration`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0453cb] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0345ad] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0453cb]">
+    <Link href={`/${locale}/demonstration`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0453cb] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0345ad] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0453cb] dark:focus-visible:outline-accent">
       {t.cta}<ArrowRight aria-hidden className="size-4 shrink-0" />
     </Link>
   );
@@ -189,112 +194,112 @@ export function NananPage({ locale }: { locale: Locale }) {
   return (
     <>
       <MarketingNav locale={locale}/>
-      <main className="overflow-hidden bg-[#f7f9fc] pt-20 text-[#101c35]" data-testid="nanan-page">
-        <section className="relative isolate overflow-hidden border-b border-[#d7e3f5] py-12 md:py-20 lg:py-24">
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_0%,#dbeaff_0%,transparent_58%)]" />
+      <main className="overflow-hidden bg-[#f7f9fc] dark:bg-bg pt-20 text-[#101c35] dark:text-text" data-testid="nanan-page">
+        <section className="relative isolate overflow-hidden border-b border-[#d7e3f5] dark:border-border py-12 md:py-20 lg:py-24">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_0%,#dbeaff_0%,transparent_58%)] dark:bg-[radial-gradient(ellipse_at_80%_0%,#203650_0%,transparent_58%)]" />
           <div aria-hidden className="pointer-events-none absolute right-[-8rem] top-[-8rem] -z-10 size-96 rounded-full border border-[#0453cb]/10 sm:size-[42rem]" />
           <div className="container grid min-w-0 gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-center lg:gap-12">
             <div className="min-w-0">
-              <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#bad4ff] bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold">
-                <span className="grid size-9 place-items-center rounded-full bg-[#e5efff] text-[#0453cb]"><NananMark className="size-6"/></span>
-                <span>Nanan <span className="text-[#526681]">· {t.eyebrow}</span></span>
+              <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#bad4ff] dark:border-border-strong bg-white dark:bg-bg-card py-1.5 pl-1.5 pr-4 text-sm font-semibold">
+                <NananMark/>
+                <span>Nanan <span className="text-[#526681] dark:text-text-secondary">· {t.eyebrow}</span></span>
               </div>
               <h1 className="max-w-[16ch] font-sans text-[clamp(2.6rem,5.6vw,5.6rem)] font-semibold leading-[.99] tracking-[-0.055em] [overflow-wrap:anywhere]">
-                {t.title}<br/><span className="text-[#0453cb]">{t.accent}</span>
+                {t.title}<br/><span className="text-[#0453cb] dark:text-accent-hover">{t.accent}</span>
               </h1>
-              <p className="mt-7 max-w-[43ch] text-base leading-relaxed text-[#3a506b] md:text-lg">{t.intro}</p>
+              <p className="mt-7 max-w-[43ch] text-base leading-relaxed text-[#3a506b] dark:text-text-secondary md:text-lg">{t.intro}</p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 {cta}
-                <a href="#nanan-workflow" className="inline-flex min-h-12 items-center gap-2 px-3 text-sm font-semibold text-[#0453cb] hover:underline">{t.explore}<ArrowDown aria-hidden className="size-4"/></a>
+                <a href="#nanan-workflow" className="inline-flex min-h-12 items-center gap-2 px-3 text-sm font-semibold text-[#0453cb] dark:text-accent-hover hover:underline">{t.explore}<ArrowDown aria-hidden className="size-4"/></a>
               </div>
-              <div className="mt-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#59718d]">
-                <span className="size-2 rounded-full bg-[#f58220]"/>{t.school}
+              <div className="mt-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#59718d] dark:text-text-secondary">
+                <span className="size-2 rounded-full bg-[#f58220] dark:bg-brand-orange"/>{t.school}
               </div>
             </div>
 
-            <div className="relative min-w-0 rounded-[1.8rem] bg-[#08264b] p-3 shadow-[0_26px_70px_rgba(7,47,102,.19)] sm:p-5">
+            <div className="relative min-w-0 rounded-[1.8rem] bg-[#08264b] dark:bg-[#132a47] p-3 shadow-[0_26px_70px_rgba(7,47,102,.19)] sm:p-5">
               <div aria-hidden className="absolute inset-0 rounded-[1.8rem] border border-white/10 bg-[radial-gradient(circle_at_90%_10%,#125eb259,transparent_40%)]" />
-              <div className="relative rounded-2xl bg-white p-4 sm:p-5">
+              <div className="relative rounded-2xl bg-white dark:bg-bg-card p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#0453cb] text-[#0453cb]"><span className="rounded-xl bg-white p-1"><NananMark className="size-6"/></span></span>
-                    <div><p className="font-semibold leading-tight">Nanan</p><p className="text-xs text-[#59718d]">{t.account}</p></div>
+                    <NananMark/>
+                    <div><p className="font-semibold leading-tight">Nanan</p><p className="text-xs text-[#59718d] dark:text-text-secondary">{t.account}</p></div>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#dbe4ee] px-2.5 py-1.5 text-[11px] font-medium text-[#526681]"><span className="size-1.5 rounded-full bg-[#f58220]"/>{t.conversation}</span>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#dbe4ee] dark:border-border px-2.5 py-1.5 text-[11px] font-medium text-[#526681] dark:text-text-secondary"><span className="size-1.5 rounded-full bg-[#f58220] dark:bg-brand-orange"/>{t.conversation}</span>
                 </div>
-                <p className="mt-5 text-[11px] font-bold uppercase tracking-widest text-[#526681]">{t.examples}</p>
+                <p className="mt-5 text-[11px] font-bold uppercase tracking-widest text-[#526681] dark:text-text-secondary">{t.examples}</p>
                 <div role="group" aria-label={t.examples} className="mt-2 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
                   {roles.map(({key, Icon}) => (
-                    <button data-testid={`nanan-role-${key}`} key={key} type="button" aria-pressed={role===key} onClick={()=>setRole(key)} className={`inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-xs font-semibold leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0453cb] ${role===key?"border-[#0453cb] bg-[#eaf2ff] text-[#0453cb]":"border-[#e0e7f0] text-[#455a74] hover:bg-[#f3f7fc]"}`}>
+                    <button data-testid={`nanan-role-${key}`} key={key} type="button" aria-pressed={role===key} onClick={()=>setRole(key)} className={`inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-xs font-semibold leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0453cb] dark:focus-visible:outline-accent ${role===key?"border-[#0453cb] dark:border-accent bg-[#eaf2ff] dark:bg-[#202f45] text-[#0453cb] dark:text-accent-hover":"border-[#e0e7f0] dark:border-border text-[#455a74] dark:text-text-secondary hover:bg-[#f3f7fc] dark:hover:bg-bg-alt"}`}>
                       <Icon aria-hidden className="size-4 shrink-0"/><span className="min-w-0 break-words">{t.scenarios[key].label}</span>
                     </button>
                   ))}
                 </div>
-                <div ref={panel} aria-live="polite" data-testid="nanan-role-response" className="mt-4 min-w-0 space-y-3 rounded-xl bg-[#f4f7fb] p-3 sm:p-4">
+                <div ref={panel} aria-live="polite" data-testid="nanan-role-response" className="mt-4 min-w-0 space-y-3 rounded-xl bg-[#f4f7fb] dark:bg-bg-alt p-3 sm:p-4">
                   <p data-nanan-reply className="ml-auto max-w-[91%] rounded-2xl rounded-br-sm bg-[#0453cb] px-4 py-3 text-sm font-medium leading-relaxed text-white">{scenario.prompt}</p>
-                  <div data-nanan-reply className="rounded-xl border border-[#dce6f1] bg-white p-3">
-                    <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-[#59718d]">{t.steps}</p>
-                    <ol className="space-y-2">{scenario.steps.map(step=><li className="flex items-center gap-2 text-xs font-medium text-[#3a506b]" key={step}><span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#dff1e8] text-[#116149]"><Check aria-hidden className="size-3"/></span>{step}</li>)}</ol>
+                  <div data-nanan-reply className="rounded-xl border border-[#dce6f1] dark:border-border bg-white dark:bg-bg-card p-3">
+                    <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-[#59718d] dark:text-text-secondary">{t.steps}</p>
+                    <ol className="space-y-2">{scenario.steps.map(step=><li className="flex items-center gap-2 text-xs font-medium text-[#3a506b] dark:text-text-secondary" key={step}><span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#dff1e8] dark:bg-[#173b30] text-[#116149] dark:text-[#a4edcc]"><Check aria-hidden className="size-3"/></span>{step}</li>)}</ol>
                   </div>
-                  <div data-nanan-reply className="rounded-xl border border-[#dce6f1] bg-white p-3">
-                    <p className="flex items-center gap-2 text-xs font-semibold text-[#0453cb]"><NananMark className="size-6"/>{t.from} <span className="font-normal text-[#526681]">· {t.reply}</span></p>
-                    <p className="mt-2 text-sm leading-relaxed text-[#263d5e]">{scenario.result}</p>
-                    <div className="mt-3 grid grid-cols-2 gap-2">{scenario.stats.map(stat=><div key={stat.label} className="min-w-0 rounded-lg border border-[#dce6f1] bg-[#f8fbff] p-2.5"><p className="text-[11px] leading-snug text-[#526681]">{stat.label}</p><p className="mt-1 text-xl font-semibold tabular-nums text-[#0453cb]">{stat.value}</p></div>)}</div>
-                    <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-[#526681]"><ChevronRight aria-hidden className="mt-0.5 size-3 shrink-0 text-[#f58220]"/><span><strong>{t.next} :</strong> {scenario.next}</span></p>
+                  <div data-nanan-reply className="rounded-xl border border-[#dce6f1] dark:border-border bg-white dark:bg-bg-card p-3">
+                    <p className="flex items-center gap-2 text-xs font-semibold text-[#0453cb] dark:text-accent-hover"><NananMark className="size-7 rounded-[9px]"/>{t.from} <span className="font-normal text-[#526681] dark:text-text-secondary">· {t.reply}</span></p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#263d5e] dark:text-text">{scenario.result}</p>
+                    <div className="mt-3 grid grid-cols-2 gap-2">{scenario.stats.map(stat=><div key={stat.label} className="min-w-0 rounded-lg border border-[#dce6f1] dark:border-border bg-[#f8fbff] dark:bg-bg-alt p-2.5"><p className="text-[11px] leading-snug text-[#526681] dark:text-text-secondary">{stat.label}</p><p className="mt-1 text-xl font-semibold tabular-nums text-[#0453cb] dark:text-accent-hover">{stat.value}</p></div>)}</div>
+                    <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-[#526681] dark:text-text-secondary"><ChevronRight aria-hidden className="mt-0.5 size-3 shrink-0 text-[#f58220] dark:text-brand-orange"/><span><strong>{t.next} :</strong> {scenario.next}</span></p>
                   </div>
                 </div>
-                <p className="mt-3 text-[11px] leading-relaxed text-[#526681]">{t.exampleNote}</p>
-                <button type="button" ref={screenshotButton} data-testid="nanan-proof-open" onClick={()=>{setProofOpen(true); dialog.current?.showModal();}} className="mt-2 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[#0453cb] hover:underline"><Eye aria-hidden className="size-4"/>{t.screenshot}</button>
+                <p className="mt-3 text-[11px] leading-relaxed text-[#526681] dark:text-text-secondary">{t.exampleNote}</p>
+                <button type="button" ref={screenshotButton} data-testid="nanan-proof-open" onClick={()=>{setProofOpen(true); dialog.current?.showModal();}} className="mt-2 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[#0453cb] dark:text-accent-hover hover:underline"><Eye aria-hidden className="size-4"/>{t.screenshot}</button>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="nanan-workflow" className="bg-white py-16 md:py-24 scroll-mt-24">
+        <section id="nanan-workflow" className="bg-white dark:bg-bg py-16 md:py-24 scroll-mt-24">
           <div className="container">
             <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:items-end">
-              <div><p className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-[#0453cb]">01 · Nanan</p><h2 data-gsap-title className="max-w-[15ch] font-sans text-[clamp(2.2rem,4.6vw,4.2rem)] font-semibold leading-none tracking-[-.045em]">{t.workflowTitle}</h2></div>
-              <p className="max-w-xl text-base leading-relaxed text-[#3a506b] md:text-lg">{t.workflowIntro}</p>
+              <div><p className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-[#0453cb] dark:text-accent-hover">01 · Nanan</p><h2 data-gsap-title className="max-w-[15ch] font-sans text-[clamp(2.2rem,4.6vw,4.2rem)] font-semibold leading-none tracking-[-.045em]">{t.workflowTitle}</h2></div>
+              <p className="max-w-xl text-base leading-relaxed text-[#3a506b] dark:text-text-secondary md:text-lg">{t.workflowIntro}</p>
             </div>
-            <div aria-hidden className="mt-10 h-1 overflow-hidden rounded-full bg-[#dce8f8]"><div data-gsap-line className="h-full w-full origin-left bg-gradient-to-r from-[#0453cb] via-[#0453cb] to-[#f58220]"/></div>
+            <div aria-hidden className="mt-10 h-1 overflow-hidden rounded-full bg-[#dce8f8] dark:bg-bg-alt"><div data-gsap-line className="h-full w-full origin-left bg-gradient-to-r from-[#0453cb] via-[#0453cb] to-[#f58220]"/></div>
             <div className="mt-5 grid gap-3 md:grid-cols-3">
-              {t.workflow.map((item,i)=>{const Icon=workflowIcons[i];return <article data-gsap-reveal data-gsap-delay={i*.07} key={item.title} className="rounded-2xl border border-[#dce6f1] bg-[#f3f7fc] p-6"><div className="flex items-center justify-between"><span className="grid size-11 place-items-center rounded-xl bg-white text-[#0453cb]"><Icon aria-hidden className="size-5"/></span><span className="font-mono text-xs font-semibold text-[#0453cb]">0{i+1}</span></div><h3 className="mt-5 text-xl font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-[#3a506b]">{item.text}</p></article>;})}
+              {t.workflow.map((item,i)=>{const Icon=workflowIcons[i];return <article data-gsap-reveal data-gsap-delay={i*.07} key={item.title} className="rounded-2xl border border-[#dce6f1] dark:border-border bg-[#f3f7fc] dark:bg-bg-alt p-6"><div className="flex items-center justify-between"><span className="grid size-11 place-items-center rounded-xl bg-white dark:bg-bg-card text-[#0453cb] dark:text-accent-hover"><Icon aria-hidden className="size-5"/></span><span className="font-mono text-xs font-semibold text-[#0453cb] dark:text-accent-hover">0{i+1}</span></div><h3 className="mt-5 text-xl font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-[#3a506b] dark:text-text-secondary">{item.text}</p></article>;})}
             </div>
-            <div data-gsap-stage className="relative mt-12 grid min-w-0 overflow-hidden rounded-[1.8rem] bg-[#0b3265] p-6 text-white md:p-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-10">
+            <div data-gsap-stage className="relative mt-12 grid min-w-0 overflow-hidden rounded-[1.8rem] bg-[#0b3265] dark:bg-[#132a47] p-6 text-white md:p-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-10">
               <div className="min-w-0"><p className="mb-3 text-xs font-bold uppercase tracking-widest text-[#f6b67c]">KLASSCI · Nanan</p><h3 className="font-sans text-3xl font-semibold leading-tight text-white md:text-4xl">{t.proposal}</h3><p className="mt-4 text-sm text-[#d1e4ff]">{t.proposalLabel}</p><p className="mt-2 text-xl font-medium text-white" style={{color:"#fff"}}>{t.proposalPrompt}</p></div>
-              <div className="mt-6 min-w-0 rounded-2xl border border-white/15 bg-white p-4 text-[#101c35] shadow-xl sm:p-5 lg:mt-0">
-                <div className="flex min-w-0 items-center justify-between gap-2"><span className="flex items-center gap-1.5 text-xs font-bold text-[#0453cb]"><ClipboardCheck aria-hidden className="size-4 shrink-0"/>{locale==="fr"?"Aperçu":"Preview"}</span><span className="text-[10px] font-medium text-[#526681]">{t.proposalNote}</span></div>
-                <div className="mt-3 divide-y divide-[#e0e7f1] rounded-lg border border-[#dce6f1]">
-                  {t.proposalRows.map((row,i)=><div key={row} className="flex min-w-0 flex-wrap items-center justify-between gap-2 px-3 py-3"><span className="text-sm text-[#3a506b]">{row}</span><span className={`rounded-full px-2 py-1 text-[11px] font-semibold ${i?"bg-[#ffedd9] text-[#854a11]":"bg-[#e0f2e9] text-[#176147]"}`}>{t.proposalStatus[i]}</span></div>)}
+              <div className="mt-6 min-w-0 rounded-2xl border border-white/15 bg-white dark:bg-bg-card p-4 text-[#101c35] dark:text-text shadow-xl sm:p-5 lg:mt-0">
+                <div className="flex min-w-0 items-center justify-between gap-2"><span className="flex items-center gap-1.5 text-xs font-bold text-[#0453cb] dark:text-accent-hover"><ClipboardCheck aria-hidden className="size-4 shrink-0"/>{locale==="fr"?"Aperçu":"Preview"}</span><span className="text-[10px] font-medium text-[#526681] dark:text-text-secondary">{t.proposalNote}</span></div>
+                <div className="mt-3 divide-y divide-[#e0e7f1] dark:divide-border rounded-lg border border-[#dce6f1] dark:border-border">
+                  {t.proposalRows.map((row,i)=><div key={row} className="flex min-w-0 flex-wrap items-center justify-between gap-2 px-3 py-3"><span className="text-sm text-[#3a506b] dark:text-text-secondary">{row}</span><span className={`rounded-full px-2 py-1 text-[11px] font-semibold ${i?"bg-[#ffedd9] dark:bg-[#3d2b17] text-[#854a11] dark:text-[#ffca83]":"bg-[#e0f2e9] dark:bg-[#173b30] text-[#176147] dark:text-[#a4edcc]"}`}>{t.proposalStatus[i]}</span></div>)}
                 </div>
                 <div className="mt-4" aria-live="polite">
-                  {approval==="ready"?<button type="button" data-testid="nanan-approval-preview" onClick={()=>setApproval("pending")} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0453cb] px-3 py-2.5 text-sm font-semibold text-white hover:bg-[#0345ad]">{t.previewButton}<ArrowRight aria-hidden className="size-4"/></button>:approval==="pending"?<div className="grid grid-cols-2 gap-2"><button data-testid="nanan-approval-approve" type="button" onClick={()=>setApproval("accepted")} className="min-h-11 rounded-lg bg-[#0453cb] px-3 py-2.5 text-sm font-semibold text-white">{t.approve}</button><button data-testid="nanan-approval-decline" type="button" onClick={()=>setApproval("declined")} className="min-h-11 rounded-lg border border-[#dce6f1] px-3 py-2.5 text-sm font-semibold text-[#3a506b]">{t.refuse}</button></div>:<div className="rounded-lg bg-[#edf5ff] p-3"><p className="text-sm font-medium text-[#0453cb]">{approval==="accepted"?t.accepted:t.declined}</p><button type="button" onClick={()=>setApproval("ready")} className="mt-2 inline-flex min-h-11 items-center text-xs font-semibold text-[#0453cb] underline">{t.previewAgain}</button></div>}
+                  {approval==="ready"?<button type="button" data-testid="nanan-approval-preview" onClick={()=>setApproval("pending")} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0453cb] px-3 py-2.5 text-sm font-semibold text-white hover:bg-[#0345ad]">{t.previewButton}<ArrowRight aria-hidden className="size-4"/></button>:approval==="pending"?<div className="grid grid-cols-2 gap-2"><button data-testid="nanan-approval-approve" type="button" onClick={()=>setApproval("accepted")} className="min-h-11 rounded-lg bg-[#0453cb] px-3 py-2.5 text-sm font-semibold text-white">{t.approve}</button><button data-testid="nanan-approval-decline" type="button" onClick={()=>setApproval("declined")} className="min-h-11 rounded-lg border border-[#dce6f1] dark:border-border px-3 py-2.5 text-sm font-semibold text-[#3a506b] dark:text-text-secondary">{t.refuse}</button></div>:<div className="rounded-lg bg-[#edf5ff] dark:bg-[#202f45] p-3"><p className="text-sm font-medium text-[#0453cb] dark:text-accent-hover">{approval==="accepted"?t.accepted:t.declined}</p><button type="button" onClick={()=>setApproval("ready")} className="mt-2 inline-flex min-h-11 items-center text-xs font-semibold text-[#0453cb] dark:text-accent-hover underline">{t.previewAgain}</button></div>}
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="border-y border-[#dbe5f3] bg-[#eaf2ff] py-16 md:py-24">
+        <section className="border-y border-[#dbe5f3] dark:border-border bg-[#eaf2ff] dark:bg-[#202f45] py-16 md:py-24">
           <div className="container grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] lg:items-center lg:gap-14">
-            <div className="min-w-0"><p className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-[#0453cb]">02 · KLASSCI Care</p><h2 data-gsap-title className="max-w-[17ch] font-sans text-[clamp(2.2rem,4.6vw,4.2rem)] font-semibold leading-[1.02] tracking-[-.045em]">{t.careTitle}</h2><p className="mt-5 max-w-xl text-base leading-relaxed text-[#3a506b] md:text-lg">{t.careBody}</p></div>
-            <div data-gsap-stage className="min-w-0 rounded-[1.8rem] border border-[#d2e2f9] bg-white p-5 shadow-[0_22px_55px_rgba(7,47,102,.08)] sm:p-7">
-              <div data-gsap-scrub="scale" className="min-w-0"><span className="grid size-14 place-items-center rounded-2xl bg-[#eaf2ff] text-[#0453cb]"><NananMark className="size-10"/></span><div className="mt-6 space-y-3">{t.careCard.map((step,i)=>{const Icon=careIcons[i];return <div className="flex min-w-0 items-center gap-3 rounded-xl border border-[#dce6f1] bg-[#f8fbff] p-3.5" key={step}><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#0453cb] text-white"><Icon aria-hidden className="size-4"/></span><span className="min-w-0 flex-1 text-sm font-semibold text-[#263d5e]">{step}</span><ChevronRight className="size-4 shrink-0 text-[#f58220]" aria-hidden/></div>})}</div></div>
+            <div className="min-w-0"><p className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-[#0453cb] dark:text-accent-hover">02 · KLASSCI Care</p><h2 data-gsap-title className="max-w-[17ch] font-sans text-[clamp(2.2rem,4.6vw,4.2rem)] font-semibold leading-[1.02] tracking-[-.045em]">{t.careTitle}</h2><p className="mt-5 max-w-xl text-base leading-relaxed text-[#3a506b] dark:text-text-secondary md:text-lg">{t.careBody}</p></div>
+            <div data-gsap-stage className="min-w-0 rounded-[1.8rem] border border-[#d2e2f9] dark:border-border bg-white dark:bg-bg-card p-5 shadow-[0_22px_55px_rgba(7,47,102,.08)] sm:p-7">
+              <div data-gsap-scrub="scale" className="min-w-0"><NananMark className="size-12 rounded-[15px] shadow-[0_10px_28px_rgba(4,83,203,.22)]"/><div className="mt-6 space-y-3">{t.careCard.map((step,i)=>{const Icon=careIcons[i];return <div className="flex min-w-0 items-center gap-3 rounded-xl border border-[#dce6f1] dark:border-border bg-[#f8fbff] dark:bg-bg-alt p-3.5" key={step}><span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#0453cb] text-white"><Icon aria-hidden className="size-4"/></span><span className="min-w-0 flex-1 text-sm font-semibold text-[#263d5e] dark:text-text">{step}</span><ChevronRight className="size-4 shrink-0 text-[#f58220] dark:text-brand-orange" aria-hidden/></div>})}</div></div>
             </div>
           </div>
         </section>
 
-        <section className="bg-white py-16 md:py-24">
+        <section className="bg-white dark:bg-bg py-16 md:py-24">
           <div className="container">
-            <div className="mb-9 max-w-3xl"><p className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-[#0453cb]">03 · {locale==="fr"?"Confiance":"Trust"}</p><h2 data-gsap-title className="font-sans text-[clamp(2.2rem,4.6vw,4.2rem)] font-semibold leading-tight tracking-[-.045em]">{t.securityTitle}</h2><p className="mt-4 max-w-2xl text-base leading-relaxed text-[#3a506b] md:text-lg">{t.securityBody}</p></div>
-            <div className="grid gap-4 md:grid-cols-3">{t.safeguards.map((item,i)=>{const Icon=safeIcons[i];return <article data-gsap-reveal data-gsap-delay={i*.06} className="rounded-2xl border border-[#dce6f1] bg-[#f9fbfe] p-5" key={item.title}><span className="grid size-11 place-items-center rounded-xl bg-[#eaf2ff] text-[#0453cb]"><Icon aria-hidden className="size-5"/></span><h3 className="mt-4 text-lg font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-[#3a506b]">{item.text}</p></article>})}</div>
-            <div className="mt-6 grid gap-4 rounded-xl border border-[#dce6f1] p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center"><div><h3 className="text-sm font-semibold text-[#0453cb]">{t.transparent}</h3><p className="mt-2 max-w-4xl text-sm leading-relaxed text-[#526681]">{t.note}</p></div><div className="grid gap-1"><Link href={`/${locale}/docs/changelog`} className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[#0453cb] hover:underline"><BookOpen className="size-4 shrink-0" aria-hidden/>{t.docs}</Link><Link href={`/${locale}/securite`} className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[#0453cb] hover:underline"><ArrowRight className="size-4 shrink-0" aria-hidden/>{t.securityLink}</Link></div></div>
+            <div className="mb-9 max-w-3xl"><p className="mb-3 text-xs font-bold uppercase tracking-[.14em] text-[#0453cb] dark:text-accent-hover">03 · {locale==="fr"?"Confiance":"Trust"}</p><h2 data-gsap-title className="font-sans text-[clamp(2.2rem,4.6vw,4.2rem)] font-semibold leading-tight tracking-[-.045em]">{t.securityTitle}</h2><p className="mt-4 max-w-2xl text-base leading-relaxed text-[#3a506b] dark:text-text-secondary md:text-lg">{t.securityBody}</p></div>
+            <div className="grid gap-4 md:grid-cols-3">{t.safeguards.map((item,i)=>{const Icon=safeIcons[i];return <article data-gsap-reveal data-gsap-delay={i*.06} className="rounded-2xl border border-[#dce6f1] dark:border-border bg-[#f9fbfe] dark:bg-bg-alt p-5" key={item.title}><span className="grid size-11 place-items-center rounded-xl bg-[#eaf2ff] dark:bg-[#202f45] text-[#0453cb] dark:text-accent-hover"><Icon aria-hidden className="size-5"/></span><h3 className="mt-4 text-lg font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-[#3a506b] dark:text-text-secondary">{item.text}</p></article>})}</div>
+            <div className="mt-6 grid gap-4 rounded-xl border border-[#dce6f1] dark:border-border p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center"><div><h3 className="text-sm font-semibold text-[#0453cb] dark:text-accent-hover">{t.transparent}</h3><p className="mt-2 max-w-4xl text-sm leading-relaxed text-[#526681] dark:text-text-secondary">{t.note}</p></div><div className="grid gap-1"><Link href={`/${locale}/docs/changelog`} className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[#0453cb] dark:text-accent-hover hover:underline"><BookOpen className="size-4 shrink-0" aria-hidden/>{t.docs}</Link><Link href={`/${locale}/securite`} className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[#0453cb] dark:text-accent-hover hover:underline"><ArrowRight className="size-4 shrink-0" aria-hidden/>{t.securityLink}</Link></div></div>
           </div>
         </section>
 
-        <dialog ref={dialog} data-testid="nanan-proof-dialog" onClose={()=>{setProofOpen(false); screenshotButton.current?.focus();}} onClick={e=>{if(e.target===dialog.current)dialog.current?.close();}} aria-label={t.screenshotTitle} className="max-h-[90vh] w-[min(94vw,36rem)] overflow-y-auto rounded-2xl border border-[#dce6f1] bg-white p-0 text-[#101c35] shadow-2xl backdrop:bg-[#071d3b]/70">
-          <div className="flex items-center justify-between gap-3 border-b border-[#dce6f1] p-4"><p className="font-semibold">{t.screenshotTitle}</p><button aria-label={t.close} type="button" onClick={()=>dialog.current?.close()} className="grid size-11 shrink-0 place-items-center rounded-full border border-[#dce6f1] text-[#0453cb] hover:bg-[#eaf2ff]"><X aria-hidden className="size-5"/></button></div>
-          <div className="flex flex-col items-center gap-3 bg-[#f4f7fb] p-4">{proofOpen&&<Image src="/img/changelog/2026-09/assistant-bureau-apres.webp" alt={t.screenshotTitle} width={480} height={900} unoptimized className="max-h-[65vh] w-auto max-w-full rounded-lg object-contain"/>}<p className="text-center text-xs text-[#526681]">{t.screenshotNote}</p></div>
+        <dialog ref={dialog} data-testid="nanan-proof-dialog" onClose={()=>{setProofOpen(false); screenshotButton.current?.focus();}} onClick={e=>{if(e.target===dialog.current)dialog.current?.close();}} aria-label={t.screenshotTitle} className="max-h-[90vh] w-[min(94vw,36rem)] overflow-y-auto rounded-2xl border border-[#dce6f1] dark:border-border bg-white dark:bg-bg-card p-0 text-[#101c35] dark:text-text shadow-2xl backdrop:bg-[#071d3b]/70">
+          <div className="flex items-center justify-between gap-3 border-b border-[#dce6f1] dark:border-border p-4"><p className="font-semibold">{t.screenshotTitle}</p><button aria-label={t.close} type="button" onClick={()=>dialog.current?.close()} className="grid size-11 shrink-0 place-items-center rounded-full border border-[#dce6f1] dark:border-border text-[#0453cb] dark:text-accent-hover hover:bg-[#eaf2ff] dark:hover:bg-[#202f45]"><X aria-hidden className="size-5"/></button></div>
+          <div className="flex flex-col items-center gap-3 bg-[#f4f7fb] dark:bg-bg-alt p-4">{proofOpen&&<Image src="/img/changelog/2026-09/assistant-bureau-apres.webp" alt={t.screenshotTitle} width={480} height={900} unoptimized className="max-h-[65vh] w-auto max-w-full rounded-lg object-contain"/>}<p className="text-center text-xs text-[#526681] dark:text-text-secondary">{t.screenshotNote}</p></div>
         </dialog>
       </main>
       <Footer/>

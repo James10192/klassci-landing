@@ -158,6 +158,9 @@ jobs:
       - name: Recette des pages solutions
         run: node scripts/verifier-solutions.mjs
 
+      - name: Refonte parcours, diagnostic animé et témoignage
+        run: node scripts/verifier-refonte-visuelle.mjs
+
       - name: Recette Grande Ecole FR/EN
         run: node scripts/verifier-grande-ecole.mjs
 
