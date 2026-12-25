@@ -608,3 +608,7 @@ html.dark .gradient-text {
 .learn-whiteboard{background-image:linear-gradient(135deg,#102f60,#071a38);}
 .learn-stage-orbit{pointer-events:none;}
 @media(max-width:1023px){.learn-stage-orbit{transform:none!important}}
+.problem-dossier-dialog::backdrop{background:rgba(7,24,54,.78);backdrop-filter:blur(4px)}
+@media(prefers-reduced-motion:reduce){.problem-dossier-dialog *{scroll-behavior:auto!important}}
+.flow-story-stage{min-width:0}
+@media(prefers-reduced-motion:reduce){[data-flow-progress]{transform:none!important}[data-gsap-hero-visual]{transform:none!important;}}

@@ -19,14 +19,26 @@ export function MarketingScrollMotion(){
    let cleanup:(()=>void)|undefined;
    const root=document.querySelector<HTMLElement>("main");
    if(!root)return;
-   Promise.all([import("gsap"),import("gsap/ScrollTrigger")]).then(([{gsap},{ScrollTrigger}])=>{
+   Promise.all([import("gsap"),import("gsap/ScrollTrigger"),import("gsap/SplitText")]).then(([{gsap},{ScrollTrigger},{SplitText}])=>{
      if(cancelled||!root.isConnected)return;
-     gsap.registerPlugin(ScrollTrigger);
+     gsap.registerPlugin(ScrollTrigger,SplitText);
      const mm=gsap.matchMedia();
      mm.add({"motion":"(prefers-reduced-motion: no-preference)","desktop":"(min-width: 1024px)","mobile":"(max-width: 1023px)","reduced":"(prefers-reduced-motion: reduce)"},context=>{
        const {motion,desktop}=context.conditions as {motion:boolean;desktop:boolean};
        root.dataset.gsapReady=motion?"true":"reduced";
        if(!motion)return;
+       const splits:ReturnType<typeof SplitText.create>[]=[];
+       root.querySelectorAll<HTMLElement>("[data-gsap-title]").forEach(el=>{
+         const split=SplitText.create(el,{
+           type:"lines,words",mask:"lines",autoSplit:true,aria:"auto",
+           onSplit(self){return gsap.fromTo(self.words,{yPercent:112,opacity:.35},{yPercent:0,opacity:1,stagger:.045,duration:.7,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 86%",toggleActions:"play none none reverse"}})}
+         });
+         splits.push(split);
+       });
+       if(desktop){
+         const hero=root.querySelector<HTMLElement>("[data-gsap-hero-stage]"),visual=root.querySelector<HTMLElement>("[data-gsap-hero-visual]");
+         if(hero&&visual)gsap.fromTo(visual,{y:0,rotation:0,scale:1},{y:95,rotation:-3.5,scale:.88,ease:"none",scrollTrigger:{trigger:hero,start:"top top+=70",end:"bottom top+=110",scrub:.7,invalidateOnRefresh:true}});
+       }
        const marked=Array.from(root.querySelectorAll<HTMLElement>("[data-gsap-reveal]"));
        // The older product pages do not yet have editorial wrappers. Reveal only
        // section headings, not a whole interactive card or overlapping Motion layers.
@@ -42,8 +54,8 @@ export function MarketingScrollMotion(){
        root.querySelectorAll<HTMLElement>("[data-gsap-scrub]").forEach((el)=>{
          const figure=el.closest<HTMLElement>("[data-gsap-stage]")||el;
          const kind=el.dataset.gsapScrub;
-         const from=kind==="image"?{y:desktop?36:0}:{scale:desktop ? .94 : .98,y:desktop?28:10};
-         const to=kind==="image"?{y:desktop?-36:0}:{scale:1,y:0};
+         const from=kind==="image"?{y:desktop?68:0}:{scale:desktop ? .79 : .94,y:desktop?92:18,rotation:desktop?-2.5:0};
+         const to=kind==="image"?{y:desktop?-68:0}:{scale:1,y:0,rotation:0};
          gsap.fromTo(el,from,{...to,ease:"none",transformOrigin:"center center",scrollTrigger:{trigger:figure,start:"top 95%",end:"center 48%",scrub:.65,invalidateOnRefresh:true}});
        });
        root.querySelectorAll<HTMLElement>("[data-gsap-line]").forEach(el=>{
@@ -51,7 +63,7 @@ export function MarketingScrollMotion(){
        });
        const progress=document.querySelector<HTMLElement>("[data-marketing-progress]");
        if(progress)gsap.fromTo(progress,{scaleX:0},{scaleX:1,ease:"none",scrollTrigger:{trigger:document.documentElement,start:0,end:()=>Math.max(1,document.documentElement.scrollHeight-innerHeight),scrub:.25,invalidateOnRefresh:true}});
-       return ()=>{delete root.dataset.gsapReady};
+       return ()=>{splits.forEach(split=>split.revert());delete root.dataset.gsapReady};
      });
      cleanup=()=>{mm.revert();delete root.dataset.gsapReady};
    }).catch(()=>{if(!cancelled)root.dataset.gsapReady="unavailable";});

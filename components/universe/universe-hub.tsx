@@ -52,7 +52,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
 
       <section className="relative pt-[5rem] pb-8 text-white lg:pt-[5.5rem]" data-testid="editorial-hero">
         <div className={wide+" relative"}>
-          <div className="editorial-main-stage relative isolate grid items-center gap-7 px-5 py-9 sm:px-8 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,.96fr)] lg:gap-10 lg:px-14 lg:py-14">
+          <div data-gsap-hero-stage className="editorial-main-stage relative isolate grid items-center gap-7 px-5 py-9 sm:px-8 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,.96fr)] lg:gap-10 lg:px-14 lg:py-14">
             <Reveal className="min-w-0">
               <p className="mb-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[.13em] text-white"><i className="h-2 w-2 rounded-full bg-[#f58220]" aria-hidden/>{s.kicker}</p>
               <h1 className="max-w-[13ch] font-sans text-[clamp(2.75rem,5.5vw,5.75rem)] font-semibold leading-[.99] tracking-[-.055em] text-white [overflow-wrap:anywhere]" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{locale==="fr"?<>Une école.<br/><span className="text-white">Des réponses.</span></>:<>One school.<br/><span className="text-white">Clear answers.</span></>}</h1>
@@ -65,7 +65,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
                 className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white hover:underline"><GraduationCap className="h-4 w-4" aria-hidden/>{s.student}</a>
             </Reveal>
             <Reveal delay={.1} className="min-w-0">
-              <HeroExplorer locale={locale}/>
+              <div data-gsap-hero-visual><HeroExplorer locale={locale}/></div>
 
             </Reveal>
           </div>
@@ -74,7 +74,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
       {bandeauEtablissements}
       <section className="bg-white py-14 text-[#101c35] md:py-20" data-testid="problem-questions">
         <div className={wide}>
-          <Reveal className="relative grid items-end gap-4 sm:grid-cols-[1fr_auto]"><div><p className="text-xs font-semibold uppercase tracking-widest text-[#0453cb]">{locale==="fr"?"Dans vos couloirs, chaque jour":"In your corridors, every day"}</p><h2 className="mt-4 max-w-3xl font-sans text-[clamp(2.3rem,4.3vw,4rem)] font-semibold leading-tight tracking-tight" style={{color:"#101c35"}}>{locale==="fr"?"Ces questions vous sont familières ?":"Do these questions sound familiar?"}</h2></div>{editorialAssets.portrait&&<Image src={editorialAssets.portrait} alt="" width={300} height={270} className="h-36 w-44 object-contain object-bottom sm:h-44 sm:w-56"/>}</Reveal>
+          <Reveal className="relative grid items-end gap-4 sm:grid-cols-[1fr_auto]"><div><p className="text-xs font-semibold uppercase tracking-widest text-[#0453cb]">{locale==="fr"?"Dans vos couloirs, chaque jour":"In your corridors, every day"}</p><h2 data-gsap-title className="mt-4 max-w-3xl font-sans text-[clamp(2.3rem,4.3vw,4rem)] font-semibold leading-tight tracking-tight" style={{color:"#101c35"}}>{locale==="fr"?"Ces questions vous sont familières ?":"Do these questions sound familiar?"}</h2></div>{editorialAssets.portrait&&<Image src={editorialAssets.portrait} alt="" width={300} height={270} className="h-36 w-44 object-contain object-bottom sm:h-44 sm:w-56"/>}</Reveal>
           <div className="mt-6 md:mt-7">
             <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-[.12em] text-[#101c35]" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif",fontWeight:600}}>{s.choose}</h2>
             <ProblemFolders locale={locale} selected={selected} onSelect={key=>{setSelected(key);track("home_situation_select",{situation:key,locale})}}/>

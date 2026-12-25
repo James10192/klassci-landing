@@ -73,7 +73,7 @@ export function Footer() {
           className="text-footer-link hover:text-footer-text transition-colors text-[0.875rem] [overflow-wrap:anywhere]"
           {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
-          {link.label}
+          {link.href.startsWith("mailto:")&&link.label.includes("@")?<>{link.label.split("@")[0]}@<wbr/>{link.label.split("@")[1]}</>:link.label}
         </a>
       );
     }
@@ -96,7 +96,7 @@ export function Footer() {
   return (
     <footer className="bg-footer-bg text-footer-text">
       <div className="container py-16 lg:py-20">
-        <div className="grid grid-cols-2 gap-12 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] lg:gap-10">
+        <div className="grid grid-cols-2 gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.25fr] lg:gap-10">
           {/* Brand column */}
           <div className="col-span-2 lg:col-span-1 max-w-sm">
             <Logo variant="footer" />

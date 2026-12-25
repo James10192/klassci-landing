@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import { ProblemDossier } from "./problem-dossier";
 import { gsap } from "gsap";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right";
 import Receipt from "lucide-react/dist/esm/icons/receipt";
@@ -11,6 +13,7 @@ import { homeStory, storyKeys, type StoryKey } from "@/lib/marketing/home-story"
 
 // Visual reference: React Bits Folder https://reactbits.dev/components/folder.
 // Independent CSS geometry: the paper rises and the front flap opens, not the page layout.
+gsap.registerPlugin(useGSAP);
 const config=[
  {Icon:Receipt,tab:"#0340a0",face:"#0453cb",ink:"#fff",fr:"Paiements",en:"Payments"},
  {Icon:GraduationCap,tab:"#294b78",face:"#426b9b",ink:"#fff",fr:"Scolarité",en:"Academic records"},
@@ -21,20 +24,19 @@ const config=[
 export function ProblemFolders({locale,selected,onSelect}:{locale:"fr"|"en";selected:StoryKey;onSelect:(key:StoryKey)=>void}){
  const s=homeStory[locale];
  const [opened,setOpened]=useState<StoryKey|null>(null);
- const root=useRef<HTMLDivElement>(null);
- useEffect(()=>{const el=root.current;return ()=>{if(el)gsap.killTweensOf(el.querySelectorAll(".folder-art"))}},[]);
- function choose(key:StoryKey,button:HTMLButtonElement){
-   setOpened(key);
-   onSelect(key);
+ const [show,setShow]=useState(false);
+ const root=useRef<HTMLDivElement>(null),opener=useRef<HTMLButtonElement|null>(null);
+ const {contextSafe}=useGSAP({scope:root});
+ const choose=contextSafe((key:StoryKey,button:HTMLButtonElement)=>{
+   opener.current=button;setOpened(key);onSelect(key);setShow(true);
    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
    const target=button.querySelector(".folder-art");
-   if(target){gsap.killTweensOf(target);gsap.fromTo(target,{scale:.94,y:5},{scale:1,y:0,duration:.55,ease:"back.out(2.15)",clearProps:"transform"});}
- }
-
- return <div ref={root} className="problem-folders grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-4 md:gap-8" data-testid="problem-bento" role="group" aria-label={s.choose}>
+   if(target)gsap.fromTo(target,{scale:.86,y:8},{scale:1,y:0,duration:.55,ease:"back.out(2)",overwrite:"auto",clearProps:"transform"});
+ });
+ return <><div ref={root} className="problem-folders grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-4 md:gap-8" data-testid="problem-bento" role="group" aria-label={s.choose}>
  {storyKeys.map((key,i)=>{
  const {Icon,tab,face,ink}=config[i],title=config[i][locale];
- return <button key={key} type="button" data-testid={`home-scene-${key}`} aria-pressed={selected===key} aria-controls="home-scene-preview" data-open={opened===key?"true":"false"} onClick={event=>choose(key,event.currentTarget)}
+ return <button key={key} type="button" data-testid={`home-scene-${key}`} aria-pressed={selected===key} aria-haspopup="dialog" data-open={opened===key?"true":"false"} onClick={event=>choose(key,event.currentTarget)}
  className="problem-folder group flex min-w-0 flex-col items-start gap-3 rounded-xl p-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0453cb]"
  style={{"--folder-tab":tab,"--folder-face":face,"--folder-ink":ink} as React.CSSProperties}>
  <span className="folder-art" aria-hidden="true">
@@ -46,5 +48,5 @@ export function ProblemFolders({locale,selected,onSelect}:{locale:"fr"|"en";sele
  <span className={"block text-base font-semibold leading-snug sm:text-lg [text-wrap:balance] "+(selected===key?"text-[#0340a0]":"text-[#101c35]")}>{s.scenes[key].short.replace(/ \?/g,"\u00a0?")}</span>
  </button>
  })}
- </div>
+ </div><ProblemDossier story={opened??selected} locale={locale} open={show} onClose={()=>setShow(false)} opener={opener}/></>
 }

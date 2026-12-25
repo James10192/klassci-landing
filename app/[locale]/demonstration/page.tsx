@@ -1,6 +1,7 @@
 import {setRequestLocale} from "next-intl/server";
 import {redirect} from "next/navigation";
 import {DemoPage} from "@/components/marketing/demo-page";
+import {whatsappContactUrl} from "@/lib/marketing/whatsapp-contact";
 import {demoBookingUrl} from "@/lib/marketing/demo-booking";
 import {buildUniverseMetadata} from "@/lib/seo";
 
@@ -22,5 +23,5 @@ export default async function Page({params}:{params:Promise<{locale:string}>}) {
   setRequestLocale(locale);
   const booking=demoBookingUrl(process.env.DEMO_BOOKING_URL);
   if (booking) redirect(booking);
-  return <DemoPage locale={locale}/>;
+  return <DemoPage locale={locale} whatsapp={whatsappContactUrl(process.env.KLASSCI_WHATSAPP_BUSINESS,locale,"demo")}/>;
 }
