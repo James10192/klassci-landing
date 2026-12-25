@@ -224,21 +224,27 @@ try {
    await animated.waitForTimeout(900);
    const sceneAfter=await learnScene.evaluate(el=>getComputedStyle(el).transform);
    assert.notEqual(sceneBefore,sceneAfter,"actual GSAP scrub moves the Learn scene");
-   await animated.evaluate(()=>window.scrollTo(0,0));
+   await animated.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+   await animated.waitForTimeout(1000);
    const flow=animated.getByTestId("workflow-stage");
    await animated.waitForFunction(()=>document.querySelector('[data-testid="workflow-stage"]')?.parentElement?.classList.contains("pin-spacer"));
    const at=await flow.evaluate(el=>el.getBoundingClientRect().top+window.scrollY-innerHeight*.20);
-   await animated.evaluate(y=>window.scrollTo(0,y+40),at);
-   await animated.waitForTimeout(900);
+   await animated.evaluate(y=>window.scrollTo({top:y+40,behavior:"instant"}),at);
+   await animated.waitForFunction(()=>getComputedStyle(document.querySelector('[data-testid="workflow-stage"]')).position==="fixed");
+   await animated.waitForTimeout(1300);
    const a=await flow.locator("[data-flow-outcome]").last().evaluate(el=>Number(getComputedStyle(el).opacity));
    const pinned1=await flow.evaluate(el=>el.getBoundingClientRect().top);
    await animated.screenshot({path:"audit-accueil/fr-flow-start.png"});
-   await animated.evaluate(y=>window.scrollTo(0,y+Math.round(innerHeight*.60)),at);
-   await animated.waitForTimeout(900);
+   // Scroll in stages, as a real visitor would; layout anchoring can adjust
+   // an isolated jump into the newly pinned region.
+   for(const step of [180,360,576]){
+     await animated.evaluate(y=>window.scrollTo({top:y,behavior:"instant"}),at+step);
+     await animated.waitForTimeout(1200);
+   }
    const b=await flow.locator("[data-flow-outcome]").last().evaluate(el=>Number(getComputedStyle(el).opacity));
    const pinned2=await flow.evaluate(el=>el.getBoundingClientRect().top);
-   assert.ok(b>a+.25,"actual scroll reveals the final outcomes dramatically");
-   assert.ok(Math.abs(pinned1-pinned2)<4,"story remains pinned while scrolling");
+   assert.ok(b>a+.25,`actual scroll reveals the final outcomes dramatically (${a} → ${b})`);
+   assert.ok(Math.abs(pinned1-pinned2)<4,`story remains pinned while scrolling (${pinned1} → ${pinned2})`);
    await animated.screenshot({path:"audit-accueil/fr-flow-end.png"});
    await animated.evaluate(()=>window.scrollTo(0,0));
    const grid=animated.getByTestId("problem-bento");
