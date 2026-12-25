@@ -63,14 +63,14 @@ export function ClientTestimonial({locale}:{locale:"fr"|"en"}){
           <button ref={opener} data-testid="esbtp-testimonial-play" type="button" onClick={show} className="group relative isolate min-h-[16rem] overflow-hidden bg-[#081b3d] text-left text-white focus-visible:z-10 focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#f58220] focus-visible:outline-offset-[-5px] sm:min-h-[22rem]" aria-haspopup="dialog" aria-label={fr?"Regarder le témoignage complet de Nadège Mangoua":"Watch Nadège Mangoua’s full interview"}>
             <Image src={poster} alt="" fill sizes="(max-width:639px) 94vw, (max-width:1023px) 35vw, 20vw" className="object-cover object-[50%_37%] transition-transform duration-500 group-hover:scale-[1.04]"/>
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#081b3d] via-[#081b3d]/5 to-transparent"/>
-            <span aria-hidden className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white bg-white/95 text-[#0453cb] shadow-lg transition group-hover:scale-105"><Play className="ml-1 size-6 fill-current"/></span>
-            <span className="absolute inset-x-0 bottom-0 block p-4"><strong className="block text-sm">{fr?"Voir la vidéo":"Watch the video"}</strong><span className="mt-1 block font-mono text-[11px]">1 min 20 s · FR</span></span>
+            <span aria-hidden className="absolute bottom-5 right-4 z-10 grid size-12 place-items-center rounded-full border border-white bg-white/95 text-[#0453cb] shadow-lg transition group-hover:scale-105"><Play className="ml-1 size-6 fill-current"/></span>
+            <span className="absolute inset-x-0 bottom-0 block p-4 pr-20"><strong className="block text-sm">{fr?"Voir la vidéo":"Watch the video"}</strong><span className="mt-1 block font-mono text-[11px]">1 min 20 s · FR</span></span>
           </button>
         </div>
       </article>
       <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
        <div data-testimonial-point className="rounded-xl border border-white/60 bg-white/95 p-4 text-[#101c35] sm:p-5"><span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0453cb]">01 · {fr?"Au quotidien":"Daily work"}</span><p className="mt-2 text-lg font-semibold leading-tight">{fr?"L’édition des bulletins":"Preparing report cards"}</p></div>
-       <div data-testimonial-point className="rounded-xl border border-[#6ba4f1]/50 bg-[#0b2b5b]/95 p-4 text-white sm:p-5"><span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ffba7d]">02 · {fr?"Contrôle":"Checks"}</span><p className="mt-2 text-lg font-semibold leading-tight">{fr?"Vérifier avant d’éditer, pour limiter les erreurs":"Checking before publishing to limit errors"}</p></div>
+       <div data-testimonial-point className="rounded-xl border border-[#6ba4f1]/50 bg-[#0b2b5b]/95 p-4 text-white sm:p-5"><span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#ffba7d]">02 · {fr?"Contrôle":"Checks"}</span><p className="mt-2 text-lg font-semibold leading-tight" style={{color:"#fff"}}>{fr?"Vérifier avant d’éditer, pour limiter les erreurs":"Checking before publishing to limit errors"}</p></div>
       </div>
       <p className="rounded-xl bg-[#081b3d]/80 p-3 text-xs leading-relaxed text-[#e4ecff]">{fr?"Extrait de l’entretien original · 1:06–1:10 · en français.":"Excerpt from the original interview · 1:06–1:10 · in French."}</p>
     </div>
