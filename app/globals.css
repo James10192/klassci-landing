@@ -658,3 +658,23 @@ html.dark .wewr-page .wewr-logo-symbol { color: #FFC665; }
 html.dark .gooey-nav-rail{--gooey-pill:color-mix(in srgb,var(--accent) 14%,var(--bg-card));}
 .gooey-nav-rail [data-gooey-slot] > div > .nav-active-link{background:transparent;}
 .gooey-nav-rail [data-gooey-slot] > div > a:focus-visible,.gooey-nav-rail [data-menu-groupe]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* useLayouts Perspective Text Scroll: one viewport stays visible while
+   the outer track supplies the scroll distance. Never intercept wheel/touch. */
+.perspective-editorial-stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .perspective-editorial-track {
+    height: 360vh;
+    height: 360svh;
+  }
+  .perspective-editorial-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+  }
+}
