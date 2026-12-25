@@ -228,21 +228,26 @@ try {
    await animated.waitForTimeout(1000);
    const flow=animated.getByTestId("workflow-stage");
    await animated.waitForFunction(()=>document.querySelector('[data-testid="workflow-stage"]')?.parentElement?.classList.contains("pin-spacer"));
-   const at=await flow.evaluate(el=>el.getBoundingClientRect().top+window.scrollY-innerHeight*.20);
-   await animated.evaluate(y=>window.scrollTo({top:y+40,behavior:"instant"}),at);
-   await animated.waitForFunction(()=>getComputedStyle(document.querySelector('[data-testid="workflow-stage"]')).position==="fixed");
-   await animated.waitForTimeout(1300);
-   const a=await flow.locator("[data-flow-progress]").evaluate(el=>getComputedStyle(el).transform);
-   const pinned1=await flow.evaluate(el=>el.getBoundingClientRect().top);
-   await animated.screenshot({path:"audit-accueil/fr-flow-start.png"});
-   // Scroll in stages, as a real visitor would; layout anchoring can adjust
-   // an isolated jump into the newly pinned region.
-   for(const step of [180,360,576]){
-     await animated.evaluate(y=>window.scrollTo({top:y,behavior:"instant"}),at+step);
+   // ScrollTrigger recalculates positions after SplitText/font/layout refresh.
+   // Sample well inside the real pin interval, not a stale natural-position estimate.
+   await animated.waitForFunction(()=>{const el=document.querySelector('[data-testid="workflow-stage"]');return Number(el?.dataset.flowScrollEnd)>Number(el?.dataset.flowScrollStart);});
+   const sample=async fraction=>{
+     await flow.evaluate((el,fraction)=>{
+       const start=Number(el.dataset.flowScrollStart),end=Number(el.dataset.flowScrollEnd);
+       window.scrollTo({top:Math.round(start+(end-start)*fraction),behavior:"instant"});
+     },fraction);
+     await animated.waitForFunction(()=>getComputedStyle(document.querySelector('[data-testid="workflow-stage"]')).position==="fixed");
      await animated.waitForTimeout(1200);
-   }
-   const b=await flow.locator("[data-flow-progress]").evaluate(el=>getComputedStyle(el).transform);
-   const pinned2=await flow.evaluate(el=>el.getBoundingClientRect().top);
+     const sample=await flow.evaluate(el=>({top:el.getBoundingClientRect().top,expected:innerHeight*.2,position:getComputedStyle(el).position,progress:getComputedStyle(el.querySelector("[data-flow-progress]")).transform}));
+     assert.equal(sample.position,"fixed","real pin remains active inside measured interval");
+     assert.ok(Math.abs(sample.top-sample.expected)<4,`pin holds its designed viewport position (${JSON.stringify(sample)})`);
+     return sample;
+   };
+   const pinStart=await sample(.18),a=pinStart.progress,pinned1=pinStart.top;
+   await animated.screenshot({path:"audit-accueil/fr-flow-start.png"});
+   await sample(.38);
+   await sample(.58);
+   const pinEnd=await sample(.82),b=pinEnd.progress,pinned2=pinEnd.top;
    assert.notEqual(a,b,`actual scroll changes the animated progress (${a} → ${b})`);
    const diagram=await flow.evaluate(stage=>{
      const bounds=stage.getBoundingClientRect();

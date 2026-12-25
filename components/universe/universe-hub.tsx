@@ -16,6 +16,7 @@ import { ProblemFolders } from "@/components/universe/problem-folders";
 import { Reveal } from "@/components/universe/story-motion";
 import { HeroExplorer } from "@/components/universe/hero-explorer";
 import { ConnectedSchool } from "@/components/universe/home-narrative";
+import { PerspectiveTextBridge } from "@/components/universe/perspective-text-bridge";
 import { StoryChapter } from "@/components/universe/story-chapter";
 import { UniversityImpact } from "@/components/universe/university-impact";
 import { HeroBento } from "@/components/universe/hero-bento";
@@ -86,6 +87,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
           </div>
         </div>
       </section>
+      <PerspectiveTextBridge locale={locale}/>
       <ConnectedSchool locale={locale}/>
 
 

@@ -26,8 +26,10 @@ export function MarketingScrollMotion(){
      const mm=gsap.matchMedia();
      mm.add({"motion":"(prefers-reduced-motion: no-preference)","desktop":"(min-width: 1024px)","mobile":"(max-width: 1023px)","reduced":"(prefers-reduced-motion: reduce)"},context=>{
        const {motion,desktop}=context.conditions as {motion:boolean;desktop:boolean};
-       root.dataset.gsapReady=motion?"true":"reduced";
-       if(!motion)return;
+       if(!motion){root.dataset.gsapReady="reduced";return;}
+       // SplitText can change heights when the actual fonts arrive. Refresh all
+       // pins only after layout is settled, before advertising route readiness.
+       let active=true,refreshFrame=0;
        const splits:ReturnType<typeof SplitText.create>[]=[];
        root.querySelectorAll<HTMLElement>("[data-gsap-title]").forEach(el=>{
          const split=SplitText.create(el,{
@@ -65,7 +67,9 @@ export function MarketingScrollMotion(){
        });
        const progress=document.querySelector<HTMLElement>("[data-marketing-progress]");
        if(progress)gsap.fromTo(progress,{scaleX:0},{scaleX:1,ease:"none",scrollTrigger:{trigger:document.documentElement,start:0,end:()=>Math.max(1,document.documentElement.scrollHeight-innerHeight),scrub:.25,invalidateOnRefresh:true}});
-       return ()=>{splits.forEach(split=>split.revert());delete root.dataset.gsapReady};
+       const ready=()=>{if(!active||!root.isConnected)return;refreshFrame=requestAnimationFrame(()=>{if(!active||!root.isConnected)return;ScrollTrigger.refresh();root.dataset.gsapReady="true";});};
+       if(document.fonts)void document.fonts.ready.then(ready);else ready();
+       return ()=>{active=false;cancelAnimationFrame(refreshFrame);splits.forEach(split=>split.revert());delete root.dataset.gsapReady};
      });
      cleanup=()=>{mm.revert();delete root.dataset.gsapReady};
    }).catch(()=>{if(!cancelled)root.dataset.gsapReady="unavailable";});

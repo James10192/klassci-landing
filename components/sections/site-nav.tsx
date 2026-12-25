@@ -18,6 +18,9 @@ import {
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Link } from "@/i18n/navigation";
+import {AnimatePresence} from "framer-motion";
+import {GooeyNavigation} from "@/components/ui/gooey-navigation";
+import {SmoothNavPanel} from "@/components/ui/smooth-nav-panel";
 
 /**
  * La barre de navigation du site, une seule fois.
@@ -152,7 +155,7 @@ type Taille = "barre" | "menu" | "menuGroupe" | "panneau";
 
 const CLASSES_PAR_TAILLE: Record<Taille, (lien: LienNav) => string> = {
   barre: (lien) =>
-    `${CLASSE_LIEN} inline-flex items-center gap-1.5 ${
+    `${CLASSE_LIEN} inline-flex min-h-10 items-center gap-1.5 rounded-xl ${
       lien.enAvant
         ? "text-accent hover:text-accent-hover"
         : "text-text-secondary hover:text-text"
@@ -175,7 +178,7 @@ const CLASSES_PAR_TAILLE: Record<Taille, (lien: LienNav) => string> = {
   // La ligne occupe toute la largeur du panneau : on vise une ligne, pas un
   // mot, et c'est ce qui rend un menu confortable au doigt comme à la souris.
   panneau: (lien) =>
-    `flex w-full items-center gap-2.5 px-4 py-2.5 text-[0.875rem] transition-colors hover:bg-bg ${
+    `relative flex w-full items-center gap-2.5 rounded-lg px-4 py-2.5 text-[0.875rem] transition-colors ${
       lien.enAvant
         ? "text-accent hover:text-accent-hover"
         : "text-text-secondary hover:text-text"
@@ -200,6 +203,8 @@ function GroupeDeroulant({
   rendreLien: (lien: LienNav, taille: Taille) => ReactNode;
 }) {
   const [ouvert, setOuvert] = useState(false);
+  const pathname=usePathname();
+  useEffect(()=>setOuvert(false),[pathname]);
   const conteneur = useRef<HTMLDivElement>(null);
   const bouton = useRef<HTMLButtonElement>(null);
   const idPanneau = useId();
@@ -238,7 +243,7 @@ function GroupeDeroulant({
         aria-expanded={ouvert}
         aria-haspopup="true"
         aria-controls={idPanneau}
-        className={`${CLASSE_LIEN} inline-flex items-center gap-1 ${
+        className={`${CLASSE_LIEN} inline-flex min-h-10 items-center gap-1 rounded-xl ${
           ouvert || active ? "text-accent font-semibold" : "text-text-secondary hover:text-text"
         }`}
       >
@@ -249,18 +254,17 @@ function GroupeDeroulant({
         />
       </button>
 
+      <AnimatePresence initial={false}>
       {ouvert && (
-        <div
-          id={idPanneau}
-          className="nav-dropdown absolute left-1/2 top-full z-[101] mt-2 w-max min-w-[17rem] max-w-[22rem] -translate-x-1/2 rounded-xl border border-border bg-bg-card p-2 shadow-xl"
-        >
+        <SmoothNavPanel id={idPanneau} triggerWidth={bouton.current?.offsetWidth??100}>
           {groupe.liens.map((lien) => (
-            <div key={lien.cle} onClick={() => setOuvert(false)}>
+            <div key={lien.cle} data-smooth-nav-row className="relative z-10" onClick={() => setOuvert(false)}>
               {rendreLien(lien, "panneau")}
             </div>
           ))}
-        </div>
+        </SmoothNavPanel>
       )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -385,20 +389,12 @@ export function SiteNav({
               rangee de liens se serre, et il se retrouve rogne. */}
           <span className="shrink-0">{logo}</span>
 
-          <div className={seuil.liens}>
-            {liens.map((entree) =>
-              estGroupe(entree) ? (
-                <GroupeDeroulant
-                  key={entree.cle}
-                  groupe={entree}
-                  active={entree.liens.some(lien=>activePath(lien.href))}
-                  rendreLien={rendreLien}
-                />
-              ) : (
-                rendreLien(entree, "barre")
-              ),
-            )}
-          </div>
+          <GooeyNavigation className={seuil.liens} items={liens.map(entree=>{
+            const active=estGroupe(entree)?entree.liens.some(lien=>activePath(lien.href)):activePath(entree.href);
+            return {key:entree.cle,active,content:estGroupe(entree)?(
+                <GroupeDeroulant groupe={entree} active={active} rendreLien={rendreLien}/>
+              ):rendreLien(entree,"barre")};
+          })}/>
 
           <div className="flex items-center gap-2">
             <LanguageSwitcher className="hidden sm:inline-flex" />
