@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import NextLink from "next/link";
 import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
 import Menu from "lucide-react/dist/esm/icons/menu";
 import X from "lucide-react/dist/esm/icons/x";
@@ -362,6 +363,9 @@ export function SiteNav({
       );
     }
 
+    if(lien.href.startsWith("/")&&!lien.href.startsWith("//")) {
+      return <NextLink key={lien.cle} href={lien.href} onClick={auClic} className={classe} aria-current={actif?"page":undefined}>{contenuLien(lien,taille)}</NextLink>;
+    }
     return (
       <a key={lien.cle} href={lien.href} onClick={auClic} className={classe} aria-current={actif?"page":undefined}>
         {contenuLien(lien, taille)}

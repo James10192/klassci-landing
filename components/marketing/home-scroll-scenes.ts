@@ -85,11 +85,4 @@ export function installHomeScrollScenes(root:HTMLElement,gsap:typeof GSAP,deskto
    const arrow=one("[data-tool-arrow]",link);
    if(arrow)gsap.fromTo(arrow,{x:desktop?-27-i*5:-14,scale:.75},{x:0,scale:1,ease:"none",scrollTrigger:play(link,"top 96%","top 68%")});
  }
- const close=one("[data-close-scroll]");
- if(close){
-   const orbit=one("[data-close-orbit]",close),line=one("[data-close-rule]",close);
-   const tl=gsap.timeline({defaults:{ease:"none"},scrollTrigger:play(close,"top 95%","center 56%")});
-   if(orbit)tl.fromTo(orbit,{scale:.48,x:desktop?110:45,rotation:-22,opacity:.25},{scale:1,x:0,rotation:0,opacity:1,duration:1});
-   if(line)tl.fromTo(line,{scaleX:0},{scaleX:1,transformOrigin:"left center",duration:.85},0);
- }
 }

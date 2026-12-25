@@ -4,10 +4,8 @@ import Image from "next/image";
 import {useEffect,useRef,useState} from "react";
 import Play from "lucide-react/dist/esm/icons/play";
 import X from "lucide-react/dist/esm/icons/x";
-import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right";
 import {track} from "@/lib/analytics/track";
 
-const source="https://fr.linkedin.com/posts/esbtpci_lesbtp-a-%C3%A9t%C3%A9-cr%C3%A9%C3%A9-en-2001-par-un-groupe-activity-7128073799647834113-4ZkJ";
 const video="/videos/testimonial.mp4";
 const poster="/img/temoignages/nadege-mangoua.webp";
 
@@ -36,16 +34,16 @@ export function ClientTestimonial({locale}:{locale:"fr"|"en"}){
    document.body.style.overflow="hidden";
  };
  return <section id="temoignage-esbtp" data-testid="esbtp-testimonial" data-testimonial-scroll aria-labelledby="esbtp-testimonial-heading" className="relative isolate scroll-mt-20 overflow-hidden bg-[#081b3d] text-white">
-  <div aria-hidden data-testimonial-photo className="absolute inset-0 -z-20">
-    <Image src="/img/temoignages/esbtp-campus.webp" alt="" fill sizes="100vw" className="object-cover object-[30%_48%]" quality={85}/>
+  <div aria-hidden data-testimonial-photo className="absolute inset-0 -z-20 lg:right-[37%] lg:[mask-image:linear-gradient(to_right,#000_0%,#000_73%,transparent_100%)]">
+    <Image src="/img/temoignages/esbtp-yamoussoukro-2215.webp" alt="" fill sizes="100vw" className="object-cover object-[50%_20%]" quality={85}/>
   </div>
-  <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061630]/45 via-[#061630]/60 to-[#061630]/95"/>
+  <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061630]/30 via-[#061630]/65 to-[#061630]/95"/>
   <div className="mx-auto grid min-h-[36rem] max-w-[92rem] items-end gap-7 px-5 py-12 sm:px-8 md:py-16 lg:grid-cols-[minmax(0,.91fr)_minmax(0,1.09fr)] lg:gap-14 lg:px-12 lg:py-20">
     <div className="min-w-0 space-y-4 self-end">
       <span className="inline-flex items-center gap-2 rounded-full border border-white/45 bg-[#081b3d]/65 px-3 py-1.5 text-xs font-semibold"><span className="size-2 rounded-full bg-[#f58220]"/>{fr?"Parole d’établissement":"School voices"}</span>
       <h2 id="esbtp-testimonial-heading" data-gsap-title className="max-w-[14ch] font-sans text-[clamp(2.4rem,5vw,5.7rem)] font-semibold leading-[.99] tracking-[-.045em] text-white" style={{color:"#fff"}}>{fr?<>Ce qu’en dit<br/>l’ESBTP Yamoussoukro.</>:<>What ESBTP Yamoussoukro says.</>}</h2>
       <p className="text-sm font-semibold text-white">{fr?"Yamoussoukro · Côte d’Ivoire":"Yamoussoukro · Côte d’Ivoire"}</p>
-      <a href={source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-xs text-white underline underline-offset-4">{fr?"Photo : publication officielle ESBTP":"Photo: official ESBTP publication"}<ArrowUpRight className="size-3" aria-hidden/></a>
+      <p className="text-xs text-white" style={{color:"#fff"}}>{fr?"Photo du campus de Yamoussoukro":"Photo of the Yamoussoukro campus"}</p>
     </div>
     <div className="min-w-0 space-y-3">
       <article data-testimonial-card className="overflow-hidden rounded-[1.5rem] border border-white/70 bg-[#f6f8fc] text-[#101c35] shadow-[0_20px_65px_#05183265]">

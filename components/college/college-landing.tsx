@@ -1,4 +1,5 @@
 "use client";
+import NextLink from "next/link";
 
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
 import BookOpen from "lucide-react/dist/esm/icons/book-open";
@@ -14,7 +15,8 @@ import { useCallback, useState } from "react";
 import { CollegeCommercial } from "@/components/college/college-commercial";
 import { CollegeMockupStage } from "@/components/college/college-mockup-stage";
 import { CollegeQuoteDialog } from "@/components/college/college-quote-dialog";
-import { SiteNav } from "@/components/sections/site-nav";
+import { InstitutionJourney } from "@/components/marketing/institution-journey";
+import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { Footer } from "@/components/sections/footer";
 import { SdgImpactGrid } from "@/components/universe/sdg-impact-grid";
 import { Link } from "@/i18n/navigation";
@@ -105,37 +107,12 @@ export function CollegeLanding() {
   return (
     <>
       <main className="overflow-hidden bg-bg text-text">
-        <SiteNav
-          logo={
-            <Link href="/" aria-label="KLASSCI College">
-              <CollegeLogo />
-            </Link>
-          }
-          libelles={{ ouvrirMenu: t("nav.menuOpen"), fermerMenu: t("nav.menuClose") }}
-          seuilLiens="xl"
-          liens={navigationMarketing(locale, [
-            { cle: "features", libelle: t("nav.features"), href: "#fonctionnalites" },
-            { cle: "interfaces", libelle: t("nav.interfaces"), href: "#interfaces" },
-            { cle: "quote", libelle: t("nav.quote"), href: "#tarifs" },
-            { cle: "docs", libelle: t("nav.docs"), href: docsHref, icone: BookOpen, iconeDansLaBarre: true },
-          ])}
-          action={({ fermerMenu, contexte }) => (
-            <button
-              type="button"
-              onClick={() => {
-                fermerMenu();
-                openQuote(null, 600);
-              }}
-              className={
-                contexte === "barre"
-                  ? "inline-flex min-h-11 items-center rounded border border-accent bg-accent px-3 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
-                  : "min-h-11 font-serif text-[1.75rem] font-light text-accent"
-              }
-            >
-              {locale === "en" ? "Quote" : "Devis"}
-            </button>
-          )}
-        />
+        <MarketingNav locale={locale} context={[
+    { cle: "features", libelle: t("nav.features"), href: "#fonctionnalites" },
+    { cle: "interfaces", libelle: t("nav.interfaces"), href: "#interfaces" },
+    { cle: "quote", libelle: t("nav.quote"), href: "#tarifs" },
+    { cle: "docs", libelle: t("nav.docs"), href: docsHref, icone: BookOpen },
+  ]}/>
 
         <section className="relative min-h-screen pt-[5.5rem]">
           <div className="absolute inset-0" aria-hidden>
@@ -182,9 +159,9 @@ export function CollegeLanding() {
                   {t("hero.primaryCta")}
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </button>
-                <a href={`/${locale}/demonstration`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-accent bg-bg-card px-5 text-sm font-semibold text-accent hover:underline">
-                  {locale === "en" ? "Book a demonstration" : "Réserver une démonstration"}
-                </a>
+                <NextLink href={`/${locale}/demonstration`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-accent bg-bg-card px-5 text-sm font-semibold text-accent hover:underline">
+                  {locale === "en" ? "Book a free consultation" : "Réserver un diagnostic gratuit"}
+                </NextLink>
                 <a
                   href="#interfaces"
                   className="inline-flex min-h-11 items-center justify-center rounded border border-border bg-bg-card px-5 text-sm font-medium text-text hover:border-border-strong"
@@ -226,6 +203,7 @@ export function CollegeLanding() {
           </div>
         </section>
 
+        <InstitutionJourney edition="college" locale={locale==="en"?"en":"fr"}/>
         <section id="fonctionnalites" className="container scroll-mt-24 py-16" aria-labelledby="roles-title">
           <SectionIntro eyebrow={t("roles.eyebrow")} title={t("roles.title")} intro={t("roles.intro")} id="roles-title" />
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

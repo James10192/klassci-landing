@@ -8,7 +8,10 @@ import GraduationCap from "lucide-react/dist/esm/icons/graduation-cap";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { Logo } from "@/components/ui/logo";
-import { SiteNav } from "@/components/sections/site-nav";
+import { MarketingNav } from "@/components/marketing/marketing-nav";
+import {DiagnosticClosing} from "@/components/marketing/diagnostic-closing";
+import {DiagnosticApproach} from "@/components/marketing/diagnostic-approach";
+import NextLink from "next/link";
 import { ProblemFolders } from "@/components/universe/problem-folders";
 import { Reveal } from "@/components/universe/story-motion";
 import { HeroExplorer } from "@/components/universe/hero-explorer";
@@ -46,10 +49,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
 
   return (
     <main className="editorial-home min-h-screen overflow-clip bg-bg text-text">
-      <SiteNav logo={<Logo className="[&_img]:h-9"/>} libelles={{ouvrirMenu:nav("menuOpen"),fermerMenu:nav("menuClose")}}
-        seuilLiens="xl" liens={navigationMarketing(locale)}
-        action={({fermerMenu,contexte})=><a href={demo} onClick={()=>{fermerMenu();trackDemo("hub_nav_contact")}}
-          className={contexte==="barre"?"inline-flex min-h-11 items-center whitespace-nowrap rounded border border-accent bg-accent px-3 text-sm font-medium text-white hover:bg-accent-hover":"min-h-11 font-serif text-[1.75rem] font-light text-accent"}>{t("conversion.nav")}</a>}/>
+      <MarketingNav locale={locale} location="hub_nav_contact"/>
 
       <section className="relative pt-[5rem] pb-8 text-white lg:pt-[5.5rem]" data-testid="editorial-hero">
         <div className={wide+" relative"}>
@@ -59,11 +59,11 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
               <h1 className="max-w-[13ch] font-sans text-[clamp(2.75rem,5.5vw,5.75rem)] font-semibold leading-[.99] tracking-[-.055em] text-white [overflow-wrap:anywhere]" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{locale==="fr"?<>Une école.<br/><span className="text-white">Des réponses.</span></>:<>One school.<br/><span className="text-white">Clear answers.</span></>}</h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#f2f6ff] md:text-lg">{s.lead}</p>
               <div className="mt-7 grid max-w-[28rem] gap-3">
-                <a href={demo} data-testid="home-demo" onClick={()=>trackDemo("hub_hero_demo")} className="group flex min-h-14 items-center justify-between gap-4 rounded-full bg-white px-5 py-2 text-base font-semibold text-[#09264e] transition hover:bg-blue-50">{s.demo}<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f58220] text-[#101c35] transition group-hover:translate-x-1"><ArrowRight className="h-5 w-5" aria-hidden/></span></a>
+                <NextLink href={demo} data-testid="home-demo" onClick={()=>trackDemo("hub_hero_demo")} className="group flex min-h-14 items-center justify-between gap-4 rounded-full bg-white px-5 py-2 text-base font-semibold text-[#09264e] transition hover:bg-blue-50">{s.demo}<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f58220] text-[#101c35] transition group-hover:translate-x-1"><ArrowRight className="h-5 w-5" aria-hidden/></span></NextLink>
                 <a href="#benefices-kl" className="inline-flex min-h-11 w-fit items-center gap-3 text-sm font-semibold text-white hover:underline"><ChevronDown className="h-5 w-5 rounded-full bg-[#f58220] p-0.5 text-[#101c35]" aria-hidden/>{s.discover}</a>
               </div>
-              <a href={`/${locale}/inscription`} onClick={()=>track("cta_click",{location:"hub_inscription",locale})} aria-label={nav("inscriptionAria")}
-                className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white hover:underline"><GraduationCap className="h-4 w-4" aria-hidden/>{s.student}</a>
+              <NextLink href={`/${locale}/inscription`} onClick={()=>track("cta_click",{location:"hub_inscription",locale})} aria-label={nav("inscriptionAria")}
+                className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white hover:underline"><GraduationCap className="h-4 w-4" aria-hidden/>{s.student}</NextLink>
             </Reveal>
             <Reveal delay={.1} className="min-w-0">
               <div data-gsap-hero-visual><HeroExplorer locale={locale}/></div>
@@ -96,6 +96,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
       <ClientTestimonial locale={locale}/>
 
       <LearnShowcase locale={locale}/>
+      <section className="border-y border-[#d7e4f6] bg-[#f0f5ff] py-12"><div className={wide+" grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center"}><div><p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0453cb]">Nanan · IA</p><h2 data-gsap-title className="mt-3 text-[clamp(1.8rem,3vw,3.2rem)] font-semibold leading-tight" style={{color:"#10233f"}}>{locale==="fr"?"Posez la question. Gardez la décision.":"Ask the question. Keep the decision."}</h2><p className="mt-3 max-w-xl leading-relaxed" style={{color:"#40536f"}}>{locale==="fr"?"Découvrez l’assistante de KLASSCI pour les équipes de l’enseignement supérieur. Elle vous aide à retrouver les informations et préparer vos opérations selon les droits de votre compte.":"Discover KLASSCI’s assistant for higher education teams. It helps retrieve information and prepare operations within your account permissions."}</p></div><NextLink href={`/${locale}/nanan`} className="inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#0453cb] px-5 text-sm font-semibold text-white">{locale==="fr"?"Découvrir Nanan":"Explore Nanan"}<ArrowRight className="size-4" aria-hidden/></NextLink></div></section>
 
       <section id="univers" className="scroll-mt-20 border-t border-border bg-bg-alt py-16 md:py-24" aria-labelledby="identity-heading">
         <div className={wide}>
@@ -114,16 +115,11 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
         <h2 data-gsap-title id="optional-heading" className="font-serif text-3xl font-light md:text-4xl">{s.optional}</h2>
         <p className="mt-3 text-text-secondary">{s.optionalIntro}</p>
         <div className="mt-6 grid gap-3 md:grid-cols-3">
-          {["/diagnostic","/outils/recettes","/outils/charge-administrative"].map((href,i)=><a key={href} data-tool-scroll href={`/${locale}${href}`} className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-4 text-sm font-semibold text-accent hover:underline">{s.tools[i]}<span data-tool-arrow className="shrink-0" aria-hidden><ArrowRight className="h-4 w-4"/></span></a>)}
+          {["/diagnostic","/outils/recettes","/outils/charge-administrative"].map((href,i)=><NextLink key={href} data-tool-scroll href={`/${locale}${href}`} className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-4 text-sm font-semibold text-accent hover:underline">{s.tools[i]}<span data-tool-arrow className="shrink-0" aria-hidden><ArrowRight className="h-4 w-4"/></span></NextLink>)}
         </div>
       </section>
-      <section data-close-scroll className="relative isolate overflow-hidden bg-[#0453cb] py-14 text-white md:py-20">
-        <div data-close-orbit aria-hidden className="pointer-events-none absolute -right-24 -top-24 -z-10 aspect-square w-[min(65vw,35rem)] rounded-full border-[3rem] border-white/10 sm:border-[4rem]"><span className="absolute inset-8 rounded-full border border-white/20"/></div>
-        <div className={wide+" grid items-end gap-8 lg:grid-cols-[1fr_auto]"}>
-          <div><span data-close-rule aria-hidden className="mb-5 block h-1 w-28 origin-left rounded-full bg-[#f58220]"/><h2 data-gsap-title className="max-w-4xl font-serif text-4xl font-light leading-tight text-white md:text-6xl" style={{color:"#ffffff"}}>{s.close}</h2><p className="mt-5 max-w-2xl text-lg text-slate-200">{s.closeText}</p></div>
-          <a href={demo} onClick={()=>trackDemo("hub_benefits_demo")} className="inline-flex min-h-12 w-fit items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#08152d] hover:bg-blue-100">{s.demo}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
-        </div>
-      </section>
+      <DiagnosticApproach locale={locale}/>
+      <DiagnosticClosing locale={locale}/>
       <WhatsAppContact href={whatsapp} locale={locale}/>
     </main>
   );

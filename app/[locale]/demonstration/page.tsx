@@ -13,8 +13,8 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
   const {locale:raw}=await params;
   const locale=raw==="en"?"en":"fr";
   return buildUniverseMetadata({locale,
-    title:locale==="fr"?"Réserver une démonstration KLASSCI":"Book a KLASSCI demonstration",
-    description:locale==="fr"?"Rencontrez notre équipe pour une démonstration en ligne, sans questionnaire préalable.":"Meet our team for an online demonstration, without a preliminary questionnaire.",
+    title:locale==="fr"?"Diagnostic gratuit de votre établissement | KLASSCI":"Free consultation for your institution | KLASSCI",
+    description:locale==="fr"?"Parlons de vos difficultés et de vos priorités lors d’un échange gratuit en ligne, sans questionnaire préalable.":"Discuss your challenges and priorities in a free online consultation without a preliminary questionnaire.",
     path:"/demonstration"});
 }
 export default async function Page({params}:{params:Promise<{locale:string}>}) {

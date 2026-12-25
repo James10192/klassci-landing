@@ -1,4 +1,5 @@
 "use client";
+import NextLink from "next/link";
 
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right";
 import GraduationCap from "lucide-react/dist/esm/icons/graduation-cap";
@@ -19,7 +20,7 @@ export function HeroBento({cards,label,conceptLabel}: {cards:Card[];label:string
   return <FluidBento items={cards.map(card=>card.key)} label={label} variant="editions" testId="hero-bento">
     {(_,index)=>{
       const card=cards[index],{Icon,tone,art}=identity[index];
-      return <a href={card.href} data-edition-scroll data-testid={`hero-bento-${card.key}`} className={"group relative isolate flex h-full min-h-[11rem] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#9fb9dd]/35 p-4 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:p-5 "+tone}>
+      return <NextLink href={card.href} data-edition-scroll data-testid={`hero-bento-${card.key}`} className={"group relative isolate flex h-full min-h-[11rem] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#9fb9dd]/35 p-4 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:p-5 "+tone}>
         <span data-edition-orbit aria-hidden className="absolute -right-16 -top-24 h-64 w-64 rounded-full border border-current opacity-10"/>
         <span aria-hidden className="absolute -right-8 -top-16 h-44 w-44 rounded-full border border-current opacity-10"/>
         <span className="relative z-10 flex items-start justify-between gap-2">
@@ -31,7 +32,7 @@ export function HeroBento({cards,label,conceptLabel}: {cards:Card[];label:string
          <m.span layout="position" className="mt-1 block text-xs leading-snug">{card.detail}</m.span>
          {card.conceptual&&<m.span layout="position" className="mt-2 block text-[0.65rem] font-medium">{conceptLabel}</m.span>}
         </span>
-      </a>
+      </NextLink>
     }}
   </FluidBento>;
 }

@@ -45,7 +45,7 @@ try {
     assert.ok(await page.locator("#benefices-kl").count());
     assert.ok(await page.locator('a[href="/'+locale+'/inscription"]').count());
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"horizontal overflow");
-    const navAction=page.locator("nav[aria-label=Principale] a").filter({hasText:locale==="fr"?"Démo":"Demo"});
+    const navAction=page.getByTestId("nav-diagnostic").first();
     assert.ok(await navAction.first().isVisible(),"demo nav CTA hidden");
     const flow=page.getByTestId("connected-school");
     assert.ok(await flow.getByTestId("workflow-logo").locator('img[alt="KLASSCI"]').isVisible(),"the brand mark is the convergence hub");

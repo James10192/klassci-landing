@@ -1,4 +1,5 @@
 "use client";
+import NextLink from "next/link";
 
 import Image from "next/image";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
@@ -58,7 +59,7 @@ function StoryOutcome({story,locale,demo,onDemo,dark=false,inline=false}:Props&{
     <div className="max-w-lg"><span data-result-rule aria-hidden className="mb-3 block h-0.5 w-16 origin-left rounded-full bg-[#f58220]"/><p className="text-lg font-semibold leading-snug sm:text-xl" style={{color:dark?"#fff":"#101c35"}}>{item.outcome}</p></div>
     <div className="flex flex-wrap items-center gap-3">
       {tutorial&&<a href={tutorial} target="_blank" rel="noopener noreferrer" data-testid={`story-tutorial-${story}`} onClick={()=>track("home_tutorial_click",{situation:story,locale})} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline" style={{color:dark?"#fff":"#0453cb"}}><Play className="h-4 w-4" aria-hidden/>{s.watchTutorial}</a>}
-      <a href={demo} onClick={onDemo} className={"group inline-flex min-h-12 items-center justify-between gap-5 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors "+(dark?"bg-white text-[#101c35] hover:bg-[#e6efff]":"bg-[#0453cb] text-white hover:bg-[#0340a0]")}>{s.demo}<ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" aria-hidden/></a>
+      <NextLink href={demo} onClick={onDemo} className={"group inline-flex min-h-12 items-center justify-between gap-5 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors "+(dark?"bg-white text-[#101c35] hover:bg-[#e6efff]":"bg-[#0453cb] text-white hover:bg-[#0340a0]")}>{s.demo}<ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" aria-hidden/></NextLink>
     </div>
   </div>;
 }
@@ -68,7 +69,7 @@ function Response({story,locale,dark=false}:Pick<Props,"story"|"locale">&{dark?:
   return <div>
     <p className="text-[11px] font-semibold uppercase tracking-[.12em]" style={{color:dark?"#ffc58f":"#0453cb"}}>{s.after}</p>
     <p className="mt-3 text-base leading-relaxed" style={{color:dark?"#e2edff":"#26374f"}}>{item.response}</p>
-    <a href={`/${locale}${destinations[story]}`} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline" style={{color:dark?"#fff":"#0453cb"}}>{item.link}<ArrowRight className="h-4 w-4" aria-hidden/></a>
+    <NextLink href={`/${locale}${destinations[story]}`} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline" style={{color:dark?"#fff":"#0453cb"}}>{item.link}<ArrowRight className="h-4 w-4" aria-hidden/></NextLink>
   </div>;
 }
 

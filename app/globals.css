@@ -617,3 +617,7 @@ html.dark .gradient-text {
 @media (prefers-reduced-motion: reduce) {
   :is([data-testimonial-photo],[data-testimonial-card],[data-testimonial-point],[data-folder-sleeve],[data-story-visual],[data-step-rule],[data-step-content],[data-result-rule],[data-edition-icon],[data-edition-copy],[data-edition-orbit],[data-impact-content],[data-impact-badge],[data-tool-arrow],[data-close-orbit],[data-close-rule]) { transform: none !important; opacity: 1 !important; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-approach-line],[data-approach-inner],[data-close-tile],[data-journey-panel]) { transform:none!important; opacity:1!important; }
+}

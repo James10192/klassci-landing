@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import {installHomeScrollScenes} from "./home-scroll-scenes";
 
-const marketingPath=/^\/(fr|en)(?:\/(?:universite|grande-ecole|college|lms|solutions(?:\/[^/]+)?|securite|a-propos))?\/?$/;
+const marketingPath=/^\/(fr|en)(?:\/(?:universite|grande-ecole|college|lms|nanan|demonstration|diagnostic|outils(?:\/[^/]+)?|solutions(?:\/[^/]+)?|securite|a-propos))?\/?$/;
 
 /**
  * ScrollTrigger patterns from https://gsap.com/scroll/ and

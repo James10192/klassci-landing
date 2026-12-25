@@ -251,7 +251,7 @@
         ],
         "outro": "L'objectif est simple : mieux accompagner chaque étudiant sans disperser les informations sensibles dans des fichiers séparés."
       },
-      "ctaPrimary": "Demander une démo",
+      "ctaPrimary": "Demander un diagnostic gratuit",
       "ctaSecondary": "Voir les tarifs",
       "close": "Fermer"
     }
@@ -588,8 +588,8 @@
     ]
   },
   "contact": {
-    "title": "Demandez une démonstration",
-    "intro": "Vous avez des questions ou souhaitez voir KLASSCI en action ? Remplissez le formulaire et notre équipe vous recontactera sous 24h.",
+    "title": "Demandez un diagnostic gratuit",
+    "intro": "Échangeons sur les besoins de votre établissement et les solutions possibles.",
     "info": {
       "email": "klassci@africandigitconsulting.com",
       "location": "Abidjan, Côte d'Ivoire",
