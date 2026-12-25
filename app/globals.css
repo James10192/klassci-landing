@@ -523,3 +523,19 @@ html.dark .gradient-text {
 @media(max-width:639px){.editorial-main-stage::before{clip-path:polygon(0 0,88% 0,100% 5%,100% 100%,0 100%);}.editorial-title{font-size:clamp(2.5rem,10vw,3.6rem);}}
 
 @media(max-width:639px){.story-feature::before{clip-path:none;}}
+
+/* Product evidence is presented as a window into KLASSCI, not a card with a
+   thumbnail. The screenshot is clipped only in-page; the dialog is complete. */
+.story-proof-stage .story-parallax-frame {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #edf3fc;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .story-proof-stage .story-parallax-layer { margin-block: -24px; padding-block: 24px; }
+}
+[data-proof-layout="enseignement"] .story-proof-tabs { flex-direction: column; align-items: stretch; }
+@media(max-width:1023px) {
+  [data-proof-layout="enseignement"] .story-proof-tabs { flex-direction: row; }
+}

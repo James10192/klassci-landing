@@ -3,7 +3,6 @@
 import Image from "next/image";
 import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
 import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
-import Play from "lucide-react/dist/esm/icons/play";
 import GraduationCap from "lucide-react/dist/esm/icons/graduation-cap";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
@@ -12,12 +11,11 @@ import { SiteNav } from "@/components/sections/site-nav";
 import { FluidBento } from "@/components/universe/fluid-bento";
 import { m, useReducedMotion } from "framer-motion";
 import { editorialAssets } from "@/lib/marketing/editorial-assets";
-import {HeroFeatureMotion, ScrollProgress, Reveal, SceneParallax, ChapterProgress} from "@/components/universe/story-motion";
-import { StoryProofGallery } from "@/components/universe/story-proof-gallery";
+import {HeroFeatureMotion, ScrollProgress, Reveal} from "@/components/universe/story-motion";
+import { StoryChapter } from "@/components/universe/story-chapter";
 import { UniversityImpact } from "@/components/universe/university-impact";
 import { HeroBento } from "@/components/universe/hero-bento";
 import { demoPath } from "@/lib/marketing/demo-booking";
-import { storyTutorials } from "@/lib/marketing/story-tutorials";
 import { homeStory, storyKeys, type StoryKey } from "@/lib/marketing/home-story";
 import { track } from "@/lib/analytics/track";
 import { navigationMarketing } from "@/lib/navigation";
@@ -28,13 +26,6 @@ const DOORS = [
   {key:"college",href:"/college",image:"/img/college/current-dashboard.png"},
   {key:"lms",href:"/lms",image:"/img/impact/virtual-class.svg"},
 ] as const;
-
-const VISUALS = {
-  finance: {position:"50% 45%",href:"/solutions/finance"},
-  scolarite: {position:"50% 45%",href:"/solutions/scolarite"},
-  gouvernance: {position:"50% 45%",href:"/solutions/gouvernance"},
-  enseignement: {position:"50% 40%",href:"/solutions/scolarite"},
-} as const;
 
 const FOLDER_TONES = ["bg-[#0453cb] text-white","bg-bg-card text-text border border-border","bg-[#f58220] text-[#101c35]","bg-[#e6efff] text-[#09264e]"] as const;
 
@@ -124,57 +115,7 @@ export function UniverseHub({bandeauEtablissements}: {bandeauEtablissements?: Re
       {bandeauEtablissements}
 
       <div id="benefices-kl" className="scroll-mt-20">
-        {storyKeys.map((key,i)=>{
-          const item=s.scenes[key],visual=VISUALS[key];
-          const tutorial=storyTutorials[locale][key];
-          return <section key={key} id={`probleme-${key}`} data-testid={`home-problem-${key}`} aria-labelledby={`story-title-${key}`}
-            className={"scroll-mt-20 border-t border-border "+(i%2===0?"bg-bg":"bg-bg-alt")}>
-            <div className={wide+" py-16 md:py-24 lg:py-28"}>
-              <ChapterProgress>
-                <Reveal>
-                  <article data-testid={`story-problem-${key}`} className="story-feature relative isolate grid min-h-[19rem] items-center gap-6 rounded-[2rem] bg-[#0453cb] text-white sm:gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]">
-                    <div className="min-w-0 px-6 pb-2 pt-9 sm:px-10 sm:pt-12 lg:py-14">
-                      <p className="flex flex-wrap items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[.1em] text-white"><span className="rounded-full bg-[#f58220] px-3 py-1.5 text-[#101c35]">{s.before}</span><span>0{i+1} / {item.role}</span></p>
-                      <h2 id={`story-title-${key}`} className="mt-6 max-w-[21ch] font-sans text-[clamp(2rem,3.8vw,3.65rem)] font-semibold leading-[1.04] tracking-tight" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif",fontWeight:600}}>{item.headline}</h2>
-                      <p className="mt-5 max-w-[55ch] text-base leading-relaxed text-[#f2f6ff] md:text-lg" style={{color:"#f2f6ff"}}>{item.pain}</p>
-                    </div>
-                    <div className="relative m-4 mt-0 min-h-[15rem] overflow-hidden rounded-[1.5rem] bg-[#0340a0] sm:m-5 lg:m-7 lg:ml-0 lg:self-stretch">
-                      {editorialAssets.situations[key]?<SceneParallax><Image src={editorialAssets.situations[key]!} fill alt="" sizes="(max-width:1023px) 92vw, 43vw" quality={80} className="object-cover" style={{objectPosition:visual.position}}/></SceneParallax>:<SceneParallax><div data-testid={`story-text-${key}`} className="flex h-full flex-col justify-center px-6 py-8 sm:px-8"><span className="font-mono text-xs font-semibold uppercase tracking-wider text-white">{s.situation}</span><p className="mt-4 max-w-[15ch] font-sans text-[clamp(1.65rem,3vw,2.75rem)] font-semibold leading-[1.05] tracking-tight" style={{color:"#fff"}}>{item.short}</p><span aria-hidden className="mt-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#f58220] text-[#101c35]"><ArrowRight className="h-5 w-5 rotate-90"/></span></div></SceneParallax>}
-                    </div>
-                  </article>
-                </Reveal>
-              </ChapterProgress>
-              <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
-                <Reveal direction="left" className="min-w-0">
-                  <article className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-bg-card" data-testid={`story-solution-${key}`}>
-                    <StoryProofGallery story={key} locale={locale}/>
-                    <div className="flex flex-1 flex-col p-6">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{s.evidence}</p>
-                      <p className="mt-3 text-base leading-relaxed text-text">{item.response}</p>
-                      <a href={`/${locale}${visual.href}`} className="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-sm font-semibold text-accent hover:underline">{item.link}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden/></a>
-                    </div>
-                  </article>
-                </Reveal>
-                <Reveal delay={.12} className="flex min-w-0 flex-col gap-4">
-                  <article className="flex-1 rounded-[1.5rem] border border-border bg-bg-card p-6 sm:p-7" data-testid={`story-practical-${key}`}>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-wide text-text-secondary">{s.practical}</p>
-                    <h3 className="mt-3 font-sans text-2xl font-semibold leading-tight" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif",fontWeight:600}}>{s.steps}</h3>
-                    <ol className="mt-5 space-y-4">
-                      {item.moves.map((move,j)=><li key={move} className="flex items-start gap-3 border-t border-border pt-4"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#e6efff] font-mono text-xs font-semibold text-[#0340a0]">0{j+1}</span><div><p className="text-sm font-semibold text-text" style={{fontWeight:600}}>{move}</p><p className="mt-1 text-sm leading-relaxed text-text-secondary">{item.details[j]}</p></div></li>)}
-                    </ol>
-                  </article>
-                  <article className="flex flex-col justify-between rounded-[1.5rem] bg-[#f58220] p-6 text-[#101c35] sm:p-7" data-testid={`story-outcome-${key}`}>
-                    <div><p className="font-mono text-xs font-semibold uppercase tracking-wide" style={{color:"#101c35"}}>{s.outcomeLabel}</p><p className="mt-5 font-sans text-[clamp(1.6rem,2.4vw,2.2rem)] font-semibold leading-[1.08] tracking-tight" style={{color:"#101c35"}}>{item.outcome}</p></div>
-                    <div className="mt-8 grid gap-3">
-                      {tutorial&&<a href={tutorial} target="_blank" rel="noopener noreferrer" onClick={()=>track("home_tutorial_click",{situation:key,locale})} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#101c35] px-4 text-sm font-semibold text-[#101c35] hover:underline" data-testid={`story-tutorial-${key}`}><Play className="h-4 w-4" aria-hidden/>{s.watchTutorial}</a>}
-                      <a href={demo} className="group inline-flex min-h-12 items-center justify-between gap-2 rounded-full bg-[#101c35] px-4 py-2 text-sm font-semibold text-white hover:bg-[#09264e]" onClick={()=>trackDemo("hub_benefits_demo")}>{s.demo}<ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-0.5" aria-hidden/></a>
-                    </div>
-                  </article>
-                </Reveal>
-              </div>
-            </div>
-          </section>;
-        })}
+        {storyKeys.map(key=><StoryChapter key={key} story={key} locale={locale} demo={demo} onDemo={()=>trackDemo("hub_benefits_demo")}/>)}
       </div>
 
       <section data-testid="home-learn" className="border-t border-border bg-bg py-14 md:py-20">

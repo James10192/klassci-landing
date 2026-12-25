@@ -30,6 +30,8 @@ try {
     const navAction=page.locator("nav[aria-label=Principale] a").filter({hasText:locale==="fr"?"Démo":"Demo"});
     assert.ok(await navAction.first().isVisible(),"demo nav CTA hidden");
     const chapters=["finance","scolarite","gouvernance","enseignement"];
+    const layouts=await page.locator("[data-layout]").evaluateAll(elements=>elements.map(el=>el.getAttribute("data-layout")).filter(v=>["finance-console","jury-dossier","audit-investigation","teaching-planning"].includes(v)));
+    assert.equal(new Set(layouts).size,4,"distinct editorial layouts");
     for(const key of chapters){
       const choice=page.getByTestId("home-scene-"+key);
       await choice.click();
@@ -40,35 +42,66 @@ try {
       const problem=page.getByTestId("story-problem-"+key),solution=page.getByTestId("story-solution-"+key);
       assert.equal(await page.getByTestId("story-practical-"+key).locator("li").count(),3,"three explained workflows");
       assert.ok(await page.getByTestId("story-outcome-"+key).locator("a").count(),"outcome has a relevant CTA");
-      const context=problem.getByTestId("scene-parallax-layer");
-      await context.scrollIntoViewIfNeeded();
       const picture=problem.locator("img");
       if(await picture.count()){
         await picture.evaluate(img=>img.decode());
         assert.ok(await picture.evaluate(img=>img.naturalWidth>0));
         assert.doesNotMatch(await picture.getAttribute("src"),/odd-|scenarios%2F.*svg/,"no recycled imagery");
-      }else assert.ok(await problem.getByTestId("story-text-"+key).isVisible(),"text-only story until new generated photo arrives");
-      assert.equal(await problem.getByTestId("scene-parallax-layer").evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables image parallax");
+        assert.equal(await problem.getByTestId("scene-parallax-layer").evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables image parallax");
+      }else assert.ok(await problem.locator("h2").isVisible(),"problem remains readable until new photography arrives");
       {
         const evidence=solution.locator("img");
         await evidence.scrollIntoViewIfNeeded();
         await evidence.evaluate(img=>img.decode());
         if(await picture.count()) assert.notEqual(await picture.getAttribute("src"),await evidence.getAttribute("src"),"problem and solution remain distinct");
         const gallery=solution.getByTestId("story-gallery-"+key);
-        const tabs=gallery.getByRole("button");
+        const tabs=gallery.getByRole("group").getByRole("button");
         assert.ok(await tabs.count()>=2);
         for(const tab of await tabs.all()){
           await tab.click();
           assert.equal(await tab.getAttribute("aria-pressed"),"true");
-          const img=gallery.locator("img");
+          const img=gallery.getByTestId("story-proof-open-"+key).locator("img");
           await img.evaluate(image=>image.decode());
           assert.ok(await img.evaluate(image=>image.naturalWidth>0));
-          assert.match(await gallery.locator("a").getAttribute("href"),/^\/img\/proofs\/.+\.webp$/);
+          const opener=gallery.getByTestId("story-proof-open-"+key);
+          const dialog=gallery.getByTestId("story-proof-dialog-"+key);
+          const originalUrl=page.url(), tabsBefore=page.context().pages().length, overflowBefore=await page.evaluate(()=>document.body.style.overflow);
+          await opener.click();
+          await dialog.waitFor({state:"visible"});
+          assert.equal(await dialog.evaluate(el=>el.open),true,"native modal opens");
+          assert.equal(page.url(),originalUrl,"no navigation");
+          assert.equal(page.context().pages().length,tabsBefore,"no new tab");
+          const modalImage=dialog.locator("img");
+          await modalImage.evaluate(image=>image.decode());
+          assert.equal(await modalImage.getAttribute("alt"),await img.getAttribute("alt"));
+          assert.match(await modalImage.getAttribute("src"),/^\/img\/proofs\/.+\.webp$/);
+          const zoom=dialog.getByTestId("proof-dialog-zoom");
+          await zoom.click();
+          assert.equal(await zoom.getAttribute("aria-pressed"),"true");
+          await zoom.click();
+          assert.equal(await zoom.getAttribute("aria-pressed"),"false");
+          await page.keyboard.press("Escape");
+          await dialog.waitFor({state:"hidden"});
+          assert.equal(await opener.evaluate(el=>document.activeElement===el),true,"focus restored");
+          await page.waitForFunction(v=>document.body.style.overflow===v,overflowBefore);
+          assert.equal(await page.evaluate(()=>document.body.style.overflow),overflowBefore,"body scroll restored");
+
         }
         await tabs.first().click();
+        const trigger=gallery.getByTestId("story-proof-open-"+key);
+        await trigger.focus();
+        await page.keyboard.press("Enter");
+        const modal=gallery.getByTestId("story-proof-dialog-"+key);
+        await modal.waitFor({state:"visible"});
+        await modal.locator("img").evaluate(image=>image.decode());
+        if(key==="finance") await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-proof-dialog.png"});
+        await modal.getByTestId("proof-dialog-close").click();
+        await modal.waitFor({state:"hidden"});
+        assert.equal(await trigger.evaluate(el=>document.activeElement===el),true);
       }
       assert.equal(await page.getByTestId("story-tutorial-"+key).count(),0,"no tutorial CTA before a published link");
       await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-"+key+".png",animations:"disabled"});
+      if(name==="desktop") await page.getByTestId("home-problem-"+key).screenshot({path:"audit-accueil/"+locale+"-chapter-"+key+".png",animations:"disabled"});
     }
     assert.equal(await page.getByTestId("story-parallax-layer").first().evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables parallax");
     await page.getByTestId("home-scene-link").click();
@@ -153,13 +186,15 @@ try {
    // Scroll-linked proof: an actual non-interactive image moves while its
    // section stays in normal document flow. Reduced motion is tested below.
    const sceneLayer=animated.getByTestId("scene-parallax-layer").first();
-   await sceneLayer.scrollIntoViewIfNeeded();
-   await animated.waitForTimeout(200);
-   const beforeScene=await sceneLayer.evaluate(el=>getComputedStyle(el).transform);
-   await animated.evaluate(()=>window.scrollBy(0,280));
-   await animated.waitForTimeout(300);
-   const afterScene=await sceneLayer.evaluate(el=>getComputedStyle(el).transform);
-   assert.notEqual(beforeScene,afterScene,"context image has independent scroll-linked parallax");
+   if(await sceneLayer.count()){
+     await sceneLayer.scrollIntoViewIfNeeded();
+     await animated.waitForTimeout(200);
+     const beforeScene=await sceneLayer.evaluate(el=>getComputedStyle(el).transform);
+     await animated.evaluate(()=>window.scrollBy(0,280));
+     await animated.waitForTimeout(300);
+     const afterScene=await sceneLayer.evaluate(el=>getComputedStyle(el).transform);
+     assert.notEqual(beforeScene,afterScene,"context image has independent scroll-linked parallax");
+   }
    const layer=animated.getByTestId("story-parallax-layer").first();
    await layer.scrollIntoViewIfNeeded();
    await animated.waitForTimeout(200);
