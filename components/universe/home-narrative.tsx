@@ -38,6 +38,9 @@ export function ConnectedSchool({locale}:{locale:Locale}){
       id:"klassci-convergence",trigger:el,start:desktop?"top 20%":"top 84%",
       end:desktop?()=>"+="+Math.max(480,Math.round(innerHeight*.70)):"bottom 32%",
       pin:desktop,scrub:.55,anticipatePin:desktop?1:0,invalidateOnRefresh:true,
+      // Expose the real computed scroll interval (updated whenever GSAP
+      // refreshes after resize/fonts), not a hard-coded document offset.
+      onRefresh:self=>{el.dataset.flowScrollStart=String(self.start);el.dataset.flowScrollEnd=String(self.end);},
     }});
     tl.addLabel("sources",0)
       .fromTo("[data-flow-source-icon]",{scale:.85,opacity:.75},{scale:1,opacity:1,stagger:.07,duration:.38},"sources")
@@ -46,7 +49,7 @@ export function ConnectedSchool({locale}:{locale:Locale}){
       .fromTo("[data-flow-check]",{scale:.7,opacity:.45},{scale:1,opacity:1,stagger:.12,duration:.42},.91)
       .fromTo("[data-flow-progress]",{scaleX:0},{scaleX:1,duration:1.85,transformOrigin:"left center"},0);
    });
-   return ()=>mm.revert();
+   return ()=>{mm.revert();delete el.dataset.flowScrollStart;delete el.dataset.flowScrollEnd;};
  },{scope:stage});
  const sourceRefs=useMemo(()=>Array.from({length:6},()=>createRef<HTMLDivElement>()),[]);
  const fragments=[
