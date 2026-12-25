@@ -175,8 +175,8 @@ export function NananPage({ locale }: { locale: Locale }) {
   // context animates only a changed role's illustrative response.
   useGSAP(() => {
     if (!panel.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.fromTo("[data-nanan-reply]", { y: 10, opacity: .5 }, {
-      y: 0, opacity: 1, duration: .35, ease: "power2.out", stagger: .06, clearProps: "transform,opacity",
+    gsap.fromTo("[data-nanan-reply]", { y: 10 }, {
+      y: 0, duration: .35, ease: "power2.out", stagger: .06, clearProps: "transform",
     });
   }, { scope: panel, dependencies: [role], revertOnUpdate: true });
 
@@ -222,7 +222,7 @@ export function NananPage({ locale }: { locale: Locale }) {
                   </div>
                   <span className="inline-flex items-center gap-1 rounded-full border border-[#dbe4ee] px-2.5 py-1.5 text-[11px] font-medium text-[#526681]"><span className="size-1.5 rounded-full bg-[#f58220]"/>{t.conversation}</span>
                 </div>
-                <p className="mt-5 text-[11px] font-bold uppercase tracking-widest text-[#6f829c]">{t.examples}</p>
+                <p className="mt-5 text-[11px] font-bold uppercase tracking-widest text-[#526681]">{t.examples}</p>
                 <div role="group" aria-label={t.examples} className="mt-2 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
                   {roles.map(({key, Icon}) => (
                     <button data-testid={`nanan-role-${key}`} key={key} type="button" aria-pressed={role===key} onClick={()=>setRole(key)} className={`inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-xs font-semibold leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0453cb] ${role===key?"border-[#0453cb] bg-[#eaf2ff] text-[#0453cb]":"border-[#e0e7f0] text-[#455a74] hover:bg-[#f3f7fc]"}`}>
@@ -237,7 +237,7 @@ export function NananPage({ locale }: { locale: Locale }) {
                     <ol className="space-y-2">{scenario.steps.map(step=><li className="flex items-center gap-2 text-xs font-medium text-[#3a506b]" key={step}><span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#dff1e8] text-[#116149]"><Check aria-hidden className="size-3"/></span>{step}</li>)}</ol>
                   </div>
                   <div data-nanan-reply className="rounded-xl border border-[#dce6f1] bg-white p-3">
-                    <p className="flex items-center gap-2 text-xs font-semibold text-[#0453cb]"><NananMark className="size-6"/>{t.from} <span className="font-normal text-[#657a93]">· {t.reply}</span></p>
+                    <p className="flex items-center gap-2 text-xs font-semibold text-[#0453cb]"><NananMark className="size-6"/>{t.from} <span className="font-normal text-[#526681]">· {t.reply}</span></p>
                     <p className="mt-2 text-sm leading-relaxed text-[#263d5e]">{scenario.result}</p>
                     <div className="mt-3 grid grid-cols-2 gap-2">{scenario.stats.map(stat=><div key={stat.label} className="min-w-0 rounded-lg border border-[#dce6f1] bg-[#f8fbff] p-2.5"><p className="text-[11px] leading-snug text-[#526681]">{stat.label}</p><p className="mt-1 text-xl font-semibold tabular-nums text-[#0453cb]">{stat.value}</p></div>)}</div>
                     <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-[#526681]"><ChevronRight aria-hidden className="mt-0.5 size-3 shrink-0 text-[#f58220]"/><span><strong>{t.next} :</strong> {scenario.next}</span></p>
@@ -261,7 +261,7 @@ export function NananPage({ locale }: { locale: Locale }) {
               {t.workflow.map((item,i)=>{const Icon=workflowIcons[i];return <article data-gsap-reveal data-gsap-delay={i*.07} key={item.title} className="rounded-2xl border border-[#dce6f1] bg-[#f3f7fc] p-6"><div className="flex items-center justify-between"><span className="grid size-11 place-items-center rounded-xl bg-white text-[#0453cb]"><Icon aria-hidden className="size-5"/></span><span className="font-mono text-xs font-semibold text-[#0453cb]">0{i+1}</span></div><h3 className="mt-5 text-xl font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-[#3a506b]">{item.text}</p></article>;})}
             </div>
             <div data-gsap-stage className="relative mt-12 grid min-w-0 overflow-hidden rounded-[1.8rem] bg-[#0b3265] p-6 text-white md:p-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-10">
-              <div className="min-w-0"><p className="mb-3 text-xs font-bold uppercase tracking-widest text-[#f6b67c]">KLASSCI · Nanan</p><h3 className="font-sans text-3xl font-semibold leading-tight text-white md:text-4xl">{t.proposal}</h3><p className="mt-4 text-sm text-[#d1e4ff]">{t.proposalLabel}</p><p className="mt-2 text-xl font-medium">{t.proposalPrompt}</p></div>
+              <div className="min-w-0"><p className="mb-3 text-xs font-bold uppercase tracking-widest text-[#f6b67c]">KLASSCI · Nanan</p><h3 className="font-sans text-3xl font-semibold leading-tight text-white md:text-4xl">{t.proposal}</h3><p className="mt-4 text-sm text-[#d1e4ff]">{t.proposalLabel}</p><p className="mt-2 text-xl font-medium text-white" style={{color:"#fff"}}>{t.proposalPrompt}</p></div>
               <div className="mt-6 min-w-0 rounded-2xl border border-white/15 bg-white p-4 text-[#101c35] shadow-xl sm:p-5 lg:mt-0">
                 <div className="flex min-w-0 items-center justify-between gap-2"><span className="flex items-center gap-1.5 text-xs font-bold text-[#0453cb]"><ClipboardCheck aria-hidden className="size-4 shrink-0"/>{locale==="fr"?"Aperçu":"Preview"}</span><span className="text-[10px] font-medium text-[#526681]">{t.proposalNote}</span></div>
                 <div className="mt-3 divide-y divide-[#e0e7f1] rounded-lg border border-[#dce6f1]">

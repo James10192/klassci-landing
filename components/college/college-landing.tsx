@@ -114,7 +114,7 @@ export function CollegeLanding() {
     { cle: "docs", libelle: t("nav.docs"), href: docsHref, icone: BookOpen },
   ]}/>
 
-        <section className="relative min-h-screen pt-[5.5rem]">
+        <section className="relative min-h-[85vh] pt-[5.5rem]">
           <div className="absolute inset-0" aria-hidden>
             <div className="college-grid absolute inset-0" />
             <div className="absolute left-1/2 top-24 h-[34rem] w-[72rem] -translate-x-1/2 rounded-[3rem] bg-[linear-gradient(135deg,rgba(4,83,203,0.16),rgba(245,130,32,0.12))] [clip-path:polygon(0_12%,92%_0,100%_72%,12%_100%)]" />
@@ -128,7 +128,7 @@ export function CollegeLanding() {
                 id="college-launch-offer"
                 data-offer="launch"
                 href="#tarifs"
-                className="offer-spotlight mb-4 inline-flex w-full max-w-full flex-col rounded-2xl border border-brand-orange/35 bg-[linear-gradient(110deg,#eaf3ff_0%,#fff7ed_60%,#f5f8ff_100%)] bg-blend-multiply px-4 py-3 text-left shadow-[0_18px_35px_rgba(4,83,203,0.18)] md:max-w-[42rem] md:p-4"
+                className="offer-spotlight mb-4 inline-flex w-full max-w-full flex-col rounded-xl border border-brand-orange/35 bg-[linear-gradient(110deg,#eaf3ff_0%,#fff7ed_60%,#f5f8ff_100%)] bg-blend-multiply px-3 py-2 text-left shadow-sm md:max-w-[42rem] md:p-3"
               >
                 <span className="offer-pill inline-flex items-center gap-2 rounded-full border border-brand-orange/50 bg-brand-orange px-2.5 py-1 text-[0.65rem] font-semibold text-white uppercase tracking-[0.08em]">
                   {locale === "en" ? "Now live" : "Disponible maintenant"}
@@ -144,7 +144,7 @@ export function CollegeLanding() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                 </span>
               </a>
-              <h1 className="max-w-[12ch] font-serif text-[clamp(2.7rem,7vw,5.3rem)] font-light leading-none text-[#0f3f8c] dark:text-white">
+              <h1 className="max-w-[13ch] font-sans font-semibold text-[clamp(2.6rem,5.8vw,4.8rem)] leading-[1.03] tracking-[-.04em] text-[#0f3f8c] dark:text-white">
                 {t("hero.title")}
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">

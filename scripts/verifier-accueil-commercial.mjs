@@ -232,7 +232,7 @@ try {
    await animated.evaluate(y=>window.scrollTo({top:y+40,behavior:"instant"}),at);
    await animated.waitForFunction(()=>getComputedStyle(document.querySelector('[data-testid="workflow-stage"]')).position==="fixed");
    await animated.waitForTimeout(1300);
-   const a=await flow.locator("[data-flow-outcome]").last().evaluate(el=>Number(getComputedStyle(el).opacity));
+   const a=await flow.locator("[data-flow-outcome]").last().evaluate(el=>getComputedStyle(el).clipPath);
    const pinned1=await flow.evaluate(el=>el.getBoundingClientRect().top);
    await animated.screenshot({path:"audit-accueil/fr-flow-start.png"});
    // Scroll in stages, as a real visitor would; layout anchoring can adjust
@@ -241,9 +241,9 @@ try {
      await animated.evaluate(y=>window.scrollTo({top:y,behavior:"instant"}),at+step);
      await animated.waitForTimeout(1200);
    }
-   const b=await flow.locator("[data-flow-outcome]").last().evaluate(el=>Number(getComputedStyle(el).opacity));
+   const b=await flow.locator("[data-flow-outcome]").last().evaluate(el=>getComputedStyle(el).clipPath);
    const pinned2=await flow.evaluate(el=>el.getBoundingClientRect().top);
-   assert.ok(b>a+.25,`actual scroll reveals the final outcomes dramatically (${a} → ${b})`);
+   assert.notEqual(a,b,`actual scroll reveals the final outcomes through an accessible mask (${a} → ${b})`);
    assert.ok(Math.abs(pinned1-pinned2)<4,`story remains pinned while scrolling (${pinned1} → ${pinned2})`);
    await animated.screenshot({path:"audit-accueil/fr-flow-end.png"});
    await animated.evaluate(()=>window.scrollTo(0,0));

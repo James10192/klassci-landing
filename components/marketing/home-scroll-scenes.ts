@@ -19,8 +19,8 @@ export function installHomeScrollScenes(root:HTMLElement,gsap:typeof GSAP,deskto
  for(const [i,button] of all("[data-folder-scroll]").entries()){
    const sleeve=one("[data-folder-sleeve]",button);
    if(!sleeve)continue;
-   gsap.fromTo(sleeve,{y:desktop?44+i*12:30,scale:desktop?.86:.94,opacity:.68},
-     {y:0,scale:1,opacity:1,ease:"none",scrollTrigger:play(button)});
+   gsap.fromTo(sleeve,{y:desktop?44+i*12:30,scale:desktop?.86:.94},
+     {y:0,scale:1,ease:"none",scrollTrigger:play(button)});
  }
  // Four distinct proof chapters: console glides in, jury document unfolds,
  // audit arrives diagonally, teaching board settles from above. The reveal
@@ -38,15 +38,15 @@ export function installHomeScrollScenes(root:HTMLElement,gsap:typeof GSAP,deskto
      const stage=visual.parentElement!;
      const motion=proofMotion[story];
      if(motion){
-       gsap.fromTo(visual,{x:desktop?motion.x:0,y:desktop?motion.y:(motion.y<0?-20:28),scale:desktop?motion.scale:.94,rotation:desktop?motion.rotation:0,opacity:.80},
-         {x:0,y:0,scale:1,rotation:0,opacity:1,ease:"none",scrollTrigger:play(stage,"top 96%","center 54%")});
+       gsap.fromTo(visual,{x:desktop?motion.x:0,y:desktop?motion.y:(motion.y<0?-20:28),scale:desktop?motion.scale:.94,rotation:desktop?motion.rotation:0},
+         {x:0,y:0,scale:1,rotation:0,ease:"none",scrollTrigger:play(stage,"top 96%","center 54%")});
      }
    }
    for(const [i,step] of all("[data-story-step]",chapter).entries()){
      const rail=one("[data-step-rule]",step),label=one("[data-step-content]",step);
      const tl=gsap.timeline({defaults:{ease:"none"},scrollTrigger:play(step,"top 95%","top 56%")});
      if(rail)tl.fromTo(rail,{scaleX:0},{scaleX:1,duration:.55,transformOrigin:"left center"},0);
-     if(label)tl.fromTo(label,{y:desktop?34+i*8:20,opacity:.72},{y:0,opacity:1,duration:1},.08);
+     if(label)tl.fromTo(label,{y:desktop?34+i*8:20},{y:0,duration:1},.08);
    }
    const outcome=one("[data-story-result]",chapter);
    if(outcome){
@@ -77,7 +77,7 @@ export function installHomeScrollScenes(root:HTMLElement,gsap:typeof GSAP,deskto
  for(const [i,card] of all("[data-impact-scroll]").entries()){
    const content=one("[data-impact-content]",card),badge=one("[data-impact-badge]",card);
    const tl=gsap.timeline({defaults:{ease:"none"},scrollTrigger:play(card,"top 98%","center 59%")});
-   if(content)tl.fromTo(content,{y:desktop?18+(i%3)*3:15,scale:.94,opacity:.76},{y:0,scale:1,opacity:1,duration:1},0);
+   if(content)tl.fromTo(content,{y:desktop?18+(i%3)*3:15,scale:.94},{y:0,scale:1,duration:1},0);
    if(badge)tl.fromTo(badge,{scale:.74},{scale:1,duration:.65,transformOrigin:"left center"},.12);
  }
  // Resources: an arrow travels towards the edge of each independent link.

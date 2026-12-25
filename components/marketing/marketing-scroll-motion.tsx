@@ -32,7 +32,7 @@ export function MarketingScrollMotion(){
        root.querySelectorAll<HTMLElement>("[data-gsap-title]").forEach(el=>{
          const split=SplitText.create(el,{
            type:"lines,words",mask:"lines",autoSplit:true,aria:"auto",
-           onSplit(self){return gsap.fromTo(self.words,{yPercent:112,opacity:.35},{yPercent:0,opacity:1,stagger:.045,duration:.7,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 86%",toggleActions:"play none none reverse"}})}
+           onSplit(self){return gsap.fromTo(self.words,{yPercent:112},{yPercent:0,stagger:.045,duration:.7,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 86%",toggleActions:"play none none reverse"}})}
          });
          splits.push(split);
        });

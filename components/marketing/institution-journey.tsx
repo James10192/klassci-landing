@@ -26,7 +26,7 @@ const examples={
 } as const;
 export function InstitutionJourney({edition,locale}:{edition:Edition;locale:"fr"|"en"}){
  const root=useRef<HTMLElement>(null),[chosen,setChosen]=useState(0),t=examples[edition][locale],item=t.items[chosen];
- useGSAP(()=>{if(!root.current||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;gsap.fromTo("[data-journey-panel]",{y:14,opacity:.7},{y:0,opacity:1,duration:.43,ease:"power3.out",clearProps:"transform,opacity"})},{scope:root,dependencies:[chosen],revertOnUpdate:true});
+ useGSAP(()=>{if(!root.current||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;gsap.fromTo("[data-journey-panel]",{y:14},{y:0,duration:.43,ease:"power3.out",clearProps:"transform"})},{scope:root,dependencies:[chosen],revertOnUpdate:true});
  return <section ref={root} data-testid={`institution-journey-${edition}`} className="border-y border-[#dce6f3] bg-[#f0f5ff] py-14 text-[#101c35] md:py-20">
   <div className="container">
    <div className="grid gap-4 lg:grid-cols-[1.2fr_.8fr] lg:items-end"><h2 data-gsap-title className="max-w-[20ch] font-sans text-[clamp(2.25rem,4.2vw,4.4rem)] font-semibold leading-tight tracking-tight" style={{color:"#101c35"}}>{t.title}</h2><p className="text-sm leading-relaxed" style={{color:"#40536f"}}>{t.note}</p></div>

@@ -1,163 +1,34 @@
 "use client";
 import NextLink from "next/link";
+import {useLocale} from "next-intl";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
+import {StoryProofGallery} from "@/components/universe/story-proof-gallery";
+import {track} from "@/lib/analytics/track";
 
-import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
-import { useCallback } from "react";
-
-import { track } from "@/lib/analytics/track";
-
-interface Screenshot {
-  label: string;
-  alt: string;
-}
-
-const SCREENSHOT_FILES = [
-  "/img/dashboard/01-dashboard.png",
-  "/img/dashboard/02-students.png",
-  "/img/dashboard/03-enrolment.png",
-  "/img/dashboard/04-results.png",
-  "/img/dashboard/05-planning.png",
-  "/img/dashboard/06-attendance.png",
-  "/img/dashboard/07-lmd.png",
-  "/img/dashboard/08-staff.png",
-  "/img/dashboard/09-signin-code.png",
-];
-
-export function Hero() {
-  const t = useTranslations("hero");
-  const locale = useLocale() as "fr" | "en";
-
-  const screenshots = t.raw("screenshots") as Screenshot[];
-
-  const onPrimary = useCallback(() => {
-    track("cta_click", { location: "hero_primary", locale });
-  }, [locale]);
-
-  const onSecondary = useCallback(() => {
-    track("cta_click", { location: "hero_secondary", locale });
-  }, [locale]);
-
-  // Duplicate screenshots once to enable a seamless CSS marquee loop
-  const marqueeItems = [
-    ...screenshots.map((s, i) => ({ ...s, file: SCREENSHOT_FILES[i], key: `a-${i}` })),
-    ...screenshots.map((s, i) => ({ ...s, file: SCREENSHOT_FILES[i], key: `b-${i}` })),
-  ];
-
-  return (
-    <section
-      className="relative pt-[10rem] pb-20 overflow-hidden"
-      aria-labelledby="hero-title"
-    >
-      {/* Subtle dot grid backdrop — adds editorial texture without weight */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, var(--dot-color) 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-          maskImage:
-            "radial-gradient(ellipse at center top, black 40%, transparent 75%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse at center top, black 40%, transparent 75%)",
-        }}
-      />
-
-      <div className="container relative">
-        <h1
-          id="hero-title"
-          className="text-hero-1 max-w-[16ch] mx-auto text-center"
-        >
-          <span className="gradient-text">{t("title")}</span>
-        </h1>
-
-        <p className="mt-6 max-w-[34rem] mx-auto text-center text-hero-sub text-text-secondary">
-          {t("subtitle")}
-        </p>
-
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <NextLink
-            href={`/${locale}/demonstration`}
-            onClick={onPrimary}
-            className="relative inline-flex items-center gap-2 bg-accent text-white px-5 py-2.5 rounded text-[0.875rem] font-medium border border-accent transition-all duration-200 ease-klassci hover:bg-accent-hover hover:border-accent-hover hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(4,83,203,0.25)]"
-            style={{ letterSpacing: "-0.02em" }}
-          >
-            <span>{locale === "en" ? "Book a free consultation" : "Réserver un diagnostic gratuit"}</span>
-            <span
-              aria-hidden
-              className="absolute -inset-[3px] rounded-[6px] bg-accent opacity-0 -z-10 animate-btn-pulse"
-            />
-          </NextLink>
-
-          <a
-            href="#fonctionnalites"
-            onClick={onSecondary}
-            className="inline-flex items-center gap-2 bg-white/50 dark:bg-white/5 text-text px-5 py-2.5 rounded text-[0.875rem] font-medium border border-border transition-all duration-200 ease-klassci hover:border-border-strong hover:-translate-y-px hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
-            style={{ letterSpacing: "-0.02em" }}
-          >
-            {t("secondaryCta")}
-            <span aria-hidden className="text-text-muted">→</span>
-          </a>
-        </div>
-
-        <p className="mt-6 text-center text-[0.78rem] font-mono uppercase tracking-[0.08em] text-text-muted">
-          {t("note")}
-        </p>
-        <div className="mt-5 text-center"><NextLink href={`/${locale}/grande-ecole`} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">{locale === "en" ? "Running a higher education school? Explore our dedicated page" : "Vous dirigez une grande école ? Découvrez votre parcours dédié"} →</NextLink></div>
-      </div>
-
-      {/* Marquee — 9 screenshots scrolling horizontally, paused on hover */}
-      <div className="relative mt-16 -mx-[calc(50vw-50%)] w-screen overflow-hidden marquee-fade py-3">
-        <div className="hero-marquee-track flex gap-6 w-fit">
-          {marqueeItems.map((item) => (
-            <figure
-              key={item.key}
-              className="flex-shrink-0 w-[750px] max-w-[80vw] rounded-lg overflow-hidden border border-border bg-bg-card shadow-[0_4px_20px_rgba(0,0,0,0.06)] transition-all duration-200 ease-klassci hover:border-accent hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(4,83,203,0.12)]"
-            >
-              <div className="relative aspect-[16/10] bg-bg-alt">
-                <Image
-                  src={item.file}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 768px) 80vw, 750px"
-                  className="object-cover"
-                  priority={item.key === "a-0"}
-                  loading={item.key === "a-0" ? "eager" : "lazy"}
-                />
-              </div>
-              <figcaption className="px-4 py-2.5 text-[0.78rem] font-mono uppercase tracking-[0.06em] text-text-muted border-t border-border">
-                {item.label}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-
-      <style jsx>{`
-        .hero-marquee-track {
-          animation: heroMarquee 40s linear infinite;
-        }
-
-        :global(.marquee-fade:hover) .hero-marquee-track {
-          animation-play-state: paused;
-        }
-
-        @keyframes heroMarquee {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(calc(-50% - 0.75rem));
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .hero-marquee-track {
-            animation: none;
-          }
-        }
-      `}</style>
-    </section>
-  );
+export function Hero(){
+ const locale=useLocale()==="en"?"en":"fr",fr=locale==="fr";
+ return <section className="relative isolate overflow-hidden bg-[#081b3d] pt-24 pb-14 text-white sm:pt-28 lg:pt-32 lg:pb-20" aria-labelledby="hero-title">
+  <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_20%,#1545a2_0%,transparent_55%)]"/>
+  <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-15" style={{backgroundImage:"linear-gradient(90deg,#8cbafd 1px,transparent 1px),linear-gradient(#8cbafd 1px,transparent 1px)",backgroundSize:"64px 64px",maskImage:"linear-gradient(to left,black,transparent)"}}/>
+  <div className="mx-auto grid max-w-[92rem] min-w-0 items-center gap-9 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.03fr)_minmax(0,.97fr)] lg:gap-12 lg:px-12">
+   <div className="min-w-0">
+    <span className="inline-flex items-center gap-2 rounded-full border border-[#7fabe9]/55 bg-[#102f58] px-3 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#dbe8ff]"><span className="size-2 rounded-full bg-[#f58220]"/>{fr?"KLASSCI Université · LMD":"KLASSCI University · LMD"}</span>
+    <h1 id="hero-title" className="mt-6 max-w-[14ch] font-sans text-[clamp(2.6rem,5.5vw,5.1rem)] font-semibold leading-[1.02] tracking-[-.045em]" style={{color:"#fff"}}>{fr?<>Du semestre à la décision du jury. <span className="text-[#ffc18a]">Un parcours lisible.</span></>:<>From semester to exam board decision. <span className="text-[#ffc18a]">One clear record.</span></>}</h1>
+    <p className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg" style={{color:"#dceaff"}}>{fr?"UE, crédits, résultats, rattrapages et suivi des étudiants : rapprochez les informations de chaque équipe pour mieux organiser les parcours LMD.":"Modules, credits, results, resits and student follow-up: bring information together so each team can manage LMD pathways."}</p>
+    <div className="mt-5 flex flex-wrap gap-2">{(fr?["Semestres","UE et crédits","Délibérations"]:["Semesters","Modules & credits","Exam boards"]).map(s=><span key={s} className="rounded-full border border-[#6d97d2]/65 px-3 py-1.5 text-xs font-semibold text-[#e6efff]">{s}</span>)}</div>
+    <div className="mt-7 flex flex-wrap gap-3">
+     <NextLink href={`/${locale}/demonstration`} onClick={()=>track("cta_click",{location:"hero_primary",locale})} className="inline-flex min-h-14 items-center gap-3 rounded-full bg-white px-5 text-sm font-semibold text-[#081b3d]">{fr?"Réserver un diagnostic gratuit":"Book a free consultation"}<ArrowRight className="size-5" aria-hidden/></NextLink>
+     <a href="#fonctionnalites" onClick={()=>track("cta_click",{location:"hero_secondary",locale})} className="inline-flex min-h-14 items-center gap-2 rounded-full border border-[#8fb3e5] px-5 text-sm font-semibold text-white">{fr?"Explorer les fonctionnalités":"Explore features"}</a>
+    </div>
+    <NextLink href={`/${locale}/grande-ecole`} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#ffc18a] underline underline-offset-4">{fr?"Vous dirigez une grande école BTS ?":"Running a BTS higher education school?"}<ArrowRight className="size-4" aria-hidden/></NextLink>
+   </div>
+   <div data-gsap-stage className="relative min-w-0">
+    <div data-gsap-scrub="scale" className="min-w-0 rounded-[1.75rem] border border-[#8fb3e5]/50 bg-[#f6f8fc] p-4 text-[#10233f] shadow-[0_24px_70px_#020c2099] sm:p-7">
+     <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#d4e0ef] pb-4"><div><p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#0453cb]">{fr?"Exemple d'un parcours universitaire":"Example university workflow"}</p><h2 className="mt-2 text-2xl font-semibold" style={{color:"#10233f"}}>{fr?"De la note au PV":"From grade to minutes"}</h2></div><span className="rounded-full bg-[#e4efff] px-3 py-1.5 text-xs font-semibold text-[#0453cb]">LMD</span></div>
+     <StoryProofGallery story="scolarite" locale={locale} mode="hero"/>
+     <div className="grid grid-cols-3 gap-2 border-t border-[#d4e0ef] pt-4">{(fr?["Évaluation","Résultats","Jury"]:["Assessment","Results","Exam board"]).map((s,i)=><div key={s} className="rounded-lg bg-[#e7efff] p-2 text-center text-xs font-semibold text-[#10233f]"><span className="mb-1 block font-mono text-[10px] text-[#0453cb]">0{i+1}</span>{s}</div>)}</div>
+    </div>
+   </div>
+  </div>
+ </section>
 }

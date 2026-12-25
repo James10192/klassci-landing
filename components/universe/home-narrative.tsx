@@ -40,10 +40,10 @@ export function ConnectedSchool({locale}:{locale:Locale}){
       pin:desktop,scrub:.55,anticipatePin:desktop?1:0,invalidateOnRefresh:true,
     }});
     tl.addLabel("sources",0)
-      .fromTo("[data-flow-source]",{x:desktop?-65:0,y:desktop?0:22,opacity:.25},{x:0,y:0,opacity:1,stagger:.07,duration:.38},"sources")
+      .fromTo("[data-flow-source]",{x:desktop?-65:0,y:desktop?0:22},{x:0,y:0,stagger:.07,duration:.38},"sources")
       .fromTo(".flow-convergence-beam",{opacity:.08},{opacity:1,stagger:.05,duration:.4},.30)
       .fromTo("[data-testid=workflow-logo]",{scale:.6,opacity:.4},{scale:1,opacity:1,duration:.63,ease:"power2.out"},.46)
-      .fromTo("[data-flow-outcome]",{x:desktop?66:0,y:desktop?0:30,opacity:.16},{x:0,y:0,opacity:1,stagger:.12,duration:.45},.91)
+      .fromTo("[data-flow-outcome]",{x:desktop?66:0,y:desktop?0:30,clipPath:"inset(0 0 0 100%)"},{x:0,y:0,clipPath:"inset(0 0 0 0%)",stagger:.12,duration:.45},.91)
       .fromTo("[data-flow-progress]",{scaleX:0},{scaleX:1,duration:1.85,transformOrigin:"left center"},0);
    });
    return ()=>mm.revert();

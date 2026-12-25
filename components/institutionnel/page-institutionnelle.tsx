@@ -1,4 +1,9 @@
 import Link from "next/link";
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
+import ShieldCheck from "lucide-react/dist/esm/icons/shield-check";
+import Database from "lucide-react/dist/esm/icons/database";
+import KeyRound from "lucide-react/dist/esm/icons/key-round";
+import FileText from "lucide-react/dist/esm/icons/file-text";
 
 import { composantsInstitutionnels } from "@/components/institutionnel/mdx";
 import { NavInstitutionnelle } from "@/components/institutionnel/nav-institutionnelle";
@@ -88,6 +93,14 @@ export async function PageInstitutionnelle({
   // aurait divergé dès la deuxième relecture.
   const autres = PAGES_INSTITUTIONNELLES.filter((autre) => autre !== slug);
 
+  const editorial=slug==="a-propos"||slug==="securite";
+  const fr=locale==="fr";
+  const about=slug==="a-propos";
+  const cards=about?(fr?[
+    ["2023","Premiers établissements accompagnés"],["Abidjan","Édition par African Digit Consulting"],["Terrain","Les équipes produit et accompagnement"]
+  ]:[["2023","First institutions supported"],["Abidjan","Published by African Digit Consulting"],["Fieldwork","Product and support teams"]]):(fr?[
+    ["Isolation","Une base par établissement"],["Autorisations","Accès selon les responsabilités"],["Réversibilité","Récupération des données"]
+  ]:[["Isolation","One database per institution"],["Permissions","Access according to responsibilities"],["Portability","Recover your data"]]);
   return (
     <>
       <JsonLd graph={graphe} />
@@ -116,23 +129,35 @@ export async function PageInstitutionnelle({
             <span className="text-text-secondary">{mots.titres[slug]}</span>
           </nav>
 
-          <article className="mx-auto mt-8 max-w-[46rem]">
+          {editorial&&<header data-testid={about?"about-editorial":"security-editorial"} className={"relative isolate mt-8 overflow-hidden rounded-[2rem] border px-5 py-9 sm:px-9 md:py-14 lg:px-14 "+(about?"border-[#c7d8ef] bg-[#eaf2ff] text-[#10233f]":"border-[#325a91] bg-[#081b3d] text-white")}>
+            <div aria-hidden className={"pointer-events-none absolute -right-28 -top-28 -z-10 aspect-square w-[min(74vw,36rem)] rounded-full border-[4rem] "+(about?"border-white/65":"border-[#0453cb]/45")} />
+            <div className="grid min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-14">
+              <div className="min-w-0">
+                <p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{color:about?"#0453cb":"#ffc18a"}}>{about?"ADC · Côte d’Ivoire":fr?"Confiance · KLASSCI":"Trust · KLASSCI"}</p>
+                <h1 className="mt-4 max-w-[17ch] font-sans text-[clamp(2.5rem,5.2vw,5.1rem)] font-semibold leading-[1.02] tracking-[-.045em]" style={{color:about?"#10233f":"#fff"}}>{donnees.title}</h1>
+                <p className="mt-5 max-w-2xl text-base leading-relaxed sm:text-lg" style={{color:about?"#40536f":"#deebff"}}>{donnees.resume}</p>
+                <a href="#details-institutionnels" className={"mt-6 inline-flex min-h-12 items-center gap-3 rounded-full px-5 text-sm font-semibold "+(about?"bg-[#0453cb] text-white":"bg-white text-[#081b3d]")}>{fr?"Lire le détail":"Read the details"}<ArrowRight aria-hidden className="size-4"/></a>
+              </div>
+              <div data-gsap-stage className="min-w-0">
+                <div data-gsap-scrub="scale" className={"relative min-w-0 space-y-3 rounded-[1.6rem] border p-4 sm:p-6 "+(about?"border-[#bdd2ec] bg-white/85":"border-[#3d6298] bg-[#102f58]")}>
+                 <span className={"grid size-14 place-items-center rounded-2xl "+(about?"bg-[#e7efff] text-[#0453cb]":"bg-[#0453cb] text-white")}>{about?<FileText className="size-7" aria-hidden/>:<ShieldCheck className="size-7" aria-hidden/>}</span>
+                 {cards.map(([title,detail],i)=><div key={title} className={"grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border p-4 "+(about?"border-[#d4e1f1] bg-white":"border-[#5273a1] bg-[#143966]")}>
+                    <span aria-hidden className={"grid size-10 shrink-0 place-items-center rounded-lg "+(about?"bg-[#e7efff] text-[#0453cb]":"bg-[#081b3d] text-[#ffc18a]")}>{about?<span className="font-mono text-xs font-bold">0{i+1}</span>:i===0?<Database className="size-5"/>:i===1?<KeyRound className="size-5"/>:<FileText className="size-5"/>}</span>
+                    <div><strong className="block text-lg" style={{color:about?"#10233f":"#fff"}}>{title}</strong><span className="text-sm" style={{color:about?"#40536f":"#dbe8ff"}}>{detail}</span></div>
+                 </div>)}
+                </div>
+              </div>
+            </div>
+          </header>}
+          <article id="details-institutionnels" className="mx-auto mt-8 max-w-[46rem] scroll-mt-24">
             <header>
+              {!editorial&&<>
               <h1 className="font-serif text-[2.4rem] font-light leading-[1.15] text-accent sm:text-[2.9rem]">
                 {donnees.title}
               </h1>
-
-              {donnees.resume && (
-                <p className="mt-6 border-l-2 border-accent pl-5 text-[1.05rem] leading-relaxed text-text-secondary">
-                  {donnees.resume}
-                </p>
-              )}
-
+              {donnees.resume&&<p className="mt-6 border-l-2 border-accent pl-5 text-[1.05rem] leading-relaxed text-text-secondary">{donnees.resume}</p>}</>}
               <div className="mt-7 border-y border-border py-3 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-text-muted">
-                <span>{mots.misAJour} </span>
-                <time dateTime={donnees.dateMaj}>
-                  {dateLisible(donnees.dateMaj, locale)}
-                </time>
+                <span>{mots.misAJour} </span><time dateTime={donnees.dateMaj}>{dateLisible(donnees.dateMaj,locale)}</time>
               </div>
             </header>
 

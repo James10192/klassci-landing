@@ -20,7 +20,7 @@ try{
     // the correct alternate, never just a match among duplicate tags.
     await page.waitForFunction(({locale})=>{const canon=[...document.querySelectorAll("link[rel=canonical]")];const alternates=[...document.querySelectorAll("link[rel=alternate][hreflang=en]")];return canon.length===1&&canon[0].href.endsWith("/"+locale+"/grande-ecole")&&alternates.length===1&&alternates[0].href.endsWith("/en/grande-ecole")},{locale});
     assert.equal(await page.locator("link[rel=canonical]").count(),1);
-    await page.waitForFunction(()=>{const img=document.querySelector("[data-testid=grande-ecole-image]");return img?.complete&&img.naturalWidth>0});
+    const illustration=page.getByTestId("grande-ecole-illustration");assert.ok(await illustration.isVisible());assert.equal(await illustration.locator("img").count(),0,"real proof is only mounted after opening");await page.getByTestId("hero-story-proof-open-finance").click();const dialog=page.getByTestId("hero-story-proof-dialog-finance");await dialog.waitFor({state:"visible"});await dialog.locator("img").evaluate(img=>img.decode());await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
     await page.evaluate(()=>document.fonts.ready);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+" overflow");
     assert.equal(await page.getByTestId("grande-ecole-demo").getAttribute("href"),"/"+locale+"/demonstration");
