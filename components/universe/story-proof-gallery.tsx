@@ -14,6 +14,7 @@ export function StoryProofGallery({story, locale, mode="chapter"}: {story:StoryK
   const items=storyProofs[story];
   const [index,setIndex]=useState(mode==="hero"&&story==="finance"?1:0);
   const [opened,setOpened]=useState(false);
+  const [ready,setReady]=useState(false);
   const [zoomed,setZoomed]=useState(false);
   const dialogRef=useRef<HTMLDialogElement>(null);
   const triggerRef=useRef<HTMLButtonElement>(null);
@@ -59,11 +60,13 @@ export function StoryProofGallery({story, locale, mode="chapter"}: {story:StoryK
     setOpened(false);
     setZoomed(false);
   };
-  useEffect(()=>()=>{if(previousOverflow.current!==null)document.body.style.overflow=previousOverflow.current;},[]);
+  // The native dialog needs its hydrated click handler. A premature click
+  // must not be silently lost while the initial client bundle is attaching.
+  useEffect(()=>{setReady(true);return ()=>{if(previousOverflow.current!==null)document.body.style.overflow=previousOverflow.current;};},[]);
 
   const dark=story==="gouvernance",jury=story==="scolarite",teaching=story==="enseignement";
   const tabs=<div role="group" aria-label={fr?"Choisir une preuve visuelle":"Choose visual evidence"} className={"story-proof-tabs flex flex-wrap gap-1.5 "+(jury?"border-b border-[#cbd7e8] pb-3":"")}>
-    {items.map((item,i)=><button type="button" key={item.id} data-testid={`${scope}proof-${story}-${item.id}`} onClick={()=>setIndex(i)} aria-pressed={index===i} className={"min-h-11 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "+(dark?(index===i?"border-white bg-white text-[#081b3d]":"border-white/30 text-white hover:bg-white/10"):(index===i?"border-[#0453cb] bg-[#0453cb] text-white":"border-[#bdcce0] bg-transparent text-[#14345e] hover:bg-white"))}>{item[locale]}</button>)}
+    {items.map((item,i)=><button type="button" key={item.id} data-testid={`${scope}proof-${story}-${item.id}`} onClick={()=>setIndex(i)} disabled={!ready} aria-pressed={index===i} className={"min-h-11 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 "+(dark?(index===i?"border-white bg-white text-[#081b3d]":"border-white/30 text-white hover:bg-white/10"):(index===i?"border-[#0453cb] bg-[#0453cb] text-white":"border-[#bdcce0] bg-transparent text-[#14345e] hover:bg-white"))}>{item[locale]}</button>)}
   </div>;
   const picture=<div className={"relative min-w-0 "+(mode==="hero"?"pb-11":"pb-12")}>
       <div className={"relative min-w-0 overflow-hidden "+(mode==="hero"?"min-h-[13rem]":"rounded-2xl border border-[#c2d4eb] bg-[radial-gradient(ellipse_at_15%_10%,#f8fbff_0%,#dbe9fc_70%)] p-4 sm:p-7")}>
@@ -71,7 +74,7 @@ export function StoryProofGallery({story, locale, mode="chapter"}: {story:StoryK
           <ProofIllustration proofId={active.id} locale={locale} compact={mode==="hero"}/>
         </m.div></div>
       </div>
-      <button type="button" ref={triggerRef} data-testid={`${scope}story-proof-open-${story}`} aria-haspopup="dialog" aria-label={`${enlarge} : ${active[locale]}`} onClick={openViewer} className="group absolute inset-0 flex cursor-zoom-in items-end justify-end rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0453cb]"><span className={"flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors "+(dark&&mode==="chapter"?"border-white/35 bg-white/10 text-white group-hover:bg-white/20":"border-[#b8cbe7] bg-white text-[#0340a0] group-hover:bg-[#e6efff]")}><span>{enlarge}</span><Maximize2 className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" aria-hidden/></span></button>
+      <button type="button" ref={triggerRef} data-testid={`${scope}story-proof-open-${story}`} aria-haspopup="dialog" aria-label={`${enlarge} : ${active[locale]}`} onClick={openViewer} disabled={!ready} className="group absolute inset-0 flex cursor-zoom-in disabled:cursor-wait items-end justify-end rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0453cb]"><span className={"flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors "+(dark&&mode==="chapter"?"border-white/35 bg-white/10 text-white group-hover:bg-white/20":"border-[#b8cbe7] bg-white text-[#0340a0] group-hover:bg-[#e6efff]")}><span>{enlarge}</span><Maximize2 className="h-4 w-4 shrink-0 transition-transform group-hover:scale-110" aria-hidden/></span></button>
   </div>;
   const caption=<div className={"flex flex-wrap items-start justify-between gap-x-4 gap-y-2 "+(dark?"text-[#d9e6fa]":"text-[#45536c]")}>
     <p aria-live="polite" className="min-w-0 max-w-2xl text-sm leading-relaxed" style={{color:dark?"#d9e6fa":"#45536c"}}>{fr?active.frDetail:active.enDetail}</p>

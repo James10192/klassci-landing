@@ -1,13 +1,13 @@
 {
   "lms": {
     "meta": {
-      "title": "KLASSCI Learn — formation numérique et aperçu interactif",
-      "description": "Découvrez les usages envisagés pour établissements, centres de formation, formateurs indépendants et apprenants. Simulation gratuite, produit en développement."
+      "title": "Wewr · KLASSCI Learn — apprentissage numérique",
+      "description": "Wewr : cours en ligne, ressources pédagogiques et parcours de formation pour établissements, formateurs et apprenants. Explorez un exemple interactif."
     },
-    "badge": "KLASSCI Learn",
-    "title": "L'apprentissage numérique arrive dans KLASSCI.",
-    "subtitle": "Le LMS complétera les univers Université et College avec des cours en ligne, devoirs, ressources et évaluations.",
-    "cta": "Être informé",
+    "badge": "Wewr · KLASSCI Learn",
+    "title": "Apprendre. Transmettre. Grandir.",
+    "subtitle": "Des cours en ligne, des ressources et le suivi des parcours d’apprentissage.",
+    "cta": "Découvrir Wewr",
     "docs": "Docs",
     "items": [
       {

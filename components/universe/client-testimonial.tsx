@@ -58,7 +58,7 @@ export function ClientTestimonial({locale}:{locale:"fr"|"en"}){
             <blockquote lang={fr?"fr":"en"} className="mt-2 text-[clamp(1.5rem,2.8vw,2.55rem)] font-semibold leading-[1.17] tracking-tight">
               {fr?"KLASSCI nous facilite la tâche, notamment dans l’édition de nos bulletins.":"KLASSCI makes our work easier, particularly when preparing our report cards."}
             </blockquote>
-            <p className="mt-5 text-base font-semibold">Nadège Mangoua</p>
+            <p className="mt-5 text-base font-semibold" style={{color:"#101c35"}}>Nadège Mangoua</p>
             <p className="mt-1 text-sm leading-snug text-[#435a77]">{fr?"Directrice des études":"Director of Studies"} · {schoolCampus}</p>
             {!fr&&<p className="mt-2 text-xs text-[#435a77]">Translated from the original French interview.</p>}
           </div>

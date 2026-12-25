@@ -1,21 +1,21 @@
 export const lmsDiscovery = {
   "fr": {
-    "badge": "KLASSCI Learn · En développement",
-    "title": "Prolongez la classe. Ouvrez de nouveaux parcours de formation.",
-    "subtitle": "Notre cœur de métier reste l’accompagnement des établissements dans leurs cours en ligne. Le nouveau LMS élargit cette vision aux centres de formation, formateurs indépendants et apprenants : cohortes, ateliers en direct et parcours à leur rythme.",
+    "badge": "Wewr · KLASSCI Learn",
+    "title": "Apprendre. Transmettre. Grandir.",
+    "subtitle": "Wewr, l’espace d’apprentissage de KLASSCI, accompagne les établissements dans leurs cours en ligne et s’adresse aussi aux centres de formation, formateurs indépendants et apprenants. Organisez vos séances, partagez vos ressources et faites avancer vos parcours.",
     "preview": "Explorer la simulation",
-    "contact": "Manifester mon intérêt",
+    "contact": "Parler de mon projet",
     "profiles": "À chacun son parcours",
-    "profileIntro": "Choisissez votre profil pour découvrir les usages envisagés. Les fonctionnalités commerciales et leurs conditions restent à valider.",
+    "profileIntro": "Choisissez votre profil pour découvrir comment Wewr accompagne votre parcours. Les modalités propres à votre établissement ou activité peuvent être précisées lors d’un échange.",
     "roles": {
       "etablissement": {
         "label": "Établissement",
         "title": "Prolongez la salle de classe",
         "description": "Le cœur du LMS : prolonger les cours de votre établissement et suivre les apprenants en ligne.",
         "features": [
-          "Cours en ligne et ressources par classe (vision)",
+          "Cours en ligne et ressources par classe",
           "Évaluations et suivi pédagogique",
-          "Intégration prévue avec KLASSCI"
+          "Accompagnement des établissements KLASSCI"
         ],
         "steps": [
           "Organiser les cours",
@@ -28,9 +28,9 @@ export const lmsDiscovery = {
         "title": "Structurez vos sessions de formation",
         "description": "Des parcours courts ou longs adaptés à vos cohortes.",
         "features": [
-          "Catalogue de formations, ateliers et cohortes envisagés",
+          "Organisation des formations, ateliers et cohortes",
           "Suivi des sessions et des apprenants",
-          "Attestations et statistiques envisagées"
+          "Suivi de l’avancement des parcours"
         ],
         "steps": [
           "Définir un parcours",
@@ -41,11 +41,11 @@ export const lmsDiscovery = {
       "formateur": {
         "label": "Formateur indépendant",
         "title": "Transformez votre expertise en formation",
-        "description": "Créez, organisez et partagez vos formations par cohortes ou à votre rythme : parcours indépendant envisagé.",
+        "description": "Organisez et partagez vos formations par cohortes ou à votre rythme.",
         "features": [
-          "Espace de formation personnalisé envisagé",
-          "Inscriptions et vente de cours envisagées",
-          "Suivi et sessions en direct envisagés"
+          "Espace de formation et supports",
+          "Organisation des inscriptions aux formations",
+          "Suivi des parcours et sessions en ligne"
         ],
         "steps": [
           "Créer une formation",
@@ -60,11 +60,11 @@ export const lmsDiscovery = {
         "features": [
           "Ressources et modules de cours",
           "Évaluations et suivi de progression",
-          "Inscription simplifiée, sans compte préalable, envisagée"
+          "Accès aux ressources de la formation"
         ],
         "steps": [
           "Découvrir une formation",
-          "S’inscrire simplement (parcours envisagé)",
+          "Rejoindre son parcours",
           "Vérifier ses acquis"
         ]
       }
@@ -89,29 +89,29 @@ export const lmsDiscovery = {
       "reset": "Recommencer",
       "progress": "Progression de la simulation"
     },
-    "roadmap": "Une nouvelle vision de l’apprentissage",
-    "roadmapText": "Le socle d’intégration est documenté. Le parcours d’inscription sans compte préalable, les offres indépendantes, paiements, abonnements, certificats et sessions en direct restent à valider. La simulation ci-dessus ne crée ni compte ni inscription réelle. Aucun tarif ni calendrier de lancement n’est annoncé.",
+    "roadmap": "Découvrez l’espace d’apprentissage",
+    "roadmapText": "Explorez Wewr et échangez avec notre équipe sur vos besoins de formation. La simulation ci-dessus est un exemple interactif : elle ne crée ni compte, ni inscription, ni paiement réel. Les modalités d’accès et d’accompagnement sont précisées selon votre profil.",
     "docs": "Consulter la documentation",
-    "subject": "KLASSCI Learn — intérêt",
-    "emailBody": "Bonjour, je souhaite être informé des prochaines étapes de KLASSCI Learn. Mon profil : "
+    "subject": "Wewr — contact",
+    "emailBody": "Bonjour, je souhaite échanger au sujet de Wewr (KLASSCI Learn). Mon profil : "
   },
   "en": {
-    "badge": "KLASSCI Learn · In development",
-    "title": "Extend the classroom. Open new learning pathways.",
-    "subtitle": "Our core remains helping schools deliver courses online. The new LMS expands that vision to training centres, independent trainers and learners through cohorts, live workshops and self-paced pathways.",
+    "badge": "Wewr · KLASSCI Learn",
+    "title": "Learn. Share. Grow.",
+    "subtitle": "Wewr, KLASSCI’s learning space, helps schools deliver courses online and also welcomes training centres, independent trainers and learners. Organise sessions, share resources and move learning pathways forward.",
     "preview": "Explore the simulation",
-    "contact": "Register interest",
+    "contact": "Discuss my project",
     "profiles": "A pathway for every profile",
-    "profileIntro": "Choose a profile to explore planned use cases. Commercial features and terms are subject to validation.",
+    "profileIntro": "Choose a profile to see how Wewr supports your learning pathway. Discuss arrangements specific to your institution or activity with our team.",
     "roles": {
       "etablissement": {
         "label": "Institution",
         "title": "Extend the classroom",
         "description": "The core of the LMS: extend your institution’s classroom and follow learners online.",
         "features": [
-          "Online courses and resources by class (vision)",
+          "Online courses and resources by class",
           "Assessments and academic tracking",
-          "Planned KLASSCI integration"
+          "Support for KLASSCI institutions"
         ],
         "steps": [
           "Organise courses",
@@ -124,9 +124,9 @@ export const lmsDiscovery = {
         "title": "Structure your training sessions",
         "description": "Short or long learning pathways for your cohorts.",
         "features": [
-          "Proposed catalogue, workshops and cohorts",
+          "Organising courses, workshops and cohorts",
           "Session and learner tracking",
-          "Proposed certificates and statistics"
+          "Learning pathway progress"
         ],
         "steps": [
           "Define a pathway",
@@ -137,11 +137,11 @@ export const lmsDiscovery = {
       "formateur": {
         "label": "Independent trainer",
         "title": "Turn expertise into learning",
-        "description": "Build, organise and share cohort-based or self-paced courses: a proposed independent training pathway.",
+        "description": "Organise and share cohort-based or self-paced courses.",
         "features": [
-          "Proposed personalised learning space",
-          "Proposed enrolment and course sales",
-          "Proposed tracking and live sessions"
+          "Learning space and course materials",
+          "Organising course enrolment",
+          "Learning progress and online sessions"
         ],
         "steps": [
           "Create a course",
@@ -156,11 +156,11 @@ export const lmsDiscovery = {
         "features": [
           "Course resources and modules",
           "Assessments and progress tracking",
-          "Planned simple enrolment without a pre-existing account"
+          "Access to learning resources"
         ],
         "steps": [
           "Discover a course",
-          "Enrol easily (planned pathway)",
+          "Join your learning pathway",
           "Check understanding"
         ]
       }
@@ -185,11 +185,11 @@ export const lmsDiscovery = {
       "reset": "Start again",
       "progress": "Simulation progress"
     },
-    "roadmap": "A new learning vision",
-    "roadmapText": "The integration foundation is documented. Enrolment without a pre-existing account, independent offerings, payments, subscriptions, certificates and live sessions remain subject to validation. The simulation above creates no account or actual enrolment. No price or launch date is announced.",
+    "roadmap": "Discover the learning space",
+    "roadmapText": "Explore Wewr and discuss your learning needs with our team. The simulation above is an interactive example: it creates no account, enrolment or actual payment. Access and support arrangements depend on your profile.",
     "docs": "Read the documentation",
-    "subject": "KLASSCI Learn — interest",
-    "emailBody": "Hello, I would like updates on KLASSCI Learn. My profile: "
+    "subject": "Wewr — contact",
+    "emailBody": "Hello, I would like to discuss Wewr (KLASSCI Learn). My profile: "
   }
 } as const;
 export type LmsRole = keyof typeof lmsDiscovery.fr.roles;

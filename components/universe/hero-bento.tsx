@@ -6,6 +6,7 @@ import GraduationCap from "lucide-react/dist/esm/icons/graduation-cap";
 import Building2 from "lucide-react/dist/esm/icons/building-2";
 import BookOpen from "lucide-react/dist/esm/icons/book-open";
 import MonitorPlay from "lucide-react/dist/esm/icons/monitor-play";
+import {WewrMark} from "@/components/lms/wewr-brand";
 import {m} from "framer-motion";
 import {FluidBento} from "@/components/universe/fluid-bento";
 
@@ -14,7 +15,7 @@ const identity = [
   {Icon:GraduationCap,tone:"bg-[#0453cb] text-white",art:"bg-white/15 border-white/30 text-white"},
   {Icon:Building2,tone:"bg-[#e6efff] text-[#09264e]",art:"bg-white/70 border-[#bad0ed] text-[#0453cb]"},
   {Icon:BookOpen,tone:"bg-[#f58220] text-[#101c35]",art:"bg-white/40 border-[#c76816] text-[#101c35]"},
-  {Icon:MonitorPlay,tone:"bg-[#081b3d] text-white",art:"bg-white/10 border-white/30 text-white"},
+  {Icon:MonitorPlay,tone:"bg-[#271B36] text-[#FBF5E9]",art:"bg-[#FFC665] border-[#FFC665] text-[#271B36]"},
 ];
 export function HeroBento({cards,label,conceptLabel}: {cards:Card[];label:string;conceptLabel:string}) {
   return <FluidBento items={cards.map(card=>card.key)} label={label} variant="editions" testId="hero-bento">
@@ -24,7 +25,7 @@ export function HeroBento({cards,label,conceptLabel}: {cards:Card[];label:string
         <span data-edition-orbit aria-hidden className="absolute -right-16 -top-24 h-64 w-64 rounded-full border border-current opacity-10"/>
         <span aria-hidden className="absolute -right-8 -top-16 h-44 w-44 rounded-full border border-current opacity-10"/>
         <span className="relative z-10 flex items-start justify-between gap-2">
-           <span data-edition-icon className={"grid h-12 w-12 shrink-0 place-items-center rounded-xl border "+art}><Icon className="h-7 w-7" aria-hidden/></span>
+           <span data-edition-icon className={"grid h-12 w-12 shrink-0 place-items-center rounded-xl border "+art}>{card.key==="lms"?<WewrMark className="h-8 w-8"/>:<Icon className="h-7 w-7" aria-hidden/>}</span>
            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-current"><ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden/></span>
         </span>
         <span data-edition-copy className="relative z-10 mt-5">

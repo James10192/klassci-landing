@@ -232,7 +232,7 @@ try {
    await animated.evaluate(y=>window.scrollTo({top:y+40,behavior:"instant"}),at);
    await animated.waitForFunction(()=>getComputedStyle(document.querySelector('[data-testid="workflow-stage"]')).position==="fixed");
    await animated.waitForTimeout(1300);
-   const a=await flow.locator("[data-flow-outcome]").last().evaluate(el=>getComputedStyle(el).clipPath);
+   const a=await flow.locator("[data-flow-progress]").evaluate(el=>getComputedStyle(el).transform);
    const pinned1=await flow.evaluate(el=>el.getBoundingClientRect().top);
    await animated.screenshot({path:"audit-accueil/fr-flow-start.png"});
    // Scroll in stages, as a real visitor would; layout anchoring can adjust
@@ -241,9 +241,42 @@ try {
      await animated.evaluate(y=>window.scrollTo({top:y,behavior:"instant"}),at+step);
      await animated.waitForTimeout(1200);
    }
-   const b=await flow.locator("[data-flow-outcome]").last().evaluate(el=>getComputedStyle(el).clipPath);
+   const b=await flow.locator("[data-flow-progress]").evaluate(el=>getComputedStyle(el).transform);
    const pinned2=await flow.evaluate(el=>el.getBoundingClientRect().top);
-   assert.notEqual(a,b,`actual scroll reveals the final outcomes through an accessible mask (${a} → ${b})`);
+   assert.notEqual(a,b,`actual scroll changes the animated progress (${a} → ${b})`);
+   const diagram=await flow.evaluate(stage=>{
+     const bounds=stage.getBoundingClientRect();
+     const sources=[...stage.querySelectorAll("[data-flow-source]")];
+     const paths=[...stage.querySelectorAll(".flow-convergence-beam > path:first-child")];
+     const outcomes=[...stage.querySelectorAll("[data-flow-outcome]")];
+     const track=stage.querySelector("[data-flow-progress-track]").getBoundingClientRect();
+     const caption=stage.querySelector("[data-flow-caption]").getBoundingClientRect();
+     return {
+       starts:sources.map((node,i)=>{
+         const port=node.querySelector("[data-flow-source-port]").getBoundingClientRect(), label=node.querySelector("span:nth-child(2)").getBoundingClientRect();
+         const p=paths[i].getPointAtLength(0);
+         return {portX:port.left+port.width/2,portY:port.top+port.height/2,pathX:bounds.left+p.x,pathY:bounds.top+p.y,labelRight:label.right};
+       }),
+       outcomes:outcomes.map(node=>{
+          const text=node.lastElementChild, box=text.getBoundingClientRect(), range=document.createRange();
+          range.selectNodeContents(text);
+          const content=range.getBoundingClientRect();
+          return {clip:getComputedStyle(node).clipPath,visible:getComputedStyle(node).opacity,contentRight:content.right,boxRight:box.right};
+       }),
+       captionGap:caption.top-track.bottom
+     };
+   });
+   assert.equal(diagram.starts.length,6);
+   for(const start of diagram.starts){
+     assert.ok(Math.abs(start.portX-start.pathX)<3&&Math.abs(start.portY-start.pathY)<3,`beam must begin at its fixed port: ${JSON.stringify(start)}`);
+     assert.ok(start.pathX>start.labelRight+2,`beam must not cross a source label: ${JSON.stringify(start)}`);
+   }
+   for(const item of diagram.outcomes){
+     assert.equal(item.clip,"none","an outcome never clips its text");
+     assert.ok(Number(item.visible)>=.69,"the complete outcome remains readable during the animation");
+     assert.ok(item.contentRight<=item.boxRight+1,"output text fits within its container");
+   }
+   assert.ok(diagram.captionGap>=8,`caption stays clear of progress (${diagram.captionGap}px)`);
    assert.ok(Math.abs(pinned1-pinned2)<4,`story remains pinned while scrolling (${pinned1} → ${pinned2})`);
    await animated.screenshot({path:"audit-accueil/fr-flow-end.png"});
    await animated.evaluate(()=>window.scrollTo(0,0));

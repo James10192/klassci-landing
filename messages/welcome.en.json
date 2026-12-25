@@ -24,8 +24,8 @@
         "metric": "Parents · students · teams"
       },
       "lms": {
-        "tag": "Vision in development",
-        "name": "KLASSCI Learn",
+        "tag": "Online learning",
+        "name": "Wewr · KLASSCI Learn",
         "desc": "Online classes and learning resources for schools.",
         "cta": "Explore"
       },
@@ -44,10 +44,10 @@
       "intro": "Pathways tailored to your institution, with a shared foundation for education teams.",
       "compatibleUniversity": "Higher education",
       "compatibleCollege": "Secondary education",
-      "virtualTag": "In development",
-      "virtualTitle": "KLASSCI Learn",
+      "virtualTag": "Online courses",
+      "virtualTitle": "Wewr · KLASSCI Learn",
       "virtualText": "Extend the classroom: online courses and resources.",
-      "virtualPrimary": "Explore KLASSCI Learn"
+      "virtualPrimary": "Explore Wewr"
     },
     "demo": {
       "pilotage": "LMD tracking, grades and report cards",

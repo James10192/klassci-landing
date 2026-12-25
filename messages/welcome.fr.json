@@ -24,8 +24,8 @@
         "metric": "Parents · élèves · équipes"
       },
       "lms": {
-        "tag": "Vision en développement",
-        "name": "KLASSCI Learn",
+        "tag": "Apprentissage en ligne",
+        "name": "Wewr · KLASSCI Learn",
         "desc": "Cours en ligne et ressources pédagogiques pour les établissements.",
         "cta": "Explorer"
       },
@@ -44,10 +44,10 @@
       "intro": "Des parcours adaptés à votre établissement, un socle commun pour les équipes éducatives.",
       "compatibleUniversity": "Enseignement supérieur",
       "compatibleCollege": "Enseignement secondaire",
-      "virtualTag": "En préparation",
-      "virtualTitle": "KLASSCI Learn",
+      "virtualTag": "Cours en ligne",
+      "virtualTitle": "Wewr · KLASSCI Learn",
       "virtualText": "Prolongez la salle de classe : cours et ressources en ligne.",
-      "virtualPrimary": "Découvrir KLASSCI Learn"
+      "virtualPrimary": "Découvrir Wewr"
     },
     "demo": {
       "pilotage": "Pilotage LMD, notes et bulletins",

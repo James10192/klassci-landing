@@ -52,7 +52,7 @@ export const grandeEcole = {
       ]
     ],
     "question": "Vous recherchez plutôt un parcours universitaire LMD ?",
-    "answer": "KLASSCI Grande École s’adresse aux cursus BTS. Pour les semestres, crédits et parcours LMD, découvrez KLASSCI Université. Pour les autres formations et les cours en ligne, le nouveau KLASSCI Learn est en développement. Le paramétrage BTS doit être vérifié lors de la démonstration.",
+    "answer": "KLASSCI Grande École s’adresse aux cursus BTS. Pour les semestres, crédits et parcours LMD, découvrez KLASSCI Université. Pour les autres formations et les cours en ligne, découvrez Wewr, l’espace d’apprentissage KLASSCI. Le paramétrage BTS doit être vérifié lors de la démonstration.",
     "university": "Découvrir aussi KLASSCI Université"
   },
   "en": {
@@ -108,7 +108,7 @@ export const grandeEcole = {
       ]
     ],
     "question": "Looking for a university LMD pathway instead?",
-    "answer": "KLASSCI Higher Education School serves BTS programmes. For semesters, credits and LMD pathways, explore KLASSCI University. For other training and online courses, the new KLASSCI Learn is in development. BTS configuration should be reviewed during the demonstration.",
+    "answer": "KLASSCI Higher Education School serves BTS programmes. For semesters, credits and LMD pathways, explore KLASSCI University. For other training and online courses, explore Wewr, the KLASSCI learning space. BTS configuration should be reviewed during the demonstration.",
     "university": "Also explore KLASSCI University"
   }
 } as const;
