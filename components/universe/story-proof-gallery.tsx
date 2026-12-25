@@ -73,15 +73,15 @@ export function StoryProofGallery({story, locale}: {story:StoryKey;locale:"fr"|"
     <ParallaxMedia>
       <button type="button" ref={triggerRef} data-testid={`story-proof-open-${story}`} aria-haspopup="dialog" aria-label={`${enlarge} : ${active[locale]}`} onClick={openViewer} className="group relative block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#0453cb]">
         <m.span key={active.id} initial={reduced?false:{opacity:.5,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.25}} className={"block w-full overflow-hidden "+(jury?"h-[clamp(12rem,38vw,28rem)]":dark?"h-[clamp(12rem,31vw,24rem)]":teaching?"h-[clamp(12rem,35vw,26rem)]":"h-[clamp(15rem,39vw,32rem)]")}>
-          <Image src={src} width={active.width} height={active.height} alt={active[locale]} sizes="(max-width:1023px) 90vw, 65vw" quality={86} className={"h-full w-full "+(active.height>active.width?"object-contain object-center":"object-cover object-top")} />
+          <Image src={src} width={active.width} height={active.height} alt={active[locale]} unoptimized className={"h-full w-full "+(active.height>active.width?"object-contain object-center":"object-cover object-top")} />
         </m.span>
         <span aria-hidden className="pointer-events-none absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full border border-[#d5e1f1] bg-white/95 text-[#0340a0] shadow-lg transition-transform group-hover:scale-110 group-focus-visible:scale-110 motion-reduce:transform-none sm:right-4 sm:top-4"><Maximize2 className="h-5 w-5"/></span>
       </button>
     </ParallaxMedia>
   </div>;
   const caption=<div className={"flex flex-wrap items-start justify-between gap-x-4 gap-y-2 "+(dark?"text-[#d9e6fa]":"text-[#45536c]")}>
-    <p aria-live="polite" className="max-w-2xl text-sm leading-relaxed">{fr?active.frDetail:active.enDetail}</p>
-    <span className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest"><span className="h-1.5 w-1.5 rounded-full bg-[#f58220]"/>{label}</span>
+    <p aria-live="polite" className="min-w-0 max-w-2xl text-sm leading-relaxed" style={{color:dark?"#d9e6fa":"#45536c"}}>{fr?active.frDetail:active.enDetail}</p>
+    <span className="inline-flex min-w-0 max-w-full items-start gap-1.5 break-words text-[10px] font-semibold uppercase tracking-widest"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f58220]"/>{label}</span>
   </div>;
   return <div data-testid={`story-gallery-${story}`} data-proof-layout={story} className={"min-w-0 "+(story==="finance"?"rounded-[1.75rem] bg-[#e6efff] p-3 sm:p-6 lg:p-8":dark?"rounded-2xl bg-[#102c5c]/70 p-3 sm:p-5":"")}>
     {jury?<><div className="mb-4">{tabs}</div>{picture}<div className="mt-3">{caption}</div></>:teaching?<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-start">{picture}<div className="grid gap-4">{tabs}{caption}</div></div>:<>{picture}<div className="mt-4">{tabs}</div><div className="mt-3">{caption}</div></>}

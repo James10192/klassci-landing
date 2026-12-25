@@ -30,7 +30,7 @@ function StoryHeading({story,locale,dark=false,wideHeading=false}:Pick<Props,"st
   const s=homeStory[locale],item=s.scenes[story];
   return <div data-testid={`story-problem-${story}`} className="min-w-0">
     <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[.13em]" style={{color:dark?"#f9c08d":"#0453cb"}}><span className="inline-block h-2 w-2 rounded-full bg-[#f58220]"/>0{storyKeys.indexOf(story)+1} / {sectionName[locale][story]}</p>
-    <h2 id={`story-title-${story}`} className={"mt-5 font-sans font-semibold leading-[1.04] tracking-[-.04em] text-[clamp(2.15rem,4.1vw,4.25rem)] "+(wideHeading?"max-w-[24ch]":"max-w-[17ch]")} style={{color:dark?"#fff":"#101c35",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{item.headline}</h2>
+    <h2 id={`story-title-${story}`} className={"mt-5 font-sans font-semibold leading-[1.04] tracking-[-.04em] text-[clamp(2.15rem,4.1vw,4.25rem)] "+(wideHeading?"max-w-[24ch]":"max-w-[17ch]")} style={{color:dark?"#fff":"#101c35",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{item.headline.replace(/ \?$/,"\u00a0?")}</h2>
     <p className="mt-5 max-w-[57ch] text-[15px] leading-relaxed md:text-lg" style={{color:dark?"#d9e6fa":"#45536c"}}>{item.pain}</p>
     <p className="mt-4 text-xs font-semibold" style={{color:dark?"#d9e6fa":"#45536c"}}>{item.role}</p>
     {editorialAssets.situations[story]&&<div className="mt-6"><ContextPhoto story={story}/></div>}

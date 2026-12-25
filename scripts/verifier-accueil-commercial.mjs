@@ -101,7 +101,11 @@ try {
       }
       assert.equal(await page.getByTestId("story-tutorial-"+key).count(),0,"no tutorial CTA before a published link");
       await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-"+key+".png",animations:"disabled"});
-      if(name==="desktop") await page.getByTestId("home-problem-"+key).screenshot({path:"audit-accueil/"+locale+"-chapter-"+key+".png",animations:"disabled"});
+      if(name==="desktop"){
+        const hideNav=await page.addStyleTag({content:'header:has(nav[aria-label="Principale"]){visibility:hidden!important}'});
+        await page.getByTestId("home-problem-"+key).screenshot({path:"audit-accueil/"+locale+"-chapter-"+key+".png",animations:"disabled"});
+        await hideNav.evaluate(el=>el.remove());
+      }
     }
     assert.equal(await page.getByTestId("story-parallax-layer").first().evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables parallax");
     await page.getByTestId("home-scene-link").click();
