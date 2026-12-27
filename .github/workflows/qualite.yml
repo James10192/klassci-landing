@@ -152,6 +152,9 @@ jobs:
       - name: Parcours commerciaux accueil FR/EN et captures
         run: node scripts/verifier-accueil-commercial.mjs
 
+      - name: Cohérence typographique FR/EN
+        run: node scripts/verifier-typographie.mjs
+
       - name: Navigation marketing commune FR/EN
         run: node scripts/verifier-navigation-marketing.mjs
 
@@ -203,6 +206,7 @@ jobs:
             audit-navigation/
             audit-gooey-nav/
             audit-uselayouts/
+            audit-typographie/
             audit-solutions/
             audit-grande-ecole/
             audit-lms/

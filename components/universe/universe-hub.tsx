@@ -103,7 +103,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
       <section id="univers" className="scroll-mt-20 border-t border-border bg-bg-alt py-16 md:py-24" aria-labelledby="identity-heading">
         <div className={wide}>
           <p className="font-mono text-xs uppercase tracking-wider text-accent">{t("selector.eyebrow")}</p>
-          <h2 data-gsap-title id="identity-heading" className="mt-4 max-w-3xl font-serif text-[clamp(2.4rem,5vw,4.5rem)] font-light leading-tight">{s.identity}</h2>
+          <h2 data-gsap-title id="identity-heading" className="mt-4 max-w-3xl font-sans text-[clamp(2.4rem,5vw,4.5rem)] font-semibold leading-tight">{s.identity}</h2>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-text-secondary">{s.identityIntro}</p>
           <div className="mt-8">
             <HeroBento label={t("selector.eyebrow")} conceptLabel={s.vision} cards={DOORS.map(({key,href})=>({key,href:`/${locale}${href}`,label:t(`doors.${key}.name`),detail:t(`doors.${key}.desc`),conceptual:key==="lms"}))}/>
@@ -114,7 +114,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
       <div className="border-t border-border bg-bg"><UniversityImpact scope="home"/></div>
 
       <section className={wide+" py-14 md:py-20"} aria-labelledby="optional-heading">
-        <h2 data-gsap-title id="optional-heading" className="font-serif text-3xl font-light md:text-4xl">{s.optional}</h2>
+        <h2 data-gsap-title id="optional-heading" className="font-sans text-3xl font-semibold md:text-4xl">{s.optional}</h2>
         <p className="mt-3 text-text-secondary">{s.optionalIntro}</p>
         <div className="mt-6 grid gap-3 md:grid-cols-3">
           {["/diagnostic","/outils/recettes","/outils/charge-administrative"].map((href,i)=><NextLink key={href} data-tool-scroll href={`/${locale}${href}`} className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-4 text-sm font-semibold text-accent dark:text-accent-hover hover:underline">{s.tools[i]}<span data-tool-arrow className="shrink-0" aria-hidden><ArrowRight className="h-4 w-4"/></span></NextLink>)}

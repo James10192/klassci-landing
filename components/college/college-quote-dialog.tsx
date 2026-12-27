@@ -114,7 +114,7 @@ export function CollegeQuoteDialog({ open, plan, studentCount, onClose }: Colleg
             <div aria-hidden className="absolute inset-y-0 left-0 w-1 bg-brand-orange" />
             <div className="relative pr-10">
               <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-white/60">{t("eyebrow")}</p>
-              <h2 id="college-quote-title" className="mt-4 font-serif text-4xl font-light leading-tight text-white">{t("title")}</h2>
+              <h2 id="college-quote-title" className="mt-4 font-sans text-4xl font-semibold leading-tight text-white">{t("title")}</h2>
               <p className="mt-4 text-sm leading-relaxed text-white/80">{t("intro")}</p>
 
               <dl className="mt-8 space-y-4 border-t border-white/20 pt-6 text-sm">
@@ -141,7 +141,7 @@ export function CollegeQuoteDialog({ open, plan, studentCount, onClose }: Colleg
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent-light text-accent">
                   <Check className="h-6 w-6" aria-hidden />
                 </span>
-                <h3 className="font-serif text-3xl font-light text-text">{t("successTitle")}</h3>
+                <h3 className="font-sans text-3xl font-semibold text-text">{t("successTitle")}</h3>
                 <p className="max-w-xl leading-relaxed text-text-secondary">{t("successText")}</p>
               </div>
             ) : (

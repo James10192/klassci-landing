@@ -30,7 +30,7 @@ export default async function Introuvable() {
             404
           </p>
 
-          <h1 className="font-serif font-light text-section-h2 text-accent mt-3 mb-4">
+          <h1 className="font-sans font-semibold text-section-h2 text-accent mt-3 mb-4">
             {t("titre")}
           </h1>
 

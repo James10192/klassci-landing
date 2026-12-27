@@ -152,7 +152,7 @@ export async function PageInstitutionnelle({
           <article id="details-institutionnels" className="mx-auto mt-8 max-w-[46rem] scroll-mt-24">
             <header>
               {!editorial&&<>
-              <h1 className="font-serif text-[2.4rem] font-light leading-[1.15] text-accent sm:text-[2.9rem]">
+              <h1 className="font-sans text-[2.4rem] font-semibold leading-[1.15] text-accent sm:text-[2.9rem]">
                 {donnees.title}
               </h1>
               {donnees.resume&&<p className="mt-6 border-l-2 border-accent pl-5 text-[1.05rem] leading-relaxed text-text-secondary">{donnees.resume}</p>}</>}
@@ -172,7 +172,7 @@ export async function PageInstitutionnelle({
           >
             <h2
               id="pages-liees"
-              className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-text-muted"
+              className="font-sans font-semibold text-[0.75rem] uppercase tracking-[0.08em] text-text-muted"
             >
               {mots.aussi}
             </h2>
@@ -183,7 +183,7 @@ export async function PageInstitutionnelle({
                     href={`/${locale}${cheminInstitutionnel(autre)}`}
                     className="block h-full rounded-lg border border-border bg-bg-card p-5 transition-colors duration-200 hover:border-accent"
                   >
-                    <span className="block font-serif text-[1.05rem] font-light leading-snug text-text">
+                    <span className="block font-sans text-[1.05rem] font-semibold leading-snug text-text">
                       {mots.titres[autre]}
                     </span>
                   </Link>

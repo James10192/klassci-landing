@@ -126,7 +126,7 @@ export function FeatureModal({ openKey, onClose }: FeatureModalProps) {
             <div className="p-6 md:p-8">
               <h3
                 id={titleId}
-                className="font-serif font-light text-2xl leading-tight text-text mb-4"
+                className="font-sans font-semibold text-2xl leading-tight text-text mb-4"
                 style={{ letterSpacing: "-0.02em" }}
               >
                 {data.title}

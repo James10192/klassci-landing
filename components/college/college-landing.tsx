@@ -80,7 +80,7 @@ function CollegeLogo({
         className="block object-contain"
         style={{ width: imageWidth, height: imageHeight }}
       />
-      <span className="-mt-2 font-serif text-[12px] leading-none text-text-muted">
+      <span className="-mt-2 font-sans text-[12px] leading-none text-text-muted">
         College
       </span>
     </span>
@@ -133,7 +133,7 @@ export function CollegeLanding() {
                 <span className="offer-pill inline-flex items-center gap-2 rounded-full border border-brand-orange/50 bg-brand-orange px-2.5 py-1 text-[0.65rem] font-semibold text-[#101c35] uppercase tracking-[0.08em]">
                   {locale === "en" ? "Now live" : "Disponible maintenant"}
                 </span>
-                <span aria-live="polite" className="mt-2 block font-serif text-[1.02rem] font-light leading-tight text-[#0f3f8c] md:text-[1.2rem]">
+                <span aria-live="polite" className="mt-2 block font-sans text-[1.02rem] font-medium leading-tight text-[#0f3f8c] md:text-[1.2rem]">
                   {t("sales.offer.hero")}
                 </span>
                 <span className="mt-1 block text-[0.73rem] font-sans uppercase tracking-[0.07em] text-text-muted">
@@ -215,7 +215,7 @@ export function CollegeLanding() {
                   className="group rounded-lg border border-border bg-bg-card p-6 transition-transform duration-300 hover:-translate-y-1 hover:border-accent"
                 >
                   <Icon className="h-5 w-5 text-accent" aria-hidden />
-                  <h3 className="mt-5 font-serif text-2xl font-light text-text">{role.title}</h3>
+                  <h3 className="mt-5 font-sans text-2xl font-semibold text-text">{role.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-text-secondary">{role.description}</p>
                 </article>
               );
@@ -270,7 +270,7 @@ export function CollegeLanding() {
                     />
                   </div>
                   <figcaption className="p-2">
-                  <h3 className="font-serif text-2xl font-light text-text">{shot.title}</h3>
+                  <h3 className="font-sans text-2xl font-semibold text-text">{shot.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-text-secondary">{shot.caption}</p>
                   </figcaption>
                 </div>
@@ -285,7 +285,7 @@ export function CollegeLanding() {
           <div className="container">
             <header className="mb-10 max-w-3xl">
               <p className="text-sm text-text-muted">{t("impact.eyebrow")}</p>
-              <h2 id="college-impact-title" className="mt-4 font-serif text-4xl font-light text-accent">
+              <h2 id="college-impact-title" className="mt-4 font-sans text-4xl font-semibold text-accent">
                 {t("impact.title")}
               </h2>
               <p className="mt-4 leading-relaxed text-text-secondary">{t("impact.intro")}</p>
@@ -353,7 +353,7 @@ function SectionIntro({
   return (
     <header className="max-w-3xl">
       <p className="text-sm text-text-muted">{eyebrow}</p>
-      <h2 id={id} className="mt-4 font-serif text-4xl font-light text-accent">
+      <h2 id={id} className="mt-4 font-sans text-4xl font-semibold text-accent">
         {title}
       </h2>
       <p className="mt-4 leading-relaxed text-text-secondary">{intro}</p>

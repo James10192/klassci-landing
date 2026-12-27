@@ -33,7 +33,7 @@ export default async function Layout({ children, params }: LayoutProps) {
               priority
               className="h-6 w-auto"
             />
-            <span className="font-serif text-[0.85em] text-text-muted">
+            <span className="font-sans text-[0.85em] text-text-muted">
               / Docs
             </span>
           </span>
