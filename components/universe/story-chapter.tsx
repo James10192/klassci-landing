@@ -19,22 +19,25 @@ const sectionName={
 };
 const wide="mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12";
 
-function ContextPhoto({story}: {story:StoryKey}) {
+function ContextPhoto({story,locale}: Pick<Props,"story"|"locale">) {
   const image=editorialAssets.situations[story];
   if(!image)return null;
-  return <div className="relative min-h-[13rem] overflow-hidden rounded-2xl bg-[#e6efff] sm:min-h-[15rem]" data-testid={`context-photo-${story}`}>
-    <SceneParallax><Image src={image} alt="" fill sizes="(max-width:1023px) 90vw, 40vw" className="object-cover" quality={80}/></SceneParallax>
+  return <div className="relative aspect-[4/3] min-h-[13rem] overflow-hidden rounded-2xl bg-[#e6efff] sm:aspect-[16/10]" data-testid={`context-photo-${story}`}>
+    <SceneParallax><Image src={image} alt="" fill sizes="(max-width:1023px) 90vw, 60vw" className="object-cover" quality={80}/></SceneParallax>
+    <span className="absolute bottom-3 left-3 rounded-full bg-[#081b3d]/90 px-3 py-1.5 text-[11px] font-medium text-white">{locale==="fr"?"Mise en situation":"Illustrative scene"}</span>
   </div>;
 }
 
 function StoryHeading({story,locale,dark=false,wideHeading=false}:Pick<Props,"story"|"locale">&{dark?:boolean;wideHeading?:boolean}){
   const s=homeStory[locale],item=s.scenes[story];
-  return <div data-testid={`story-problem-${story}`} className="min-w-0">
+  return <div data-testid={`story-problem-${story}`} className={story==="gouvernance"?"grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,.95fr)] lg:items-center":"min-w-0"}>
+    <div>
     <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[.13em]" style={{color:dark?"#f9c08d":"#0453cb"}}><span className="inline-block h-2 w-2 rounded-full bg-[#f58220]"/>0{storyKeys.indexOf(story)+1} / {sectionName[locale][story]}</p>
     <h2 data-gsap-title id={`story-title-${story}`} className={"mt-5 font-sans font-semibold leading-[1.04] tracking-[-.04em] text-[clamp(2.05rem,3.6vw,3.75rem)] "+(wideHeading?"max-w-[24ch]":"max-w-[17ch]")} style={{color:dark?"#fff":"#101c35",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{item.headline.replace(/ \?$/,"\u00a0?")}</h2>
     <p className="mt-4 max-w-[57ch] text-[15px] leading-relaxed md:text-lg" style={{color:dark?"#d9e6fa":"#45536c"}}>{item.pain}</p>
     <p className="mt-4 text-xs font-semibold" style={{color:dark?"#d9e6fa":"#45536c"}}>{item.role}</p>
-    {editorialAssets.situations[story]&&<div className="mt-6"><ContextPhoto story={story}/></div>}
+    </div>
+    {editorialAssets.situations[story]&&<div className={story==="gouvernance"?"min-w-0":"mt-6"}><ContextPhoto story={story} locale={locale}/></div>}
   </div>;
 }
 

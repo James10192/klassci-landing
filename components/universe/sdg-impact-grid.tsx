@@ -12,18 +12,6 @@ interface SdgItem {
 
 type SdgVariant = "university" | "college";
 
-const SDG_IMAGES: Record<string, string> = {
-  "04": "/img/impact/odd-04.jpg",
-  "05": "/img/impact/odd-05.jpg",
-  "08": "/img/impact/odd-08.jpg",
-  "09": "/img/impact/odd-09.jpg",
-  "10": "/img/impact/odd-10.jpg",
-  "12": "/img/impact/odd-12.jpg",
-  "13": "/img/impact/odd-13.jpg",
-  "16": "/img/impact/odd-16.jpg",
-  "17": "/img/impact/odd-17.jpg",
-};
-
 const SDG_TONES: Record<string, string> = {
   "04": "from-[#0453cb] to-[#2f80ed]",
   "05": "from-[#cc2d7b] to-[#f06292]",
@@ -106,7 +94,7 @@ function HeroImpactCard({ item, variant }: { item: SdgItem; variant: SdgVariant 
       <div className={`absolute inset-x-0 top-0 h-[58%] bg-gradient-to-br ${getTone(item.number, variant)}`} />
       <div className="absolute inset-x-0 top-0 h-[58%] overflow-hidden">
         <Image
-          src={editorialAssets.sdgs[item.number] ?? SDG_IMAGES[item.number] ?? "/img/impact/odd-04.jpg"}
+          src={editorialAssets.sdgs[item.number] ?? "/img/editorial/odd-04.webp"}
           alt=""
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
@@ -150,7 +138,7 @@ function SpotlightImpactCard({ item, variant }: { item: SdgItem; variant: SdgVar
       <div className="relative h-36 overflow-hidden">
         <div className={`absolute inset-0 bg-gradient-to-br ${getTone(item.number, variant)} opacity-90`} />
         <Image
-          src={editorialAssets.sdgs[item.number] ?? SDG_IMAGES[item.number] ?? "/img/impact/odd-04.jpg"}
+          src={editorialAssets.sdgs[item.number] ?? "/img/editorial/odd-04.webp"}
           alt=""
           fill
           sizes="(max-width: 768px) 50vw, 25vw"
@@ -187,7 +175,7 @@ function CompactImpactCard({ item, variant }: { item: SdgItem; variant: SdgVaria
           {/* Vignette de 56 pixels : elle telechargeait jusqu'ici un JPEG de
               164 ko pour l'afficher dans un carre de la taille d'un ongle. */}
           <Image
-            src={editorialAssets.sdgs[item.number] ?? SDG_IMAGES[item.number] ?? "/img/impact/odd-04.jpg"}
+            src={editorialAssets.sdgs[item.number] ?? "/img/editorial/odd-04.webp"}
             alt=""
             width={56}
             height={56}

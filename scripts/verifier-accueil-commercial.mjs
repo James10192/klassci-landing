@@ -38,7 +38,19 @@ try {
     assert.equal(await page.getByTestId("problem-bento").locator("img").count(),0,"editorial folders use typography, not recycled photos");
     assert.equal(await page.getByTestId("home-sdg-impact").count(),1,"SDG section retained on homepage");
     assert.equal(await page.getByTestId("editorial-sdgs").locator("article").count(),9,"all nine SDGs retained");
-    assert.ok(await page.getByTestId("editorial-sdgs").locator("img").evaluateAll(images=>images.every(img=>!img.getAttribute("src").includes("odd-"))),"no recycled ODD photos in homepage");
+    const portrait=page.getByTestId("problem-questions").locator('img[src*="portrait.webp"]');
+    assert.equal(await portrait.count(),1,"generated portrait is present");
+    await portrait.scrollIntoViewIfNeeded();
+    await portrait.evaluate(el=>el.decode());
+    assert.ok(await portrait.evaluate(el=>el.naturalWidth>0));
+    const sdgPhotos=page.getByTestId("editorial-sdgs").locator("img");
+    assert.equal(await sdgPhotos.count(),9,"nine newly generated ODD photos");
+    for(const img of await sdgPhotos.all()){
+      assert.match(decodeURIComponent(await img.getAttribute("src")),/\/img\/editorial\/odd-\d{2}\.webp/,"no recycled ODD photos in homepage");
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate(el=>el.decode());
+      assert.ok(await img.evaluate(el=>el.naturalWidth>0));
+    }
     assert.ok((await page.getByTestId("home-scene-finance").boundingBox()).height>=90,"folder has a usable touch target");
     await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-hero.png",animations:"disabled"});
     assert.equal(await page.locator("h1").count(),1);
@@ -91,12 +103,14 @@ try {
       assert.equal(await page.getByTestId("story-practical-"+key).locator("li").count(),3,"three explained workflows");
       assert.ok(await page.getByTestId("story-outcome-"+key).locator("a").count(),"outcome has a relevant CTA");
       const picture=problem.locator("img");
-      if(await picture.count()){
+      assert.equal(await picture.count(),1,"new context photograph is required");
+      {
+        await picture.scrollIntoViewIfNeeded();
         await picture.evaluate(img=>img.decode());
         assert.ok(await picture.evaluate(img=>img.naturalWidth>0));
-        assert.doesNotMatch(await picture.getAttribute("src"),/odd-|scenarios%2F.*svg/,"no recycled imagery");
+        assert.match(decodeURIComponent(await picture.getAttribute("src")),/\/img\/editorial\/problem-[a-z]+\.webp/,"new contextual imagery");
         assert.equal(await problem.getByTestId("scene-parallax-layer").evaluate(el=>getComputedStyle(el).transform),"none","reduced motion disables image parallax");
-      }else assert.ok(await problem.locator("h2").isVisible(),"problem remains readable until new photography arrives");
+      }
       {
         assert.equal(await solution.locator("img").count(),0,"real screenshot is only mounted in dialog");
         assert.ok(await solution.getByTestId("illustrative-proof").isVisible(),"illustration is visible");
@@ -208,6 +222,26 @@ try {
     await page.screenshot({path:"audit-accueil/"+locale+"-"+name+"-full.png",fullPage:true,animations:"disabled"});
     console.log("PASS",locale,name);
    }finally{await page.close()}
+  }
+ }
+ for(const locale of ["fr","en"]){
+  for(const route of ["universite","college"]){
+    const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+    try{
+      assert.equal((await page.goto(site+"/"+locale+"/"+route,{waitUntil:"domcontentloaded"})).status(),200);
+      const photos=page.locator("#impact img");
+      assert.equal(await photos.count(),9,route+" has nine ODD photos");
+      const paths=[];
+      for(const img of await photos.all()){
+        const src=decodeURIComponent(await img.getAttribute("src"));
+        assert.match(src,/\/img\/editorial\/odd-\d{2}\.webp/,route+" uses newly generated imagery");
+        paths.push(src.match(/odd-\d{2}\.webp/)[0]);
+        await img.scrollIntoViewIfNeeded();
+        await img.evaluate(el=>el.decode());
+        assert.ok(await img.evaluate(el=>el.naturalWidth>0));
+      }
+      assert.equal(new Set(paths).size,9,route+" images are distinct");
+    }finally{await page.close()}
   }
  }
  const animated=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
