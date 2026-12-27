@@ -221,12 +221,12 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
           <p className="text-sm text-text-muted">{partner.intro}</p>
           <h3 className="mt-1 font-serif text-2xl font-light text-text">{partner.name}</h3>
           <p className="mt-2 text-sm leading-relaxed text-text-secondary">{partner.description}</p>
-          <p className="mt-2 font-semibold text-accent">{partner.price}</p>
+          <p className="mt-2 font-semibold text-accent dark:text-accent-hover">{partner.price}</p>
         </div>
         <button
           type="button"
           onClick={() => onRequestQuote("partenaire")}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-accent px-5 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-white"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-accent px-5 text-sm font-medium text-accent dark:text-accent-hover transition-colors hover:bg-accent hover:text-white dark:hover:bg-accent-hover dark:hover:text-bg"
         >
           {partner.cta}
           <ArrowRight className="h-4 w-4" aria-hidden />
