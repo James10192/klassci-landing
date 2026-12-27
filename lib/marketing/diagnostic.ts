@@ -1,140 +1,54 @@
-// Indicative KLASSCI self-assessment, not a validated benchmark or certification.
-export const dimensions = [
-  {
-    "id": "administration",
-    "fr": "Administration",
-    "en": "Administration",
-    "advice": {
-      "fr": "Créer un registre unique des dossiers et documenter le processus d'inscription.",
-      "en": "Create a single record register and document the admissions process."
-    },
-    "questions": [
-      {
-        "id": "administration-1",
-        "fr": "Les dossiers étudiants sont-ils centralisés ?",
-        "en": "Are student records centralised?"
-      },
-      {
-        "id": "administration-2",
-        "fr": "Les inscriptions suivent-elles un processus documenté ?",
-        "en": "Do admissions follow a documented process?"
-      }
-    ]
-  },
-  {
-    "id": "finance",
-    "fr": "Finances",
-    "en": "Finance",
-    "advice": {
-      "fr": "Rapprocher les paiements et les soldes régulièrement, avec un responsable identifié.",
-      "en": "Reconcile payments and balances regularly with a designated owner."
-    },
-    "questions": [
-      {
-        "id": "finance-1",
-        "fr": "Les paiements et soldes sont-ils suivis dans un registre commun ?",
-        "en": "Are payments and balances tracked in a shared register?"
-      },
-      {
-        "id": "finance-2",
-        "fr": "Les recettes sont-elles rapprochées régulièrement avec les justificatifs ?",
-        "en": "Are collections regularly reconciled against supporting records?"
-      }
-    ]
-  },
-  {
-    "id": "academic",
-    "fr": "Scolarité",
-    "en": "Academic operations",
-    "advice": {
-      "fr": "Définir une procédure de contrôle des notes et des bulletins avant publication.",
-      "en": "Define a process for checking grades and reports before publication."
-    },
-    "questions": [
-      {
-        "id": "academic-1",
-        "fr": "Les notes sont-elles saisies dans un système commun ?",
-        "en": "Are grades recorded in a shared system?"
-      },
-      {
-        "id": "academic-2",
-        "fr": "Les résultats sont-ils vérifiés avant publication ?",
-        "en": "Are results checked before publication?"
-      }
-    ]
-  },
-  {
-    "id": "governance",
-    "fr": "Gouvernance et sécurité",
-    "en": "Governance and security",
-    "advice": {
-      "fr": "Attribuer des comptes individuels, revoir les droits et tester la restauration des sauvegardes.",
-      "en": "Assign individual accounts, review access and test backup restoration."
-    },
-    "questions": [
-      {
-        "id": "governance-1",
-        "fr": "Chaque agent dispose-t-il de son propre compte et de droits adaptés ?",
-        "en": "Does every staff member have an individual account and appropriate permissions?"
-      },
-      {
-        "id": "governance-2",
-        "fr": "Les sauvegardes sont-elles régulières et leur restauration testée ?",
-        "en": "Are backups regular and restoration tested?"
-      }
-    ]
-  },
-  {
-    "id": "communication",
-    "fr": "Communication",
-    "en": "Communication",
-    "advice": {
-      "fr": "Définir un canal officiel et un suivi des messages envoyés aux familles ou étudiants.",
-      "en": "Define an official channel and track messages sent to families or students."
-    },
-    "questions": [
-      {
-        "id": "communication-1",
-        "fr": "Existe-t-il un canal officiel pour informer étudiants et familles ?",
-        "en": "Is there an official channel for informing students and families?"
-      },
-      {
-        "id": "communication-2",
-        "fr": "Les équipes peuvent-elles retrouver les communications importantes ?",
-        "en": "Can teams retrieve important communications?"
-      }
-    ]
-  },
-  {
-    "id": "learning",
-    "fr": "Pédagogie et accès numérique",
-    "en": "Learning and digital access",
-    "advice": {
-      "fr": "Identifier les contraintes de connexion et former progressivement les équipes aux usages numériques.",
-      "en": "Identify connectivity constraints and progressively train teams in digital practices."
-    },
-    "questions": [
-      {
-        "id": "learning-1",
-        "fr": "Les équipes disposent-elles d'un accès numérique adapté à leurs tâches ?",
-        "en": "Do teams have digital access suitable for their work?"
-      },
-      {
-        "id": "learning-2",
-        "fr": "Les enseignants sont-ils accompagnés dans les usages pédagogiques numériques ?",
-        "en": "Are teachers supported in digital teaching practices?"
-      }
-    ]
-  }
+// Qualitative, local-only self-assessment; not a validated maturity benchmark.
+export type Locale = "fr" | "en";
+type Text = Record<Locale, string>;
+const tr = (fr: string, en: string): Text => ({fr,en});
+export const institutions = [
+ {id:"university",label:tr("Université · LMD","University · LMD"),detail:tr("Semestres, UE, crédits et parcours","Semesters, course units, credits and pathways")},
+ {id:"college",label:tr("Grande école · BTS","Higher education college · BTS"),detail:tr("Classes, matières, stages et examens","Classes, subjects, placements and exams")},
+ {id:"school",label:tr("Collège / lycée","Secondary school"),detail:tr("Classes, parents, absences et bulletins","Classes, parents, attendance and reports")},
 ] as const;
-export const questions = dimensions.flatMap(d=>d.questions.map(q=>({...q,dimension:d.id})));
-export type Answer = 0|1|2|3;
-export type Answers = Record<string,Answer>;
-export const version = "1.0";
+export type Institution = typeof institutions[number]["id"];
+const contextual = (university:Text,college:Text,school:Text) => ({ university,college,school });
+type Question = {id:string; prompt:Record<Institution,Text>; options:readonly [Text,Text,Text,Text]; check:Text};
+type Action = {title:Text;owner:Text;measure:Text};
+const action=(title:Text,owner:Text,measure:Text):Action=>({title,owner,measure});
+type Dimension = {id:string; fr:string; en:string; advice:Text; questions:readonly [Question,Question]; roadmap:readonly [Action,Action,Action]; verify:Action};
+export const dimensions: readonly Dimension[] = [
+ {id:"administration",fr:"Administration",en:"Administration",advice:tr("Fiabiliser le dossier et les inscriptions.","Make records and admissions reliable."),questions:[
+  {id:"administration-1",prompt:contextual(tr("Un étudiant demande de retrouver son dossier d'inscription en cours de semestre. Comment le retrouvez-vous ?","A student asks for their admissions file mid-semester. How do you find it?"),tr("Un candidat BTS demande une pièce de son dossier. Comment la retrouvez-vous ?","A BTS applicant asks for a document in their record. How do you find it?"),tr("Un parent demande une pièce du dossier de son enfant. Comment la retrouvez-vous ?","A parent requests a document from their child's record. How do you find it?")),options:[tr("Archives papier ou échanges à parcourir","Search paper records or messages"),tr("Plusieurs fichiers, recherche manuelle","Several files, manual search"),tr("Un registre ou dossier numérique partagé","One shared digital register or record"),tr("Un dossier unique avec historique et contrôle régulier","One record with history and regular checks")],check:tr("Retrouver cinq dossiers complets sans relancer un collègue.","Retrieve five complete records without chasing colleagues.")},
+  {id:"administration-2",prompt:contextual(tr("Après les admissions, comment vérifiez-vous que les pièces et inscriptions par semestre sont complètes ?","After admissions, how do you verify documents and semester enrolments?"),tr("À la rentrée BTS, comment vérifiez-vous les pièces et les inscriptions par classe ?","At BTS intake, how do you verify class enrolments and documents?"),tr("À la rentrée, comment vérifiez-vous les inscriptions et pièces obligatoires par classe ?","At intake, how do you verify class enrolments and required documents?")),options:[tr("Au cas par cas, sans liste commune","Case by case, no shared checklist"),tr("Liste papier ou tableur incomplet","Paper list or incomplete spreadsheet"),tr("Checklist commune et état par dossier","Shared checklist and record status"),tr("Validation attribuée et anomalies suivies","Assigned validation and tracked exceptions")],check:tr("Contrôler cinq nouvelles inscriptions et nommer les responsables des pièces manquantes.","Check five new enrolments and assign owners to missing documents.")}
+ ],roadmap:[action(tr("Recenser les dossiers, pièces et doublons.","Inventory records, documents and duplicates."),tr("Scolarité","Admissions team"),tr("Un registre de référence et les dossiers incomplets identifiés.","One reference register and incomplete records identified.")),action(tr("Piloter une checklist numérique sur une promotion ou classe.","Pilot a digital checklist with one cohort or class."),tr("Responsable scolarité","Admissions lead"),tr("Chaque dossier pilote a un état et un responsable.","Every pilot record has a status and owner.")),action(tr("Étendre le processus et examiner les anomalies chaque mois.","Extend the process and review exceptions monthly."),tr("Direction","Leadership"),tr("Échantillon de dossiers retrouvés et écarts documentés.","Sample records retrieved and discrepancies recorded."))],verify:action(tr("Tester la recherche de dossiers et la validation sur échantillon.","Sample record retrieval and validation."),tr("Scolarité","Admissions team"),tr("Preuves et anomalies consignées.","Evidence and exceptions recorded."))},
+ {id:"finance",fr:"Finances",en:"Finance",advice:tr("Rendre les soldes et justificatifs rapprochables.","Make balances and supporting records reconcilable."),questions:[
+  {id:"finance-1",prompt:contextual(tr("Un étudiant conteste son solde de frais de semestre. Que consultez-vous ?","A student disputes semester fees. What do you consult?"),tr("Un étudiant BTS conteste une tranche de scolarité. Que consultez-vous ?","A BTS student disputes an instalment. What do you consult?"),tr("Un parent conteste un paiement de scolarité. Que consultez-vous ?","A parent disputes a school fee payment. What do you consult?")),options:[tr("Reçus papier et vérification de mémoire","Paper receipts and recollection"),tr("Cahier et fichiers différents à rapprocher","Separate ledgers and files to reconcile"),tr("Historique commun des paiements et soldes","Shared payment and balance history"),tr("Historique détaillé, justificatifs et corrections tracées","Detailed history, supporting records and tracked corrections")],check:tr("Reconstituer le solde de cinq paiements à partir des justificatifs.","Reconstruct five payment balances from supporting records.")},
+  {id:"finance-2",prompt:contextual(tr("En clôture mensuelle, comment détectez-vous les écarts entre encaissements et pièces ?","At month-end, how do you detect differences between collections and records?"),tr("En fin de mois, comment rapprochez-vous les versements BTS et les reçus ?","At month-end, how do you reconcile BTS payments and receipts?"),tr("En fin de mois, comment rapprochez-vous les paiements des familles et les reçus ?","At month-end, how do you reconcile family payments and receipts?")),options:[tr("Pas de rapprochement systématique","No systematic reconciliation"),tr("Contrôle manuel irrégulier","Irregular manual checks"),tr("Rapprochement périodique avec responsable","Periodic reconciliation with an owner"),tr("Écarts tracés, vérifiés puis clôturés","Discrepancies tracked, checked and closed")],check:tr("Refaire le rapprochement d'une période et vérifier les écarts non résolus.","Reconcile one period again and check unresolved discrepancies.")}
+ ],roadmap:[action(tr("Centraliser les justificatifs et fixer un registre unique.","Centralise supporting records and choose one ledger."),tr("Comptabilité / caisse","Finance / cashier"),tr("Chaque encaissement pilote a une référence.","Each pilot payment has a reference.")),action(tr("Rapprocher les soldes et traiter les écarts chaque semaine.","Reconcile balances and resolve differences weekly."),tr("Responsable financier","Finance lead"),tr("Quatre rapprochements documentés.","Four documented reconciliations.")),action(tr("Contrôler les corrections, les accès et la clôture mensuelle.","Check corrections, access and month-end closing."),tr("Direction / finance","Leadership / finance"),tr("Écarts ouverts et clôturés visibles dans un journal.","Open and closed discrepancies visible in a log."))],verify:action(tr("Rejouer un rapprochement sur une période récente.","Repeat a reconciliation for a recent period."),tr("Finance","Finance"),tr("Justificatifs et écarts vérifiables.","Supporting records and differences verifiable."))},
+ {id:"academic",fr:"Scolarité",en:"Academic operations",advice:tr("Documenter la collecte, le contrôle et la publication des résultats.","Document grade collection, review and publication."),questions:[
+  {id:"academic-1",prompt:contextual(tr("Les notes d'une UE arrivent de plusieurs enseignants. Comment les consolidez-vous ?","Grades for a course unit arrive from several lecturers. How are they consolidated?"),tr("Les notes de matières BTS arrivent de plusieurs enseignants. Comment les consolidez-vous ?","BTS subject grades arrive from several teachers. How are they consolidated?"),tr("Les notes du trimestre arrivent de plusieurs professeurs. Comment les consolidez-vous ?","Term grades arrive from several teachers. How are they consolidated?")),options:[tr("Copies papier ou messages individuels","Paper copies or individual messages"),tr("Fichiers séparés et ressaisie manuelle","Separate files and manual re-entry"),tr("Saisie dans un registre commun","Entry in a shared register"),tr("Saisie contrôlée, corrections et omissions tracées","Controlled entry, tracked changes and omissions")],check:tr("Comparer cinq résultats aux sources et repérer les omissions.","Compare five results to source records and identify missing entries.")},
+  {id:"academic-2",prompt:contextual(tr("Avant une délibération LMD, comment validez-vous les résultats et les crédits ?","Before an LMD jury, how do you validate results and credits?"),tr("Avant publication des résultats BTS, comment contrôlez-vous notes et décisions ?","Before publishing BTS results, how are grades and decisions checked?"),tr("Avant un conseil de classe, comment contrôlez-vous les notes et bulletins ?","Before a class council, how are grades and reports checked?")),options:[tr("Vérification individuelle sans procédure","Individual check without procedure"),tr("Contrôle papier ou tableur non tracé","Paper or spreadsheet check not recorded"),tr("Procédure de vérification avant diffusion","Review procedure before publication"),tr("Validation attribuée et modifications historisées","Assigned approval and recorded changes")],check:tr("Suivre un résultat de la saisie à la validation finale.","Trace one result from entry to final validation.")}
+ ],roadmap:[action(tr("Cartographier la collecte et les erreurs récurrentes.","Map grade collection and recurring errors."),tr("Scolarité","Academic office"),tr("Sources et étapes de contrôle recensées.","Sources and review steps identified.")),action(tr("Piloter collecte commune et double contrôle sur un groupe.","Pilot shared collection and review on one group."),tr("Responsable pédagogique","Academic lead"),tr("Omissions et corrections recensées avant publication.","Missing entries and corrections recorded before release.")),action(tr("Formaliser validation, publication et correction après décision.","Formalise approval, publication and post-decision corrections."),tr("Direction pédagogique","Academic leadership"),tr("Historique vérifiable sur cinq résultats.","History verifiable for five results."))],verify:action(tr("Contrôler un échantillon de décisions et corrections.","Sample decisions and corrections."),tr("Responsable pédagogique","Academic lead"),tr("Traçabilité complète de l'échantillon.","Sample traceability verified."))},
+ {id:"governance",fr:"Gouvernance et sécurité",en:"Governance and security",advice:tr("Vérifier les droits individuels et la capacité de restauration.","Verify individual access and recovery readiness."),questions:[
+  {id:"governance-1",prompt:contextual(tr("Un agent de scolarité change de fonction. Que se passe-t-il avec ses accès ?","An academic administrator changes role. What happens to access?"),tr("Un agent de caisse BTS change de fonction. Que se passe-t-il avec ses accès ?","A BTS cashier changes role. What happens to access?"),tr("Un professeur quitte l'établissement. Que se passe-t-il avec ses accès ?","A teacher leaves the institution. What happens to access?")),options:[tr("Comptes partagés ou aucun retrait prévu","Shared accounts or no removal process"),tr("Retrait manuel si quelqu'un le signale","Manual removal when reported"),tr("Comptes individuels et droits par rôle","Individual accounts and role-based access"),tr("Revue des droits, retrait tracé et contrôlé","Reviewed permissions and verified removal history")],check:tr("Vérifier trois comptes, leurs droits et un retrait simulé.","Check three accounts, their permissions and a simulated removal.")},
+  {id:"governance-2",prompt:contextual(tr("Une erreur efface un fichier important de semestre. Comment le récupérez-vous ?","An error deletes an important semester file. How do you recover it?"),tr("Une erreur efface un registre BTS. Comment le récupérez-vous ?","An error deletes a BTS register. How do you recover it?"),tr("Une erreur efface un registre de classe. Comment le récupérez-vous ?","An error deletes a class register. How do you recover it?")),options:[tr("Aucune copie fiable identifiée","No reliable backup identified"),tr("Copies occasionnelles sans test","Occasional backups without tests"),tr("Sauvegardes régulières et responsabilité définie","Regular backups and defined ownership"),tr("Restauration testée, procédures et écarts documentés","Tested recovery with documented process and gaps")],check:tr("Restaurer un fichier fictif depuis une sauvegarde et documenter le temps.","Restore a dummy file from backup and document the time.")}
+ ],roadmap:[action(tr("Inventorier les comptes, droits et sauvegardes.","Inventory accounts, permissions and backups."),tr("Référent informatique","IT lead"),tr("Comptes partagés et données critiques identifiés.","Shared accounts and critical data identified.")),action(tr("Attribuer des accès minimaux et tester une restauration fictive.","Assign minimal access and test a dummy recovery."),tr("IT / direction","IT / leadership"),tr("Test de restauration et matrice des droits documentés.","Recovery test and permissions matrix documented.")),action(tr("Programmer revue des accès et tests de restauration.","Schedule access reviews and recovery tests."),tr("Direction / IT","Leadership / IT"),tr("Responsables, dates et résultats des contrôles consignés.","Owners, dates and results recorded."))],verify:action(tr("Rejouer un retrait de droits et une restauration de test.","Repeat a test revocation and recovery."),tr("IT / direction","IT / leadership"),tr("Tests documentés sans données réelles.","Tests documented without live data."))},
+ {id:"communication",fr:"Communication",en:"Communication",advice:tr("Définir des canaux officiels et rendre les messages consultables.","Define official channels and make messages retrievable."),questions:[
+  {id:"communication-1",prompt:contextual(tr("Un cours change de salle à la dernière minute. Comment informez-vous les étudiants ?","A lecture changes rooms at short notice. How do students find out?"),tr("Un cours BTS est reporté. Comment informez-vous la classe ?","A BTS class is postponed. How is the class notified?"),tr("Un changement d'emploi du temps concerne les parents. Comment le communiquez-vous ?","A timetable change affects parents. How is it communicated?")),options:[tr("Relais informels, au cas par cas","Ad hoc informal relays"),tr("Groupes et messages séparés","Separate groups and messages"),tr("Canal officiel et destinataires identifiés","Official channel and defined recipients"),tr("Canal officiel, suivi des envois et procédure de reprise","Official channel, send tracking and follow-up process")],check:tr("Vérifier un envoi récent et la liste de destinataires, sans présumer sa lecture.","Check a recent send and recipients without assuming it was read.")},
+  {id:"communication-2",prompt:contextual(tr("Une réclamation porte sur une annonce de semestre. Pouvez-vous retrouver son contenu et sa date ?","A complaint concerns a semester announcement. Can you retrieve its content and date?"),tr("Un étudiant conteste une consigne de stage. Pouvez-vous retrouver le message ?","A student disputes a placement instruction. Can you retrieve the message?"),tr("Un parent conteste une annonce. Pouvez-vous retrouver le message et sa date ?","A parent disputes an announcement. Can you retrieve the message and date?")),options:[tr("Recherche dans les conversations personnelles","Search personal conversations"),tr("Copies dispersées ou captures","Scattered copies or screenshots"),tr("Archives communes consultables","Shared searchable archive"),tr("Archives datées, droits et suivi des rectifications","Dated archive, permissions and correction tracking")],check:tr("Retrouver trois annonces et leurs destinataires autorisés.","Retrieve three announcements and their authorised recipients.")}
+ ],roadmap:[action(tr("Identifier canaux, responsables et publics.","Identify channels, owners and audiences."),tr("Administration","Administration"),tr("Canal officiel et règles de diffusion définis.","Official channel and sending rules defined.")),action(tr("Piloter annonces avec historique et destinataires.","Pilot announcements with history and recipients."),tr("Communication / scolarité","Communications / academic office"),tr("Trois annonces retrouvables et datées.","Three announcements retrievable and dated.")),action(tr("Établir un suivi des retours et rectifications.","Establish follow-up and correction tracking."),tr("Direction","Leadership"),tr("Procédure de rectification connue et testée.","Correction process known and tested."))],verify:action(tr("Tester la recherche d'annonces et la diffusion ciblée.","Test announcement retrieval and targeted sending."),tr("Communication","Communications"),tr("Trois exemples vérifiés.","Three examples verified."))},
+ {id:"learning",fr:"Pédagogie et accès numérique",en:"Learning and digital access",advice:tr("Adapter les outils aux connexions et accompagner les équipes.","Fit tools to connectivity and support staff."),questions:[
+  {id:"learning-1",prompt:contextual(tr("Un enseignant doit partager un support d'UE à des étudiants ayant des connexions variables. Comment procédez-vous ?","A lecturer needs to share course material with students on uneven connections. How is it done?"),tr("Un enseignant BTS partage un support de cours. Comment les étudiants y accèdent-ils ?","A BTS teacher shares course material. How do students access it?"),tr("Un professeur transmet un support à une classe. Comment les élèves y accèdent-ils ?","A teacher distributes material. How does the class access it?")),options:[tr("Papier ou échanges non organisés","Paper or unstructured exchanges"),tr("Liens ou fichiers envoyés individuellement","Links or files sent individually"),tr("Espace commun adapté aux usages","Shared space suited to use"),tr("Accès testé sur différents appareils et connexions","Access tested across devices and connections")],check:tr("Tester un support sur un téléphone et une connexion limitée.","Test one resource on a phone and limited connection.")},
+  {id:"learning-2",prompt:contextual(tr("Un nouvel enseignant doit organiser un cours hybride. Quel accompagnement reçoit-il ?","A new lecturer must organise hybrid teaching. What support is available?"),tr("Un nouvel enseignant BTS doit diffuser supports et consignes. Quel accompagnement reçoit-il ?","A new BTS teacher must share materials and instructions. What support is available?"),tr("Un nouvel enseignant doit utiliser les outils numériques avec sa classe. Quel accompagnement reçoit-il ?","A new teacher must use digital tools with the class. What support is available?")),options:[tr("Chacun apprend seul","Everyone learns alone"),tr("Aide ponctuelle lorsqu'un problème survient","Occasional help when problems arise"),tr("Prise en main structurée et référent","Structured onboarding and named contact"),tr("Formation, retours d'usage et améliorations suivies","Training, usage feedback and tracked improvements")],check:tr("Faire réaliser une tâche pédagogique fictive à un nouvel utilisateur.","Ask a new user to complete a dummy teaching task.")}
+ ],roadmap:[action(tr("Cartographier appareils, connexion et besoins de formation.","Map devices, connectivity and training needs."),tr("Référent pédagogique","Teaching lead"),tr("Contraintes principales et besoins prioritaires identifiés.","Main constraints and training priorities identified.")),action(tr("Piloter des supports légers et une séance de prise en main.","Pilot lightweight materials and an onboarding session."),tr("Enseignants / IT","Teachers / IT"),tr("Un support accessible et un exercice réussi par le groupe pilote.","One accessible resource and a successful pilot exercise.")),action(tr("Mesurer les difficultés et déployer progressivement.","Measure difficulties and roll out gradually."),tr("Direction pédagogique","Academic leadership"),tr("Retours d'usage et actions correctives consignés.","Usage feedback and corrective actions recorded."))],verify:action(tr("Tester l'accès mobile et observer une prise en main.","Test mobile access and observe onboarding."),tr("Référent pédagogique","Teaching lead"),tr("Tests et retours documentés.","Tests and feedback documented."))},
+];
+export const questions=dimensions.flatMap(d=>d.questions.map(q=>({...q,dimension:d.id})));
+export type Answer=0|1|2|3;
+export type Answers=Record<string,Answer>;
+export const version="2.0";
 export function evaluateDiagnostic(answers:Answers){
  if(questions.some(q=>![0,1,2,3].includes(answers[q.id]))) return null;
- const scores=dimensions.map(d=>({id:d.id,score:Math.round(d.questions.reduce((sum,q)=>sum+answers[q.id],0)/(d.questions.length*3)*100)}));
- const score=Math.round(questions.reduce((sum,q)=>sum+answers[q.id],0)/(questions.length*3)*100);
+ const scores=dimensions.map(d=>({id:d.id,score:Math.round(d.questions.reduce((s,q)=>s+answers[q.id],0)/6*100),gaps:d.questions.filter(q=>answers[q.id]<3).sort((a,b)=>answers[a.id]-answers[b.id])}));
+ const score=Math.round(questions.reduce((s,q)=>s+answers[q.id],0)/(questions.length*3)*100);
  const priorities=[...scores].sort((a,b)=>a.score-b.score).filter(d=>d.score<100).slice(0,3);
- return {score,scores,priorities};
+ const maturity:"foundation"|"organising"|"structured"|"controlled"=score<25?"foundation":score<50?"organising":score<75?"structured":"controlled";
+ const plan=[0,1,2].map((stage)=>({day:(stage+1)*30,items:priorities.length?priorities.map(p=>{const d=dimensions.find(d=>d.id===p.id)!;return {id:d.id,...(p.score>=67?stage===0?d.verify:d.roadmap[stage]:d.roadmap[stage]),gap:p.gaps[0],answer:answers[p.gaps[0].id]};}):[{id:dimensions[stage*2].id,...dimensions[stage*2].verify},{id:dimensions[stage*2+1].id,...dimensions[stage*2+1].verify}]}));
+ return {score,scores,priorities,maturity,plan};
 }

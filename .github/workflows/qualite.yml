@@ -155,6 +155,12 @@ jobs:
       - name: Navigation marketing commune FR/EN
         run: node scripts/verifier-navigation-marketing.mjs
 
+      - name: Navbar Gooey et menus fluides FR/EN
+        run: node scripts/verifier-gooey-navbar.mjs
+
+      - name: Transition perspective et accompagnement interactif FR/EN
+        run: node scripts/verifier-uselayouts-content.mjs
+
       - name: Recette des pages solutions
         run: node scripts/verifier-solutions.mjs
 
@@ -169,6 +175,9 @@ jobs:
 
       - name: Recette diagnostic numérique FR/EN
         run: node scripts/verifier-diagnostic.mjs
+
+      - name: Diagnostic personnalisé et rapport FR/EN
+        run: node scripts/verifier-diagnostic-v2.mjs
 
       - name: Recette outils gratuits FR/EN
         run: node scripts/verifier-outils.mjs
@@ -192,6 +201,8 @@ jobs:
           path: |
             audit-accueil/
             audit-navigation/
+            audit-gooey-nav/
+            audit-uselayouts/
             audit-solutions/
             audit-grande-ecole/
             audit-lms/
