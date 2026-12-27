@@ -66,7 +66,7 @@ export function ConnectedSchool({locale}:{locale:Locale}){
   <div className={wide}>
    <Reveal><div className="grid items-end gap-5 lg:grid-cols-[1.2fr_.8fr]">
     <div><span className="font-mono text-xs font-semibold uppercase tracking-[.16em] text-[#ffc18a]">{fr?"Avant / avec KLASSCI":"Before / with KLASSCI"}</span>
-    <h2 className="mt-4 font-sans text-[clamp(2.35rem,4.8vw,4.35rem)] font-semibold leading-[1.04] tracking-[-.035em] text-white" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{fr?<>Des informations dispersées.<br className="hidden lg:block"/> <span className="text-[#ffc18a]">Une gestion centralisée.</span></>:<>Scattered information.<br className="hidden lg:block"/> <span className="text-[#ffc18a]">Centralised management.</span></>}</h2></div>
+    <h2 className="leading-display mt-4 font-sans text-[clamp(2.35rem,4.8vw,4.35rem)] font-semibold tracking-[-.035em] text-white" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{fr?<>Des informations dispersées.<br className="hidden lg:block"/> <span className="text-[#ffc18a]">Une gestion centralisée.</span></>:<>Scattered information.<br className="hidden lg:block"/> <span className="text-[#ffc18a]">Centralised management.</span></>}</h2></div>
     <p className="max-w-lg text-base leading-relaxed text-[#dbe8ff] sm:text-lg">{fr?"Caisse, scolarité, enseignants et direction : chacun retrouve les informations dont il a besoin, selon ses autorisations.":"Accounting, academic staff, teachers and leadership: each finds the information they need, according to their permissions."}</p>
    </div></Reveal>
    <div ref={stage} data-testid="workflow-stage" className="flow-story-stage relative mt-10 md:mt-14">

@@ -1,6 +1,7 @@
 import "./globals.css";
 
 import Link from "next/link";
+import { plexSans, plexMono } from "./fonts";
 
 /**
  * Le 404 de dernier recours.
@@ -12,13 +13,13 @@ import Link from "next/link";
  */
 export default function Introuvable() {
   return (
-    <html lang="fr">
+    <html lang="fr" className={`${plexSans.variable} ${plexMono.variable}`}>
       <body>
         <main className="container py-section min-h-[70vh] flex flex-col justify-center items-center text-center">
           <p className="font-mono uppercase tracking-[0.08em] text-[0.72rem] text-text-muted">
             404
           </p>
-          <h1 className="font-serif font-light text-section-h2 text-accent mt-3 mb-4">
+          <h1 className="leading-display font-sans font-semibold text-section-h2 text-accent mt-3 mb-4">
             Cette page n&apos;existe pas
           </h1>
           <p className="text-text-secondary max-w-[46ch] mb-8">

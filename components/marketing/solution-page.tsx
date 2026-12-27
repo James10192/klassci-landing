@@ -146,7 +146,7 @@ export function SolutionPage({solution,locale}:{solution:SolutionKey;locale:"fr"
     <div className="mx-auto grid max-w-[92rem] items-center gap-10 px-5 py-12 sm:px-8 md:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] lg:gap-14 lg:px-12 lg:py-24">
       <div className="min-w-0">
        <div className="flex items-center gap-2.5" style={{color:theme.signal}}><span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#f58220]"/><p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{color:theme.signal}}>{t.label} · {en?"Higher education":"Enseignement supérieur"}</p></div>
-       <h1 className="mt-5 max-w-[19ch] text-[clamp(2.4rem,5.1vw,5.3rem)] font-semibold leading-[1.03] tracking-[-.047em] [overflow-wrap:anywhere]" style={{color:theme.heading}}>{e.headline}</h1>
+       <h1 className="leading-display mt-5 max-w-[19ch] text-[clamp(2.4rem,5.1vw,5.3rem)] font-semibold tracking-[-.047em] [overflow-wrap:anywhere]" style={{color:theme.heading}}>{e.headline}</h1>
        <p className="mt-6 max-w-xl text-base leading-relaxed sm:text-lg" style={{color:theme.muted}}>{t.intro}</p>
        <div className="mt-8 flex flex-wrap items-center gap-4">
         <Link data-testid="solution-demo" href="/demonstration" onClick={demo} className={"inline-flex min-h-14 items-center gap-4 rounded-full px-5 py-3 text-sm font-semibold shadow-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:px-6 "+theme.CTA}>{cta}<ArrowRight className="size-5 shrink-0" aria-hidden/></Link>
@@ -173,7 +173,7 @@ export function SolutionPage({solution,locale}:{solution:SolutionKey;locale:"fr"
    <section data-testid="solution-realities" className="border-b border-[#dbe5f3] bg-white py-14 text-[#10233f] md:py-20">
     <div className="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-12">
      <div className="grid gap-6 lg:grid-cols-[1fr_.72fr] lg:items-end">
-      <div><p style={{color:"#0453cb"}} className="font-mono text-xs font-semibold uppercase tracking-widest">{en?"The situation today":"Votre situation aujourd’hui"}</p><h2 data-gsap-title className="mt-4 max-w-[25ch] text-[clamp(2.05rem,4vw,3.8rem)] font-semibold leading-[1.08] tracking-[-.045em]" style={{color:"#10233f"}}>{t.problem}</h2></div>
+      <div><p style={{color:"#0453cb"}} className="font-mono text-xs font-semibold uppercase tracking-widest">{en?"The situation today":"Votre situation aujourd’hui"}</p><h2 data-gsap-title className="leading-display mt-4 max-w-[25ch] text-[clamp(2.05rem,4vw,3.8rem)] font-semibold tracking-[-.045em]" style={{color:"#10233f"}}>{t.problem}</h2></div>
       <p className="max-w-md leading-relaxed" style={{color:"#40536f"}}>{en?"Different teams, related work. The first step is to understand where the workflow slows down.":"Des équipes différentes, un travail lié. La première étape consiste à comprendre ce qui ralentit le parcours."}</p>
      </div>
      <div className="mt-9 grid gap-3 md:grid-cols-3">
@@ -184,7 +184,7 @@ export function SolutionPage({solution,locale}:{solution:SolutionKey;locale:"fr"
 
    <section id="interface" data-testid="solution-proof-section" className={"scroll-mt-24 py-14 md:py-20 "+theme.proofBg}>
     <div className="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-12">
-     <div className="grid gap-4 lg:grid-cols-[1fr_.8fr] lg:items-end"><div><p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{color:dark?"#ffc18a":"#0453cb"}}>{en?"Inside the product":"Dans KLASSCI"}</p><h2 data-gsap-title className="mt-4 text-[clamp(2.35rem,4.4vw,4.4rem)] font-semibold leading-[1.03] tracking-[-.04em]" style={{color:dark?"#fff":"#10233f"}}>{e.visualHeading}</h2></div><p className="max-w-lg leading-relaxed" style={{color:dark?"#dce8fb":"#40536f"}}>{e.visualIntro}</p></div>
+     <div className="grid gap-4 lg:grid-cols-[1fr_.8fr] lg:items-end"><div><p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{color:dark?"#ffc18a":"#0453cb"}}>{en?"Inside the product":"Dans KLASSCI"}</p><h2 data-gsap-title className="leading-display mt-4 text-[clamp(2.35rem,4.4vw,4.4rem)] font-semibold tracking-[-.04em]" style={{color:dark?"#fff":"#10233f"}}>{e.visualHeading}</h2></div><p className="max-w-lg leading-relaxed" style={{color:dark?"#dce8fb":"#40536f"}}>{e.visualIntro}</p></div>
      <div className="mt-9 min-w-0" data-gsap-reveal><StoryProofGallery story={solution} locale={locale}/></div>
     </div>
    </section>
@@ -192,7 +192,7 @@ export function SolutionPage({solution,locale}:{solution:SolutionKey;locale:"fr"
    <section className="bg-white py-14 text-[#10233f] md:py-20">
     <div className="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-12">
      <div className="grid gap-4 lg:grid-cols-[1fr_.75fr] lg:items-end">
-      <div><p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{color:"#0453cb"}}>{en?"A working day · example":"Une journée de travail · exemple"}</p><h2 data-gsap-title className="mt-4 max-w-[20ch] text-[clamp(2.1rem,4vw,4rem)] font-semibold leading-[1.07] tracking-[-.045em]" style={{color:"#10233f"}}>{e.workflow}</h2></div>
+      <div><p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{color:"#0453cb"}}>{en?"A working day · example":"Une journée de travail · exemple"}</p><h2 data-gsap-title className="leading-display mt-4 max-w-[20ch] text-[clamp(2.1rem,4vw,4rem)] font-semibold tracking-[-.045em]" style={{color:"#10233f"}}>{e.workflow}</h2></div>
       <p className="max-w-lg text-sm leading-relaxed" style={{color:"#40536f"}}>{en?"This is an illustrative workflow. Your processes and configuration determine how your teams work.":"Parcours illustratif : vos règles et votre paramétrage déterminent le travail de vos équipes."}</p>
      </div>
      <div className="mt-8 h-0.5 bg-[#dbe4f1]" aria-hidden><div data-gsap-line className="h-full origin-left bg-[#f58220]"/></div>
@@ -204,10 +204,10 @@ export function SolutionPage({solution,locale}:{solution:SolutionKey;locale:"fr"
 
    <section data-testid="solution-diagnostic" className="border-y border-[#dce6f3] bg-[#f0f5ff] py-14 text-[#10233f] md:py-20">
     <div className="mx-auto grid max-w-[92rem] items-start gap-6 px-5 sm:px-8 lg:grid-cols-[1fr_.85fr] lg:gap-12 lg:px-12">
-     <div><p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{color:"#0453cb"}}>{en?"Our starting point":"Notre point de départ"}</p><h2 data-gsap-title className="mt-4 max-w-[18ch] text-[clamp(2.35rem,4.5vw,4.6rem)] font-semibold leading-[1.04] tracking-[-.04em]" style={{color:"#10233f"}}>{e.diagnosis}</h2><p className="mt-5 max-w-xl leading-relaxed" style={{color:"#40536f"}}>{e.explanation}</p><Link href="/demonstration" onClick={demo} className="mt-7 inline-flex min-h-14 items-center gap-4 rounded-full bg-[#0453cb] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0340a0]">{cta}<ArrowRight className="size-5 shrink-0" aria-hidden/></Link></div>
+     <div><p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{color:"#0453cb"}}>{en?"Our starting point":"Notre point de départ"}</p><h2 data-gsap-title className="leading-display mt-4 max-w-[18ch] text-[clamp(2.35rem,4.5vw,4.6rem)] font-semibold tracking-[-.04em]" style={{color:"#10233f"}}>{e.diagnosis}</h2><p className="mt-5 max-w-xl leading-relaxed" style={{color:"#40536f"}}>{e.explanation}</p><Link href="/demonstration" onClick={demo} className="mt-7 inline-flex min-h-14 items-center gap-4 rounded-full bg-[#0453cb] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0340a0]">{cta}<ArrowRight className="size-5 shrink-0" aria-hidden/></Link></div>
      <div className="rounded-[1.75rem] border border-[#c6d8ee] bg-white p-6 shadow-[0_18px_55px_#17395c0d] sm:p-8" data-gsap-reveal>
       <span className="inline-flex rounded-full bg-[#eaf2ff] px-3 py-2 font-mono text-xs font-semibold" style={{color:"#0340a0"}}>{en?"A question before you start":"Une question avant de commencer"}</span>
-      <h3 className="mt-5 text-[clamp(1.5rem,2.8vw,2.2rem)] font-semibold leading-tight tracking-tight" style={{color:"#10233f"}}>{t.question}</h3>
+      <h3 className="leading-display mt-5 text-[clamp(1.5rem,2.8vw,2.2rem)] font-semibold tracking-tight" style={{color:"#10233f"}}>{t.question}</h3>
       <p className="mt-4 leading-relaxed" style={{color:"#40536f"}}>{t.answer}</p>
       <div className="mt-6 flex flex-wrap gap-x-6 border-t border-[#d9e4f3] pt-4"><Link href="/universite" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0453cb] hover:underline">{en?"Explore higher education":"Découvrir l’édition supérieure"}<ArrowRight className="size-4" aria-hidden/></Link><Link href="/securite" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0453cb] hover:underline">{en?"Data security":"Sécurité des données"}<ArrowRight className="size-4" aria-hidden/></Link></div>
      </div>
@@ -215,7 +215,7 @@ export function SolutionPage({solution,locale}:{solution:SolutionKey;locale:"fr"
    </section>
 
    <section className="bg-white py-14 text-[#10233f] md:py-20">
-    <div className="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-12"><h2 data-gsap-title className="text-[clamp(1.8rem,3vw,3.35rem)] font-semibold tracking-tight" style={{color:"#10233f"}}>{en?"Explore related solutions":"Explorez les autres solutions"}</h2><div className="mt-6 grid gap-3 sm:grid-cols-2">{solutionKeys.filter(k=>k!==solution).map(k=><Link key={k} href={solutionPath(k)} className="group flex min-h-[4.5rem] min-w-0 items-center justify-between gap-3 rounded-2xl border border-[#bed1ec] bg-[#edf4ff] p-5 text-[#0340a0] transition-colors hover:border-[#0453cb] hover:bg-[#e2eeff]"><span className="font-semibold">{solutions[k][locale].label}</span><span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-[#0453cb]"><ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" aria-hidden/></span></Link>)}</div></div>
+    <div className="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-12"><h2 data-gsap-title className="leading-display text-[clamp(1.8rem,3vw,3.35rem)] font-semibold tracking-tight" style={{color:"#10233f"}}>{en?"Explore related solutions":"Explorez les autres solutions"}</h2><div className="mt-6 grid gap-3 sm:grid-cols-2">{solutionKeys.filter(k=>k!==solution).map(k=><Link key={k} href={solutionPath(k)} className="group flex min-h-[4.5rem] min-w-0 items-center justify-between gap-3 rounded-2xl border border-[#bed1ec] bg-[#edf4ff] p-5 text-[#0340a0] transition-colors hover:border-[#0453cb] hover:bg-[#e2eeff]"><span className="font-semibold">{solutions[k][locale].label}</span><span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-[#0453cb]"><ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" aria-hidden/></span></Link>)}</div></div>
    </section>
  </main><Footer/>
  </>;

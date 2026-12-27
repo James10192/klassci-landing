@@ -12,6 +12,11 @@ try {
    try{
     const response=await page.goto(site+"/"+locale,{waitUntil:"domcontentloaded"});
     assert.equal(response.status(),200);
+    const schools=page.locator('section[aria-labelledby="etablissements-titre"]');
+    assert.equal(await schools.count(),1,"school banner retained");
+    assert.equal(await schools.locator("h2").count(),1,"school banner title retained");
+    assert.ok(await schools.locator("li:not([aria-hidden=true])").count(),"school cards retained");
+    assert.equal(await schools.locator(":scope > .container > p").count(),0,"school banner has no eyebrow or explanatory paragraph");
     const hero=page.getByTestId("home-demo");
     await hero.waitFor({state:"visible"});
     await page.waitForFunction(()=>document.querySelector('nav[aria-label="Principale"]')?.getAttribute("data-navigation-ready")==="true");
@@ -68,6 +73,14 @@ try {
     }
     assert.equal(await page.getByTestId("hidden-cost").count(),0,"the rejected calculator is absent from homepage");
     assert.ok(await page.locator('a[href$="/outils/charge-administrative"]').count(),"the independent tool remains reachable");
+    const adminCost=page.getByTestId("home-administrative-cost-cta");
+    assert.equal(await adminCost.count(),1,"a concise cost CTA is visible after the problem folders");
+    assert.equal(await adminCost.locator("form").count(),0,"do not embed the calculator on the homepage");
+    const costLink=page.getByTestId("home-administrative-cost-link");
+    assert.equal(await costLink.getAttribute("href"),"/"+locale+"/outils/charge-administrative");
+    assert.ok(await costLink.isVisible());
+    assert.match(await adminCost.innerText(),locale==="fr"?/Combien d’heures perdez-vous chaque année/:/How many hours do you lose each year/);
+
     assert.equal(await page.getByTestId("home-whatsapp").count(),0,"no WhatsApp link without an approved business line");
     if(name==="desktop"){
       const hiddenNav=await page.addStyleTag({content:'nav[aria-label="Principale"]{visibility:hidden!important}'});

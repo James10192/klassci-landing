@@ -74,7 +74,7 @@ export async function ReinscriptionPage({
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                 {t("hero.eyebrow")}
               </p>
-              <h1 className="mt-3 text-balance text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl">
+              <h1 className="leading-display mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
                 {t("hero.title")}
               </h1>
               <p className="mx-auto mt-4 max-w-lg text-pretty text-[15px] leading-relaxed text-text-secondary">

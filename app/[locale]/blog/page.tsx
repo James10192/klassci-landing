@@ -74,7 +74,7 @@ export default async function IndexBlog({
           <p className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-text-muted">
             Ressources
           </p>
-          <h1 className="mt-3 font-serif text-section-h2 font-light text-accent">
+          <h1 className="leading-display mt-3 font-sans text-section-h2 font-semibold text-accent">
             Ce que les textes disent vraiment
           </h1>
           <p className="mt-5 max-w-[46ch] leading-relaxed text-text-secondary">
@@ -114,7 +114,7 @@ export default async function IndexBlog({
                   <span>{tempsDeLecture(donnees)} min de lecture</span>
                 </div>
 
-                <h2 className="mt-3 font-serif text-[1.55rem] font-light leading-snug text-text group-hover:text-accent">
+                <h2 className="mt-3 font-sans text-[1.55rem] font-semibold leading-snug text-text group-hover:text-accent">
                   {donnees.title}
                 </h2>
 

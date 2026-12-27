@@ -49,7 +49,7 @@ export function DiagnosticPage({locale}:{locale:Locale}){
  <section className="mx-auto w-full max-w-[80rem] px-5 py-10 sm:px-8 md:py-16 lg:px-12 print:p-0">
  <header className={(step===-1?"mb-9 pb-8":"mb-5 pb-4")+" border-b border-border print:hidden"}>
   <p className="font-mono text-xs font-semibold uppercase tracking-[.16em] text-accent dark:text-accent-hover">{t.kicker}</p>
-  <h1 className={"mt-3 max-w-4xl font-serif font-light leading-tight tracking-tight "+(step===-1?"text-[clamp(2.15rem,5vw,4.1rem)]":"text-2xl")}>{step===-1?t.title:locale==="fr"?"Diagnostic numérique":"Digital readiness assessment"}</h1>
+  <h1 className={"leading-display mt-3 max-w-4xl font-sans font-semibold tracking-tight "+(step===-1?"text-[clamp(2.15rem,5vw,4.1rem)]":"text-2xl")}>{step===-1?t.title:locale==="fr"?"Diagnostic numérique":"Digital readiness assessment"}</h1>
   {step===-1&&<p className="mt-4 max-w-3xl text-lg leading-relaxed text-text-secondary">{t.intro}</p>}
   {step===-1&&<div className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
    {[t.time,t.private,t.deliverable].map(item=><span key={item} className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-2"><Check className="size-3.5 text-accent dark:text-accent-hover" aria-hidden/>{item}</span>)}
@@ -58,7 +58,7 @@ export function DiagnosticPage({locale}:{locale:Locale}){
  <div className="ph-no-capture min-w-0">
  {step===-1&&<div className="grid gap-5 lg:grid-cols-[1.25fr_.75fr]">
   <div className="rounded-3xl border border-border bg-bg-card p-5 shadow-sm md:p-8">
-    <h2 ref={focus} tabIndex={-1} className="scroll-mt-24 font-serif text-2xl md:text-3xl">{t.type}</h2><p className="mt-2 text-sm text-text-secondary">{t.typeHelp}</p>
+    <h2 ref={focus} tabIndex={-1} className="leading-display scroll-mt-24 font-sans text-2xl md:text-3xl">{t.type}</h2><p className="mt-2 text-sm text-text-secondary">{t.typeHelp}</p>
     <fieldset className="mt-6 grid gap-3"><legend className="sr-only">{t.type}</legend>
     {institutions.map((i,n)=><label key={i.id} className={"flex min-h-20 cursor-pointer items-center gap-4 rounded-xl border p-4 transition-colors hover:bg-bg-alt "+(i.id===kind?"border-accent bg-bg-alt":"border-border")}>
       <input type="radio" name="institution" data-testid={"diagnostic-type-"+i.id} checked={kind===i.id} disabled={!ready} onChange={()=>selectType(i.id)} className="size-5 shrink-0 accent-accent"/>
@@ -68,7 +68,7 @@ export function DiagnosticPage({locale}:{locale:Locale}){
   </div>
   <aside className="rounded-3xl bg-[#081b3d] p-6 text-white md:p-8">
     <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#ffc18a]">06 / {locale==="fr"?"Dimensions":"Dimensions"}</p>
-    <h2 className="mt-3 font-serif text-2xl !text-white">{locale==="fr"?"Une vue d'ensemble, pas une note scolaire.":"An overview, not a school grade."}</h2>
+    <h2 className="mt-3 font-sans text-2xl !text-white">{locale==="fr"?"Une vue d'ensemble, pas une note scolaire.":"An overview, not a school grade."}</h2>
     <ol className="mt-5 divide-y divide-[#a5c1e4]/25">{dimensions.map((d,n)=><li key={d.id} className="flex items-center gap-3 py-3 text-sm font-medium text-[#e1ecff]"><span className="font-mono text-xs text-[#ffc18a]">0{n+1}</span>{d[locale]}</li>)}</ol>
   </aside>
  </div>}
@@ -81,7 +81,7 @@ export function DiagnosticPage({locale}:{locale:Locale}){
   </aside>
   <div className="rounded-3xl border border-border bg-bg-card p-5 shadow-sm md:p-8">
     <div className="flex items-center justify-between gap-2"><p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent dark:text-accent-hover">{name(current.dimension)}</p><span className="font-mono text-xs text-text-secondary">{t.progress} {step+1}/{questions.length}</span></div>
-    <h2 ref={focus} tabIndex={-1} className="scroll-mt-24 mt-5 font-serif text-[clamp(1.5rem,3vw,2.2rem)] leading-tight">{current.prompt[kind][locale]}</h2>
+    <h2 ref={focus} tabIndex={-1} className="leading-display scroll-mt-24 mt-5 font-sans text-[clamp(1.5rem,3vw,2.2rem)] ">{current.prompt[kind][locale]}</h2>
     <fieldset className="mt-6 grid gap-3"><legend className="sr-only">{current.prompt[kind][locale]}</legend>
     {current.options.map((option,i)=><label key={i} className={"flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm font-medium transition-colors hover:bg-bg-alt "+(answers[current.id]===i?"border-accent bg-bg-alt":"border-border")}><input type="radio" name={current.id} data-testid={"diagnostic-answer-"+i} checked={answers[current.id]===i} onChange={()=>setAnswers(old=>({...old,[current.id]:i as Answer}))} className="size-5 shrink-0 accent-accent"/><span>{option[locale]}</span></label>)}
     </fieldset>
@@ -90,24 +90,24 @@ export function DiagnosticPage({locale}:{locale:Locale}){
  </div>}
  {result&&kind&&<div id="diagnostic-report" className="space-y-8 print:space-y-5">
   <div className="grid items-end gap-5 rounded-3xl bg-[#081b3d] p-6 text-white md:grid-cols-[1fr_auto] md:p-10 print:block print:rounded-none print:border print:border-black print:bg-white print:p-4 print:text-black">
-    <div><p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#ffc18a] print:text-black">KLASSCI · {selectedInstitution?.label[locale]}</p><h2 ref={focus} tabIndex={-1} className="scroll-mt-24 mt-3 font-serif text-3xl !text-white md:text-5xl print:!text-black">{t.result}</h2>
+    <div><p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#ffc18a] print:text-black">KLASSCI · {selectedInstitution?.label[locale]}</p><h2 ref={focus} tabIndex={-1} className="leading-display scroll-mt-24 mt-3 font-sans text-3xl !text-white md:text-5xl print:!text-black">{t.result}</h2>
     <p className="mt-4 max-w-2xl text-[#d6e5ff] print:text-black">{t.resultIntro}</p>
     <p className="mt-5 text-sm text-[#d6e5ff] print:text-black">{t.level}</p><p className="mt-1 text-xl font-semibold text-[#ffc18a] print:text-black">{t.maturity[result.maturity]}</p></div>
     <div className="min-w-0 rounded-2xl border border-[#7197bf]/50 bg-[#122d50] p-5 md:min-w-44 print:bg-white print:p-2"><p className="text-sm text-[#e1ecff] print:text-black">{t.summary}</p><p data-testid="diagnostic-score" className="mt-2 font-mono text-5xl font-semibold text-[#ffc18a] print:text-black">{result.score}<span className="text-lg">/100</span></p></div>
   </div>
   <div className="grid items-start gap-5 lg:grid-cols-2">
-   <section className="rounded-2xl border border-border bg-bg-card p-5 md:p-7 print:break-inside-avoid print:bg-white print:text-black"><h3 className="font-serif text-2xl">{t.dimensions}</h3>
+   <section className="rounded-2xl border border-border bg-bg-card p-5 md:p-7 print:break-inside-avoid print:bg-white print:text-black"><h3 className="font-sans text-2xl">{t.dimensions}</h3>
     <div className="mt-6 space-y-4">{result.scores.map(s=><div key={s.id}><div className="flex items-center justify-between gap-2 text-sm"><span className="font-medium">{name(s.id)}</span><span className="font-mono">{s.score}/100</span></div><progress aria-label={name(s.id)} className="mt-2 h-2 w-full accent-accent" max={100} value={s.score}/></div>)}</div>
    </section>
-   <section className="rounded-2xl border border-border bg-bg-card p-5 md:p-7 print:bg-white print:text-black"><h3 className="font-serif text-2xl">{t.priorities}</h3>
+   <section className="rounded-2xl border border-border bg-bg-card p-5 md:p-7 print:bg-white print:text-black"><h3 className="font-sans text-2xl">{t.priorities}</h3>
     <div data-testid="diagnostic-priorities" className="mt-5 space-y-4">{result.priorities.length?result.priorities.map((p,i)=>{const gap=p.gaps[0];return <article key={p.id} className="rounded-xl border border-border p-4 print:break-inside-avoid"><div className="flex items-center gap-3"><span className="font-mono text-xs text-accent dark:text-accent-hover print:text-black">0{i+1}</span><h4 className="font-semibold">{name(p.id)}</h4></div><p className="mt-2 text-sm text-text-secondary print:text-black">{gap.prompt[kind][locale]}</p><p className="mt-2 text-sm"><strong>{t.priorityWhy} : </strong>{gap.options[answers[gap.id]][locale]}</p><p className="mt-2 text-sm"><strong>{t.verify} : </strong>{gap.check[locale]}</p></article>}):<p className="text-sm leading-relaxed">{t.noGaps}</p>}</div>
    </section>
   </div>
-  <section aria-labelledby="roadmap-title"><h3 id="roadmap-title" className="font-serif text-3xl">{t.roadmap}</h3><p className="mt-2 text-text-secondary print:text-black">{t.roadmapIntro}</p>
+  <section aria-labelledby="roadmap-title"><h3 id="roadmap-title" className="leading-display font-sans text-3xl">{t.roadmap}</h3><p className="mt-2 text-text-secondary print:text-black">{t.roadmapIntro}</p>
     <div data-testid="diagnostic-roadmap" className="mt-5 grid gap-4 lg:grid-cols-3 print:grid-cols-1">{result.plan.map((stage,i)=><article key={stage.day} className="min-w-0 rounded-2xl border border-border bg-bg-card p-5 print:p-3 print:bg-white print:text-black print:break-inside-avoid"><p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent dark:text-accent-hover print:text-black">{t.stage[i]}</p><div className="mt-4 space-y-5 print:space-y-2">{stage.items.map(a=><div key={a.id} className="border-t border-border pt-4 print:pt-2"><p className="text-xs font-semibold text-text-secondary print:text-black">{name(a.id)}</p><h4 className="mt-2 font-semibold leading-snug">{a.title[locale]}</h4><p className="mt-2 text-sm"><strong>{t.owner} : </strong>{a.owner[locale]}</p><p className="mt-2 text-sm text-text-secondary print:text-black"><strong>{t.indicator} : </strong>{a.measure[locale]}</p></div>)}</div></article>)}</div>
   </section>
   <div className="flex flex-wrap gap-3 print:hidden"><button type="button" data-testid="diagnostic-print" onClick={()=>window.print()} className={primary}><Printer className="size-4" aria-hidden/>{t.print}</button><button type="button" onClick={()=>move(0)} className={secondary}>{t.edit}</button><button type="button" data-testid="diagnostic-reset" onClick={reset} className={secondary}>{t.reset}</button></div>
-  <aside className="rounded-2xl border border-border bg-bg-card p-6 md:p-8 print:hidden"><p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent dark:text-accent-hover">{locale==="fr"?"Consultation humaine gratuite":"Free human consultation"}</p><h3 className="mt-3 font-serif text-3xl">{t.consult}</h3><p className="mt-3 max-w-3xl text-text-secondary">{t.consultBody}</p><NextLink href={demoPath(locale)} onClick={()=>track("diagnostic_contact_click",{locale})} data-testid="diagnostic-contact" className={"mt-5 "+primary}>{t.demo}<ArrowRight className="size-4" aria-hidden/></NextLink><p className="mt-3 text-sm text-text-secondary">{t.disclaimer}</p></aside>
+  <aside className="rounded-2xl border border-border bg-bg-card p-6 md:p-8 print:hidden"><p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent dark:text-accent-hover">{locale==="fr"?"Consultation humaine gratuite":"Free human consultation"}</p><h3 className="leading-display mt-3 font-sans text-3xl">{t.consult}</h3><p className="mt-3 max-w-3xl text-text-secondary">{t.consultBody}</p><NextLink href={demoPath(locale)} onClick={()=>track("diagnostic_contact_click",{locale})} data-testid="diagnostic-contact" className={"mt-5 "+primary}>{t.demo}<ArrowRight className="size-4" aria-hidden/></NextLink><p className="mt-3 text-sm text-text-secondary">{t.disclaimer}</p></aside>
  </div>}
  </div>
  <div className="mt-8 border-t border-border pt-5 text-xs leading-relaxed text-text-secondary print:text-black"><p>{t.privacy}</p><p className="mt-2">{t.methodNote} · {t.method} {version}</p></div>

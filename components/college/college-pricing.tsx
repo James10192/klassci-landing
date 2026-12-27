@@ -76,7 +76,7 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
         <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-text-muted">
           {t("eyebrow")}
         </p>
-        <h2 id="college-pricing-title" className="mt-4 font-serif text-4xl font-light leading-tight text-accent lg:text-5xl">
+        <h2 id="college-pricing-title" className="leading-display mt-4 font-sans text-4xl font-semibold text-accent lg:text-5xl">
           {t("title")}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-text-secondary">{t("subtitle")}</p>
@@ -99,13 +99,13 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
 
         <div className="relative px-7 py-10 lg:px-14 lg:py-14">
           <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-white/70">{elite.eyebrow}</p>
-          <h3 className="mt-4 font-serif text-[2.25rem] font-light leading-none text-white lg:text-5xl">
+          <h3 className="leading-display mt-4 font-sans text-[2.25rem] font-semibold text-white lg:text-5xl">
             <span className="text-white/90">{elite.brand}</span>{" "}
             <span className="italic text-brand-orange">{elite.name}</span>
           </h3>
 
           <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-2">
-            <span className="font-serif text-5xl font-light leading-none tabular-nums text-white lg:text-6xl">
+            <span className="font-sans text-5xl font-semibold leading-none tabular-nums text-white lg:text-6xl">
               {eliteLaunchPrice}
             </span>
             <span className="pb-1 font-mono text-[0.82rem] uppercase tracking-[0.06em] text-white/70">
@@ -116,7 +116,7 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
             <span className="line-through">{eliteRegularPrice} FCFA</span>{" "}
             <span>{locale === "fr" ? "avant remise" : "before discount"}</span>
           </p>
-          <p className="mt-5 max-w-2xl font-serif text-2xl font-light italic leading-snug text-white">
+          <p className="mt-5 max-w-2xl font-sans text-2xl font-normal italic leading-snug text-white">
             {elite.tagline}
           </p>
 
@@ -159,7 +159,7 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
       </div>
 
       <div className="mx-auto mt-12 max-w-3xl">
-        <h3 className="font-serif text-2xl font-light text-text">{alternatives.intro}</h3>
+        <h3 className="font-sans text-2xl font-semibold text-text">{alternatives.intro}</h3>
         <ul className="mt-5 border-t border-border">
           {alternatives.tiers.map((tier) => (
             <li key={tier.key} className="grid gap-3 border-b border-border py-5 sm:grid-cols-[1fr_auto] sm:items-center">
@@ -208,7 +208,7 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
       {compareOpen && <CollegeComparison />}
 
       <div className="mx-auto mt-10 max-w-3xl border-y border-border py-7 text-center">
-        <p className="font-serif text-2xl font-light text-accent">
+        <p className="font-sans text-2xl font-semibold text-accent">
           {t("perStudent.value", { price: formatFcfa(monthlyElitePrice, locale) })}
         </p>
         <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-text-muted">
@@ -219,7 +219,7 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
       <div className="mx-auto mt-10 grid max-w-3xl gap-4 rounded-lg border border-dashed border-border-strong bg-bg-card p-6 sm:grid-cols-[1fr_auto] sm:items-center lg:p-8">
         <div>
           <p className="text-sm text-text-muted">{partner.intro}</p>
-          <h3 className="mt-1 font-serif text-2xl font-light text-text">{partner.name}</h3>
+          <h3 className="mt-1 font-sans text-2xl font-semibold text-text">{partner.name}</h3>
           <p className="mt-2 text-sm leading-relaxed text-text-secondary">{partner.description}</p>
           <p className="mt-2 font-semibold text-accent dark:text-accent-hover">{partner.price}</p>
         </div>
@@ -250,7 +250,7 @@ function CollegeComparison() {
     <div id="college-plan-comparison" className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-lg border border-border bg-bg-card">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-          <caption className="px-5 py-4 text-left font-serif text-2xl font-light text-text">{t("title")}</caption>
+          <caption className="px-5 py-4 text-left font-sans text-2xl font-semibold text-text">{t("title")}</caption>
           <thead className="border-y border-border bg-bg-alt text-text">
             <tr>
               <th scope="col" className="w-[40%] px-5 py-3 font-medium">{headers.feature}</th>

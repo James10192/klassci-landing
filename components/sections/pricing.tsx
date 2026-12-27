@@ -115,7 +115,7 @@ export function Pricing() {
         </p>
         <h2
           id="pricing-heading"
-          className="font-serif font-light text-[2rem] lg:text-[2.5rem] leading-[1.1] text-accent mb-3"
+          className="leading-display font-sans font-semibold text-[2rem] lg:text-[2.5rem] text-accent mb-3"
         >
           {t("title")}
         </h2>
@@ -220,13 +220,13 @@ function EliteHero({ elite, onPrimary, onTrial }: EliteHeroProps) {
           {elite.eyebrow}
         </p>
 
-        <h3 className="font-serif font-light text-[2.25rem] lg:text-[3rem] leading-[1.05] mb-5">
+        <h3 className="leading-display font-sans font-semibold text-[2.25rem] lg:text-[3rem] mb-5">
           <span className="text-white/85">{elite.brand}</span>{" "}
           <span className="text-brand-orange italic">{elite.name}</span>
         </h3>
 
         <div className="flex items-baseline gap-2 flex-wrap mb-6">
-          <span className="font-serif font-light text-[3rem] lg:text-[4rem] leading-none text-white tabular-nums">
+          <span className="font-sans font-semibold text-[3rem] lg:text-[4rem] leading-none text-white tabular-nums">
             {elite.annualPrice}
           </span>
           <span className="font-mono uppercase tracking-[0.06em] text-[0.85rem] text-white/70">
@@ -234,7 +234,7 @@ function EliteHero({ elite, onPrimary, onTrial }: EliteHeroProps) {
           </span>
         </div>
 
-        <p className="font-serif italic text-[1.35rem] lg:text-[1.6rem] text-white mb-5 leading-snug">
+        <p className="font-sans italic text-[1.35rem] lg:text-[1.6rem] text-white mb-5 leading-snug">
           {elite.tagline}
         </p>
 
@@ -323,7 +323,7 @@ function PartnerPlan({
 }) {
   return (
     <div className="mt-12 max-w-3xl mx-auto rounded-xl border border-dashed border-border-strong bg-bg-card px-6 py-7 lg:px-8">
-      <h3 className="font-serif font-light text-[1.25rem] text-text mb-2 flex items-center gap-2.5">
+      <h3 className="font-sans font-semibold text-[1.25rem] text-text mb-2 flex items-center gap-2.5">
         <span className="text-brand-orange" aria-hidden>▸</span>
         {partner.intro}
       </h3>
@@ -362,7 +362,7 @@ function Alternatives({
 }: AlternativesProps) {
   return (
     <div className="mt-12 lg:mt-14 max-w-3xl mx-auto">
-      <h3 className="font-serif font-light text-[1.25rem] text-text mb-5 flex items-center gap-2.5">
+      <h3 className="font-sans font-semibold text-[1.25rem] text-text mb-5 flex items-center gap-2.5">
         <span className="text-brand-orange" aria-hidden>
           ▸
         </span>
@@ -458,19 +458,19 @@ function ComparisonPanel({
               </th>
               <th
                 scope="col"
-                className="text-center px-4 py-3 font-serif font-light text-[1rem] text-text"
+                className="text-center px-4 py-3 font-sans font-medium text-[1rem] text-text"
               >
                 {headers.essentiel}
               </th>
               <th
                 scope="col"
-                className="text-center px-4 py-3 font-serif font-light text-[1rem] text-text"
+                className="text-center px-4 py-3 font-sans font-medium text-[1rem] text-text"
               >
                 {headers.pro}
               </th>
               <th
                 scope="col"
-                className="text-center px-4 py-3 font-serif font-light text-[1rem] text-brand-orange relative"
+                className="text-center px-4 py-3 font-sans font-medium text-[1rem] text-brand-orange relative"
               >
                 {headers.elite}
                 <span className="absolute -bottom-px left-1/2 -translate-x-1/2 w-12 h-px bg-brand-orange" />

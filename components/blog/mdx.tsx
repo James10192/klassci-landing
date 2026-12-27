@@ -46,13 +46,13 @@ function Lien({
 export const composantsBlog: MDXComponents = {
   h2: (props) => (
     <h2
-      className="mt-14 scroll-mt-24 font-serif text-[1.75rem] font-light leading-tight text-accent"
+      className="mt-14 scroll-mt-24 font-sans text-[1.75rem] font-semibold leading-tight text-accent"
       {...props}
     />
   ),
   h3: (props) => (
     <h3
-      className="mt-10 scroll-mt-24 font-serif text-[1.3rem] font-normal text-text"
+      className="mt-10 scroll-mt-24 font-sans text-[1.3rem] font-semibold text-text"
       {...props}
     />
   ),

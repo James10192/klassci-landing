@@ -161,7 +161,7 @@ const CLASSES_PAR_TAILLE: Record<Taille, (lien: LienNav) => string> = {
         : "text-text-secondary hover:text-text"
     }`,
   menu: (lien) =>
-    `inline-flex items-center gap-3 font-serif text-[1.75rem] font-light transition-colors ${
+    `inline-flex items-center gap-3 font-sans text-[1.75rem] font-medium transition-colors ${
       lien.enAvant
         ? "text-accent hover:text-accent-hover"
         : "text-text hover:text-accent"
@@ -170,7 +170,7 @@ const CLASSES_PAR_TAILLE: Record<Taille, (lien: LienNav) => string> = {
   // voie sans qu'on ait à la lire. Reste au-dessus de la cible tactile de 44
   // pixels grâce au `py-1`.
   menuGroupe: (lien) =>
-    `inline-flex min-h-11 items-center gap-2.5 py-2 font-serif text-[1.15rem] font-light transition-colors ${
+    `inline-flex min-h-11 items-center gap-2.5 py-2 font-sans text-[1.15rem] font-medium transition-colors ${
       lien.enAvant
         ? "text-accent hover:text-accent-hover"
         : "text-text-secondary hover:text-accent"

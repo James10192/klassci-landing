@@ -28,7 +28,7 @@ export function DiagnosticApproach({locale}:{locale:"fr"|"en"}){
  return <section ref={root} id="notre-approche" data-testid="diagnostic-approach" className="border-t border-[#d9e5f4] bg-[#ebf3ff] py-14 text-[#101c35] dark:border-border dark:bg-bg-alt dark:text-text sm:py-20">
   <div className="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-12">
    <div className="grid items-end gap-5 lg:grid-cols-[1.25fr_.75fr]">
-    <div><p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0453cb] dark:text-accent-hover">{locale==="fr"?"Notre approche":"Our approach"}</p><h2 data-gsap-title className="mt-4 max-w-[15ch] text-[clamp(2.4rem,5vw,5.1rem)] font-semibold leading-[1.03] tracking-[-.045em] text-[#101c35] dark:text-text">{t.title}</h2></div>
+    <div><p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0453cb] dark:text-accent-hover">{locale==="fr"?"Notre approche":"Our approach"}</p><h2 data-gsap-title className="leading-display mt-4 max-w-[15ch] text-[clamp(2.4rem,5vw,5.1rem)] font-semibold tracking-[-.045em] text-[#101c35] dark:text-text">{t.title}</h2></div>
     <p className="max-w-lg text-lg leading-relaxed text-[#40536f] dark:text-text-secondary">{t.lead}</p>
    </div>
    <div aria-hidden className="mt-10 h-[2px] rounded-full bg-[#b8cce9] dark:bg-border-strong"><div data-approach-line className="h-full origin-left rounded-full bg-[#f58220]"/></div>

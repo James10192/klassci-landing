@@ -257,9 +257,7 @@
     }
   },
   "socialProof": {
-    "eyebrow": "01 · Trusted by",
     "title": "The institutions whose online enrolment is open here",
-    "note": "This band shows the schools whose enrolment portal is open on klassci.com, with the logo and name they set themselves. It is not our client list: an institution that does not open online enrolment does not appear here.",
     "clients": [
       {
         "name": "ESBTP Abidjan",

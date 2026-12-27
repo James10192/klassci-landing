@@ -23,7 +23,7 @@ export function Pillars() {
             <p className="font-mono uppercase tracking-[0.08em] text-[0.72rem] text-text-muted">
               {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
             </p>
-            <h3 className="mt-4 font-serif font-light text-2xl md:text-3xl text-text">
+            <h3 className="leading-display mt-4 font-sans font-semibold text-2xl md:text-3xl text-text">
               {pillar.title}
             </h3>
             <p className="mt-4 text-text-secondary text-[0.95rem] leading-relaxed">

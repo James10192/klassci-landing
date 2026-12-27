@@ -63,7 +63,7 @@ export function CollegeRoiCalculator({
           <p className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-text-muted">
             {t("eyebrow")}
           </p>
-          <h2 id="college-roi-title" className="mt-4 font-serif text-4xl font-light text-accent lg:text-5xl">
+          <h2 id="college-roi-title" className="leading-display mt-4 font-sans text-4xl font-semibold text-accent lg:text-5xl">
             {t("title")}
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-text-secondary">{t("intro")}</p>
@@ -116,7 +116,7 @@ export function CollegeRoiCalculator({
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-white/70">
               {t("recommended")}
             </p>
-            <h3 className="mt-3 font-serif text-4xl font-light text-white">
+            <h3 className="leading-display mt-3 font-sans text-4xl font-semibold text-white">
               {t(`plans.${recommendedPlan}`)}
             </h3>
             {launchPrice !== null ? (

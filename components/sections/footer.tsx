@@ -109,7 +109,7 @@ export function Footer() {
 
           {columns.map((column) => (
             <div key={column.title}>
-              <h4 className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-footer-link mb-4">
+              <h4 className="font-sans font-semibold text-[0.72rem] uppercase tracking-[0.08em] text-footer-link mb-4">
                 {column.title}
               </h4>
               <ul className="space-y-2.5">

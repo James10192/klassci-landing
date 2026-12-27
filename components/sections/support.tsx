@@ -20,7 +20,7 @@ export function Support() {
           </p>
           <h2
             id="support-heading"
-            className="font-serif font-light text-section-h2 text-accent mb-6"
+            className="leading-display font-sans font-semibold text-section-h2 text-accent mb-6"
           >
             {t("title")}
           </h2>

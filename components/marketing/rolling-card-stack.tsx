@@ -141,7 +141,7 @@ function Stack({ cards, locale }: { cards: readonly CardItem[]; locale: Locale }
                 <div className="relative grid min-h-[13rem] min-w-0 items-center gap-4 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(5.5rem,.44fr)] sm:gap-6 sm:p-7">
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-[.08em] text-accent dark:text-accent-hover">{card.caption}</p>
-                    <h3 className="mt-3 text-[clamp(1.65rem,3vw,2.6rem)] font-semibold leading-tight tracking-tight text-text">{card.title}</h3>
+                    <h3 className="leading-display mt-3 text-[clamp(1.65rem,3vw,2.6rem)] font-semibold tracking-tight text-text">{card.title}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-text-secondary md:text-base">{card.description}</p>
                   </div>
                   <div aria-hidden className="relative hidden aspect-[.84] min-w-0 overflow-hidden rounded-xl bg-[#0453cb] text-white sm:grid sm:place-items-center">

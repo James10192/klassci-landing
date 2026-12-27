@@ -11,7 +11,7 @@ subdomains (cpanel `91.234.194.113`). Only the apex moves to Vercel.
 - Next.js 14.2 (App Router) + TypeScript strict
 - Tailwind v3 with KLASSCI brand tokens (palette `#0453cb` accent on `#f6f4f0` beige)
 - next-intl 4.9 — FR default at `/`, EN at `/en/...`
-- IBM Plex Serif + Sans + Mono (via `next/font/google`)
+- IBM Plex Sans (titres et texte) + Mono (repères et données), polices locales via `next/font/local`
 - framer-motion (`LazyMotion + domMax`) for restrained micro-interactions
 - PostHog (`posthog-js/react` canonical pattern, direct host — no `/ingest` proxy)
 - Vercel Analytics + Speed Insights

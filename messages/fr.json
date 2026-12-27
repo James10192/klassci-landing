@@ -257,9 +257,7 @@
     }
   },
   "socialProof": {
-    "eyebrow": "01 · Confiance",
     "title": "Les établissements dont l'inscription en ligne est ouverte ici",
-    "note": "Cette bande montre les écoles dont le portail d'inscription est ouvert sur klassci.com, avec le logo et le nom qu'elles ont elles-mêmes réglés. Ce n'est pas la liste de nos clients : un établissement qui n'ouvre pas ses inscriptions en ligne n'y figure pas.",
     "clients": [
       {
         "name": "ESBTP Abidjan",

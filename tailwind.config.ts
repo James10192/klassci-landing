@@ -64,19 +64,19 @@ const config: Config = {
         "footer-border": "var(--footer-border)",
       },
       fontFamily: {
-        serif: ["var(--font-plex-serif)", "Georgia", "serif"],
         sans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
       },
+      lineHeight: { display: "var(--leading-display)" },
       fontSize: {
         // Fluid hero h1
         "hero-1": [
           "clamp(2.75rem, 7vw, 3.5rem)",
-          { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "300" },
+          { lineHeight: "var(--leading-display)", letterSpacing: "-0.035em", fontWeight: "600" },
         ],
         "section-h2": [
           "clamp(1.75rem, 4vw, 2.25rem)",
-          { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "300" },
+          { lineHeight: "var(--leading-display)", letterSpacing: "-0.035em", fontWeight: "600" },
         ],
         "hero-sub": [
           "clamp(1rem, 1.8vw, 1.15rem)",

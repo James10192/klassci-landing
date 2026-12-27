@@ -11,6 +11,7 @@
    ──────────────────────────────────────────────── */
 
 :root {
+  --leading-display: 1.25;
   --fd-primary: 213 96% 41%;        /* #0453cb in HSL */
   --fd-primary-foreground: 0 0% 100%;
   /* --fd-accent is the SUBTLE hover/active bg (sidebar item, search row, etc.).
@@ -193,12 +194,20 @@ html.theme-switching body {
    Typography defaults
    ──────────────────────────────────────────────── */
 
-h1, h2, h3, h4 {
-  font-family: var(--font-plex-serif), Georgia, serif;
-  font-weight: 300;
-  letter-spacing: -0.02em;
+/* Headings use the same IBM Plex Sans as the editorial hero.
+   Mono remains reserved for short labels and tabular/code data. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   line-height: 1.2;
   color: var(--text);
+}
+
+/* One line-height token for display headings; normal UI labels/body stay compact. */
+h1, h1[class], .prose h1, .prose h2,
+:is(h1, h2, h3, h4, h5, h6, p).leading-display {
+  line-height: var(--leading-display);
 }
 
 /* When the SearchDialog or a TOC click lands on a heading via #anchor,

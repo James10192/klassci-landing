@@ -90,7 +90,7 @@ export function Contact() {
         </p>
         <h2
           id="contact-heading"
-          className="font-serif font-light text-section-h2 text-accent mb-3"
+          className="leading-display font-sans font-semibold text-section-h2 text-accent mb-3"
         >
           {t("title")}
         </h2>
@@ -103,7 +103,7 @@ export function Contact() {
           className="rounded-lg border border-border bg-bg-card p-6 lg:p-8 h-fit"
           aria-label={locale === "fr" ? "Informations pratiques" : "Practical info"}
         >
-          <h3 className="font-mono uppercase tracking-[0.08em] text-[0.72rem] text-text-muted mb-6">
+          <h3 className="font-sans font-semibold uppercase tracking-[0.08em] text-[0.72rem] text-text-muted mb-6">
             {locale === "fr" ? "Infos pratiques" : "Practical info"}
           </h3>
 
@@ -159,7 +159,7 @@ export function Contact() {
               >
                 <Check className="h-6 w-6" strokeWidth={2.5} />
               </span>
-              <h3 className="font-serif font-light text-2xl text-text">
+              <h3 className="font-sans font-semibold text-2xl text-text">
                 {success.title}
               </h3>
               <p className="text-text-secondary">{success.text}</p>

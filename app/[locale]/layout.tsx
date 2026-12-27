@@ -1,7 +1,7 @@
 import "../globals.css";
 
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { plexSans, plexMono } from "../fonts";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -54,11 +54,6 @@ const FUMADOCS_LOCALES = [
   { name: "English", locale: "en" },
 ];
 
-// IBM Plex Latin WOFF2, same assets formerly downloaded from Google Fonts.
-// Bundled under SIL OFL: build deterministically even if the font CDN fails.
-const plexSerif = localFont({src:[{path:"../fonts/plex-serif-300.woff2",weight:"300"},{path:"../fonts/plex-serif-400.woff2",weight:"400"},{path:"../fonts/plex-serif-500.woff2",weight:"500"}],display:"swap",variable:"--font-plex-serif",fallback:["Georgia","serif"]});
-const plexSans = localFont({src:"../fonts/plex-sans.woff2",weight:"400 700",display:"swap",variable:"--font-plex-sans",fallback:["system-ui","sans-serif"]});
-const plexMono = localFont({src:[{path:"../fonts/plex-mono-400.woff2",weight:"400"},{path:"../fonts/plex-mono-500.woff2",weight:"500"}],display:"swap",variable:"--font-plex-mono",fallback:["ui-monospace","monospace"]});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -161,7 +156,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${plexSerif.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${plexSans.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <body>

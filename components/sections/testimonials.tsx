@@ -104,7 +104,7 @@ export function Testimonials() {
         </p>
         <h2
           id="testimonials-heading"
-          className="font-serif font-light text-section-h2 text-accent max-w-[40ch] mx-auto"
+          className="leading-display font-sans font-semibold text-section-h2 text-accent max-w-[40ch] mx-auto"
         >
           {t("title")}
         </h2>
@@ -127,7 +127,7 @@ export function Testimonials() {
                 .filter(Boolean)
                 .join(" ")}
             >
-              <blockquote className="font-serif font-light text-[1.05rem] leading-[1.7] text-text mb-6 flex-1">
+              <blockquote className="font-sans font-normal text-[1.05rem] leading-[1.7] text-text mb-6 flex-1">
                 <QuoteWithHighlight
                   quote={testimonial.quote}
                   highlight={testimonial.highlight}

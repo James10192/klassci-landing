@@ -92,7 +92,7 @@ export default async function PageArticle({ params }: Params) {
             <p className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-accent">
               {LIBELLE_THEME[donnees.theme]}
             </p>
-            <h1 className="mt-3 font-serif text-[2.4rem] font-light leading-[1.15] text-accent sm:text-[2.9rem]">
+            <h1 className="leading-display mt-3 font-sans text-[2.4rem] font-semibold text-accent sm:text-[2.9rem]">
               {donnees.title}
             </h1>
 
@@ -128,7 +128,7 @@ export default async function PageArticle({ params }: Params) {
             >
               <h2
                 id="sources"
-                className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-text-muted"
+                className="font-sans font-semibold text-[0.75rem] uppercase tracking-[0.08em] text-text-muted"
               >
                 Sources
               </h2>
@@ -166,7 +166,7 @@ export default async function PageArticle({ params }: Params) {
           <aside className="mx-auto mt-16 max-w-[46rem]" aria-labelledby="a-lire">
             <h2
               id="a-lire"
-              className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-text-muted"
+              className="font-sans font-semibold text-[0.75rem] uppercase tracking-[0.08em] text-text-muted"
             >
               À lire ensuite
             </h2>
@@ -180,7 +180,7 @@ export default async function PageArticle({ params }: Params) {
                     <span className="font-mono text-[0.7rem] uppercase tracking-[0.06em] text-accent">
                       {LIBELLE_THEME[item.donnees.theme]}
                     </span>
-                    <span className="mt-2 block font-serif text-[1.1rem] font-light leading-snug text-text">
+                    <span className="mt-2 block font-sans text-[1.1rem] font-semibold leading-snug text-text">
                       {item.donnees.title}
                     </span>
                   </Link>
@@ -191,7 +191,7 @@ export default async function PageArticle({ params }: Params) {
         )}
 
         <div className="mx-auto mt-16 max-w-[46rem] rounded-lg border border-border bg-bg-card p-7 text-center sm:p-9">
-          <p className="font-serif text-[1.35rem] font-light text-accent">
+          <p className="font-sans text-[1.35rem] font-semibold text-accent">
             KLASSCI applique ces règles au quotidien
           </p>
           <p className="mx-auto mt-3 max-w-[46ch] text-text-secondary">

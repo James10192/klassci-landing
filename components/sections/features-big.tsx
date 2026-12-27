@@ -47,7 +47,7 @@ export function FeaturesBig() {
         </p>
         <h2
           id="features-big-title"
-          className="mt-4 font-serif font-light text-section-h2 text-accent"
+          className="leading-display mt-4 font-sans font-semibold text-section-h2 text-accent"
         >
           {t("title")}
         </h2>
@@ -100,7 +100,7 @@ export function FeaturesBig() {
                   {String(items.length).padStart(2, "0")}
                 </p>
                 <h3
-                  className="mt-4 font-serif font-light text-2xl leading-[1.3] text-accent"
+                  className="mt-4 font-sans font-semibold text-2xl leading-[1.3] text-accent"
                   style={{ letterSpacing: "-0.02em" }}
                 >
                   {feature.title}

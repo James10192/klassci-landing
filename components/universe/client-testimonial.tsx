@@ -45,7 +45,7 @@ export function ClientTestimonial({locale}:{locale:"fr"|"en"}){
     <div className="min-w-0 space-y-4 self-end">
       <span className="inline-flex items-center gap-2 rounded-full border border-white/45 bg-[#081b3d]/65 px-3 py-1.5 text-xs font-semibold"><span className="size-2 rounded-full bg-[#f58220]"/>{fr?"Parole d’établissement":"School voices"}</span>
       <div className="w-fit rounded-xl bg-white p-2.5 shadow-lg"><Image src={schoolLogo} alt="" width={185} height={141} className="h-20 w-auto object-contain sm:h-24"/></div>
-      <h2 id="esbtp-testimonial-heading" data-gsap-title lang="fr" className="max-w-[19ch] font-sans text-[clamp(2rem,3.9vw,4.2rem)] font-semibold leading-[1.03] tracking-[-.035em] text-white" style={{color:"#fff"}}>{schoolName}</h2>
+      <h2 id="esbtp-testimonial-heading" data-gsap-title lang="fr" className="leading-display max-w-[19ch] font-sans text-[clamp(2rem,3.9vw,4.2rem)] font-semibold tracking-[-.035em] text-white" style={{color:"#fff"}}>{schoolName}</h2>
       <p className="text-sm font-semibold text-white">{schoolCampus} · Côte d’Ivoire</p>
       <p className="text-xs text-white" style={{color:"#fff"}}>{fr?"Photo du campus de Yamoussoukro":"Photo of the Yamoussoukro campus"}</p>
     </div>
@@ -54,7 +54,7 @@ export function ClientTestimonial({locale}:{locale:"fr"|"en"}){
         <div className="grid min-w-0 items-stretch gap-0 sm:grid-cols-[minmax(0,1fr)_minmax(9rem,.56fr)]">
           <div className="flex min-w-0 flex-col justify-center p-5 sm:p-7 lg:p-9">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0453cb]">{fr?"Témoignage client":"Client testimonial"}</p>
-            <span aria-hidden className="mt-4 block font-serif text-6xl leading-[.65] text-[#f58220]">“</span>
+            <span aria-hidden className="mt-4 block font-sans text-6xl leading-[.65] text-[#f58220]">“</span>
             <blockquote lang={fr?"fr":"en"} className="mt-2 text-[clamp(1.5rem,2.8vw,2.55rem)] font-semibold leading-[1.17] tracking-tight">
               {fr?"KLASSCI nous facilite la tâche, notamment dans l’édition de nos bulletins.":"KLASSCI makes our work easier, particularly when preparing our report cards."}
             </blockquote>
