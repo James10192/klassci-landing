@@ -12,6 +12,11 @@ try {
    try{
     const response=await page.goto(site+"/"+locale,{waitUntil:"domcontentloaded"});
     assert.equal(response.status(),200);
+    const schools=page.locator('section[aria-labelledby="etablissements-titre"]');
+    assert.equal(await schools.count(),1,"school banner retained");
+    assert.equal(await schools.locator("h2").count(),1,"school banner title retained");
+    assert.ok(await schools.locator("li:not([aria-hidden=true])").count(),"school cards retained");
+    assert.equal(await schools.locator(":scope > .container > p").count(),0,"school banner has no eyebrow or explanatory paragraph");
     const hero=page.getByTestId("home-demo");
     await hero.waitFor({state:"visible"});
     await page.waitForFunction(()=>document.querySelector('nav[aria-label="Principale"]')?.getAttribute("data-navigation-ready")==="true");

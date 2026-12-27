@@ -18,7 +18,7 @@ import type { EtablissementVitrine } from "@/lib/vitrine/etablissements";
  * elle donnait à lire « voici nos clients » là où il fallait lire « voici les
  * écoles dont on peut vérifier soi-même l'inscription en ligne ». Une école
  * absente de ce mur n'est pas une école absente de notre clientèle, et le
- * sous-titre le dit au visiteur.
+ * titre décrit les inscriptions en ligne, sans prétendre lister la clientèle.
  *
  * Les entrées des traductions qui restent portent un `code` : elles servent de
  * repli quand une instance ne répond pas, et s'effacent dès qu'elle répond. La
@@ -164,18 +164,12 @@ export async function LogosEtablissements({
   return (
     <section className="overflow-hidden py-14" aria-labelledby="etablissements-titre">
       <div className="container text-center">
-        <p className="mb-4 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-text-muted">
-          {t("eyebrow")}
-        </p>
         <h2
           data-gsap-title id="etablissements-titre"
           className="mx-auto max-w-[40ch] font-sans text-section-h2 font-semibold text-accent"
         >
           {t("title")}
         </h2>
-        <p className="mx-auto mt-4 max-w-[62ch] font-sans text-[0.9rem] leading-relaxed text-text-muted">
-          {t("note")}
-        </p>
       </div>
 
       <div
