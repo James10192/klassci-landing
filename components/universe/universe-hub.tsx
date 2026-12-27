@@ -85,6 +85,22 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
               <a href={`#probleme-${selected}`} data-testid="home-scene-link" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0340a0] underline underline-offset-4">{s.explore}<ArrowRight className="h-4 w-4" aria-hidden/></a>
             </div>
           </div>
+          <Reveal className="mt-7 border-t border-[#d7e4f6] pt-7 md:mt-10 md:pt-9">
+            <aside data-testid="home-administrative-cost-cta" aria-labelledby="administrative-cost-heading" className="grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_auto]">
+              <div className="max-w-3xl">
+                <h3 id="administrative-cost-heading" data-gsap-title className="font-sans text-[clamp(1.5rem,2.65vw,2.35rem)] font-semibold leading-tight tracking-tight text-[#101c35]">
+                  {locale==="fr"?"Et si vous mesuriez ce que les tâches répétitives coûtent à votre établissement en temps ?":"What if you measured how much time repetitive tasks cost your institution?"}
+                </h3>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#45536c]">
+                  {locale==="fr"?"Estimez la charge annuelle de vos équipes et le temps qu’elles pourraient récupérer.":"Estimate your team's annual workload and how much time they could regain."}
+                </p>
+              </div>
+              <NextLink href={`/${locale}/outils/charge-administrative`} data-testid="home-administrative-cost-link" onClick={()=>track("cta_click",{location:"hub_administrative_cost",locale})} className="group inline-flex min-h-14 w-fit max-w-full items-center justify-between gap-4 rounded-full bg-[#0453cb] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0340a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0453cb]">
+                <span>{locale==="fr"?"Estimer ma charge administrative":"Estimate my administrative workload"}</span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f58220] text-[#101c35] transition-transform group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden><ArrowRight className="h-5 w-5"/></span>
+              </NextLink>
+            </aside>
+          </Reveal>
         </div>
       </section>
       <PerspectiveTextBridge locale={locale}/>

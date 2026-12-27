@@ -73,6 +73,14 @@ try {
     }
     assert.equal(await page.getByTestId("hidden-cost").count(),0,"the rejected calculator is absent from homepage");
     assert.ok(await page.locator('a[href$="/outils/charge-administrative"]').count(),"the independent tool remains reachable");
+    const adminCost=page.getByTestId("home-administrative-cost-cta");
+    assert.equal(await adminCost.count(),1,"a concise cost CTA is visible after the problem folders");
+    assert.equal(await adminCost.locator("form").count(),0,"do not embed the calculator on the homepage");
+    const costLink=page.getByTestId("home-administrative-cost-link");
+    assert.equal(await costLink.getAttribute("href"),"/"+locale+"/outils/charge-administrative");
+    assert.ok(await costLink.isVisible());
+    assert.match(await adminCost.innerText(),locale==="fr"?/coûtent.*en temps/s:/time.*cost/s);
+
     assert.equal(await page.getByTestId("home-whatsapp").count(),0,"no WhatsApp link without an approved business line");
     if(name==="desktop"){
       const hiddenNav=await page.addStyleTag({content:'nav[aria-label="Principale"]{visibility:hidden!important}'});

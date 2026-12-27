@@ -17,6 +17,7 @@ export type CtaLocation =
   | "hub_nav_contact"
   | "hub_hero_demo"
   | "hub_benefits_demo"
+  | "hub_administrative_cost"
   | "grande_ecole_demo"
   | "hero_primary"
   | "hero_secondary"
