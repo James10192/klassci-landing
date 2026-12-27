@@ -198,7 +198,7 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
           onClick={() => setCompareOpen((value) => !value)}
           aria-expanded={compareOpen}
           aria-controls="college-plan-comparison"
-          className="mt-5 inline-flex min-h-11 items-center gap-2 rounded px-1 text-sm font-medium text-accent hover:text-accent-hover"
+          className="mt-5 inline-flex min-h-11 items-center gap-2 rounded px-1 text-sm font-medium text-accent hover:text-accent-hover dark:text-accent-hover dark:hover:text-text"
         >
           {compareOpen ? alternatives.compareClose : alternatives.compare}
           <ChevronDown className={`h-4 w-4 transition-transform ${compareOpen ? "rotate-180" : ""}`} aria-hidden />

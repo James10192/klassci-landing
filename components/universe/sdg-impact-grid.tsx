@@ -114,7 +114,7 @@ function HeroImpactCard({ item, variant }: { item: SdgItem; variant: SdgVariant 
       </div>
 
       <div className="absolute inset-x-0 bottom-0 bg-bg-card p-5 md:p-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent dark:text-accent-hover">
           ODD / SDG
         </p>
         <h3 className="mt-3 max-w-[12ch] font-serif text-4xl font-light leading-none text-text md:text-5xl">
@@ -184,7 +184,7 @@ function CompactImpactCard({ item, variant }: { item: SdgItem; variant: SdgVaria
           />
         </div>
         <div className="min-w-0">
-          <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-accent">
+          <p className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-accent dark:text-accent-hover">
             ODD {item.number}
           </p>
           <h3 className="mt-1 font-sans text-sm font-semibold leading-snug text-text">
