@@ -334,7 +334,7 @@ function PartnerPlan({
       <a
         href="#contact"
         onClick={onClick}
-        className="inline-flex items-center gap-2 font-mono uppercase tracking-[0.08em] text-[0.72rem] text-accent hover:text-accent-hover transition-colors"
+        className="inline-flex items-center gap-2 font-mono uppercase tracking-[0.08em] text-[0.72rem] text-accent hover:text-accent-hover dark:text-accent-hover dark:hover:text-text transition-colors"
       >
         → {partner.cta}
       </a>
@@ -393,7 +393,7 @@ function Alternatives({
         onClick={onToggle}
         aria-expanded={compareOpen}
         aria-controls="pricing-comparison"
-        className="inline-flex items-center gap-2 font-mono uppercase tracking-[0.08em] text-[0.72rem] text-accent hover:text-accent-hover transition-colors"
+        className="inline-flex items-center gap-2 font-mono uppercase tracking-[0.08em] text-[0.72rem] text-accent hover:text-accent-hover dark:text-accent-hover dark:hover:text-text transition-colors"
       >
         <span>
           {compareOpen

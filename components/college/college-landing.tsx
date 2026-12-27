@@ -159,7 +159,7 @@ export function CollegeLanding() {
                   {t("hero.primaryCta")}
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </button>
-                <NextLink href={`/${locale}/demonstration`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-accent bg-bg-card px-5 text-sm font-semibold text-accent hover:underline">
+                <NextLink href={`/${locale}/demonstration`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-accent bg-bg-card px-5 text-sm font-semibold text-accent dark:text-accent-hover hover:underline">
                   {locale === "en" ? "Book a free consultation" : "Réserver un diagnostic gratuit"}
                 </NextLink>
                 <a
