@@ -141,7 +141,7 @@ function SpotlightImpactCard({ item, variant }: { item: SdgItem; variant: SdgVar
           src={editorialAssets.sdgs[item.number] ?? "/img/editorial/odd-04.webp"}
           alt=""
           fill
-          sizes="(max-width: 768px) 50vw, 25vw"
+          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 20vw"
           quality={70}
           className="object-cover opacity-90 transition duration-700 group-hover:scale-[1.06]"
         />
