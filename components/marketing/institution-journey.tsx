@@ -126,7 +126,7 @@ export function InstitutionJourney({edition,locale}:{edition:Edition;locale:"fr"
    <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
     <div className="min-w-0">
      <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em]" style={{color:theme.ink}}><span className="size-2 rounded-full bg-[color:var(--journey-ink)]"/>{french?"Le parcours":"The journey"} · {french?theme.label:theme.enLabel}</p>
-     <h2 data-gsap-title className="max-w-[22ch] font-sans text-[clamp(2.25rem,4.2vw,4.4rem)] font-semibold leading-[1.08] tracking-[-.04em]" style={{color:theme.ink}}>{t.title}</h2>
+     <h2 data-gsap-title className="leading-display max-w-[22ch] font-sans text-[clamp(2.25rem,4.2vw,4.4rem)] font-semibold tracking-[-.04em]" style={{color:theme.ink}}>{t.title}</h2>
     </div>
     <p className="max-w-[32ch] text-sm leading-relaxed" style={{color:theme.ink}}>{t.note}</p>
    </header>
@@ -142,7 +142,7 @@ export function InstitutionJourney({edition,locale}:{edition:Edition;locale:"fr"
      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-24 -z-10 size-[clamp(19rem,46vw,42rem)] rounded-full border-[clamp(2rem,4.5vw,5rem)] border-white/[.055]"><div className="m-[12%] aspect-square rounded-full border border-white/[.13]"/></div>
      <div data-journey-reveal className="min-w-0">
       <p className="text-xs font-bold uppercase tracking-[.14em] text-[color:var(--journey-light)]">{french?"Étape":"Step"} 0{chosen+1} / 0{t.items.length} · {item[0]}</p>
-      <h3 className="mt-4 max-w-[19ch] font-sans text-[clamp(2rem,4vw,3.65rem)] font-semibold leading-[1.07] tracking-[-.04em]" style={{color:"#fff"}}>{item[1]}</h3>
+      <h3 className="leading-display mt-4 max-w-[19ch] font-sans text-[clamp(2rem,4vw,3.65rem)] font-semibold tracking-[-.04em]" style={{color:"#fff"}}>{item[1]}</h3>
       <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-white/[.85] sm:text-lg">{item[2]}</p>
      </div>
      <div data-journey-reveal className="min-w-0"><JourneyIllustration kind={theme.visuals[chosen]} locale={locale}/></div>

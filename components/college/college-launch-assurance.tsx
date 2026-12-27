@@ -36,7 +36,7 @@ export function CollegeLaunchAssurance({ onRequestQuote }: CollegeLaunchAssuranc
       <div className="container">
         <header className="max-w-3xl">
           <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-text-muted">{t("eyebrow")}</p>
-          <h2 id="college-assurance-title" className="mt-4 font-sans text-4xl font-semibold text-accent lg:text-5xl">
+          <h2 id="college-assurance-title" className="leading-display mt-4 font-sans text-4xl font-semibold text-accent lg:text-5xl">
             {t("title")}
           </h2>
           <p className="mt-4 max-w-2xl leading-relaxed text-text-secondary">{t("intro")}</p>
@@ -79,7 +79,7 @@ export function CollegeLaunchAssurance({ onRequestQuote }: CollegeLaunchAssuranc
 
         <div className="mt-8 grid gap-5 border-l-4 border-brand-orange bg-[#0a3d8f] p-6 text-white sm:grid-cols-[1fr_auto] sm:items-center lg:p-8">
           <div>
-            <h3 className="font-sans text-3xl font-semibold text-white">{t("ctaTitle")}</h3>
+            <h3 className="leading-display font-sans text-3xl font-semibold text-white">{t("ctaTitle")}</h3>
             <p className="mt-2 text-sm text-white/80">{t("ctaText")}</p>
           </div>
           <button

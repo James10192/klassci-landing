@@ -19,7 +19,7 @@ export default function Introuvable() {
           <p className="font-mono uppercase tracking-[0.08em] text-[0.72rem] text-text-muted">
             404
           </p>
-          <h1 className="font-sans font-semibold text-section-h2 text-accent mt-3 mb-4">
+          <h1 className="leading-display font-sans font-semibold text-section-h2 text-accent mt-3 mb-4">
             Cette page n&apos;existe pas
           </h1>
           <p className="text-text-secondary max-w-[46ch] mb-8">

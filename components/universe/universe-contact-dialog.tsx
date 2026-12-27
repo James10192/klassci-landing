@@ -139,7 +139,7 @@ export function UniverseContactDialog({ open, onClose }: UniverseContactDialogPr
             <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(4,83,203,0.10),rgba(245,130,32,0.10)_65%,transparent)]" />
             <div className="relative">
               <p className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-text-muted">Contact KLASSCI</p>
-              <h2 id="hub-contact-title" className="mt-4 font-sans text-4xl font-semibold leading-tight text-accent">
+              <h2 id="hub-contact-title" className="leading-display mt-4 font-sans text-4xl font-semibold text-accent">
                 {t("title")}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-text-secondary">{t("intro")}</p>
@@ -173,7 +173,7 @@ export function UniverseContactDialog({ open, onClose }: UniverseContactDialogPr
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent-light text-accent">
                   <Check className="h-6 w-6" aria-hidden />
                 </span>
-                <h3 className="font-sans text-3xl font-semibold text-text">{success.title}</h3>
+                <h3 className="leading-display font-sans text-3xl font-semibold text-text">{success.title}</h3>
                 <p className="max-w-xl leading-relaxed text-text-secondary">{success.text}</p>
               </div>
             ) : (

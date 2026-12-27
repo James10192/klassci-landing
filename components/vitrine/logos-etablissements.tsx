@@ -166,7 +166,7 @@ export async function LogosEtablissements({
       <div className="container text-center">
         <h2
           data-gsap-title id="etablissements-titre"
-          className="mx-auto max-w-[40ch] font-sans text-section-h2 font-semibold text-accent"
+          className="leading-display mx-auto max-w-[40ch] font-sans text-section-h2 font-semibold text-accent"
         >
           {t("title")}
         </h2>

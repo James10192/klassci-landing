@@ -79,7 +79,7 @@ try {
     const costLink=page.getByTestId("home-administrative-cost-link");
     assert.equal(await costLink.getAttribute("href"),"/"+locale+"/outils/charge-administrative");
     assert.ok(await costLink.isVisible());
-    assert.match(await adminCost.innerText(),locale==="fr"?/coûtent.*en temps/s:/time.*cost/s);
+    assert.match(await adminCost.innerText(),locale==="fr"?/Combien d’heures perdez-vous chaque année/:/How many hours do you lose each year/);
 
     assert.equal(await page.getByTestId("home-whatsapp").count(),0,"no WhatsApp link without an approved business line");
     if(name==="desktop"){

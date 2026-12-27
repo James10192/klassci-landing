@@ -38,7 +38,7 @@ export function Deployment() {
       <div className="container">
         <header className="mx-auto max-w-3xl text-center">
           <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-text-muted">{t("eyebrow")}</p>
-          <h2 id="deployment-title" className="mt-4 font-sans text-4xl font-semibold text-accent lg:text-5xl">
+          <h2 id="deployment-title" className="leading-display mt-4 font-sans text-4xl font-semibold text-accent lg:text-5xl">
             {t("title")}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-text-secondary">{t("intro")}</p>

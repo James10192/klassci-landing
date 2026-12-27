@@ -57,7 +57,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
           <div data-gsap-hero-stage className="editorial-main-stage relative isolate grid items-center gap-7 px-5 py-9 sm:px-8 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,.96fr)] lg:gap-10 lg:px-14 lg:py-14">
             <Reveal className="min-w-0">
               <p className="mb-5 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[.13em] text-white"><i className="h-2 w-2 rounded-full bg-[#f58220]" aria-hidden/>{s.kicker}</p>
-              <h1 className="max-w-[13ch] font-sans text-[clamp(2.75rem,5.5vw,5.75rem)] font-semibold leading-[.99] tracking-[-.055em] text-white [overflow-wrap:anywhere]" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{locale==="fr"?<>Une école.<br/><span className="text-white">Des réponses.</span></>:<>One school.<br/><span className="text-white">Clear answers.</span></>}</h1>
+              <h1 className="leading-display max-w-[13ch] font-sans text-[clamp(2.75rem,5.5vw,5.75rem)] font-semibold tracking-[-.055em] text-white [overflow-wrap:anywhere]" style={{color:"#fff",fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{locale==="fr"?<>Une école.<br/><span className="text-white">Des réponses.</span></>:<>One school.<br/><span className="text-white">Clear answers.</span></>}</h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#f2f6ff] md:text-lg">{s.lead}</p>
               <div className="mt-7 grid max-w-[28rem] gap-3">
                 <NextLink href={demo} data-testid="home-demo" onClick={()=>trackDemo("hub_hero_demo")} className="group flex min-h-14 items-center justify-between gap-4 rounded-full bg-white px-5 py-2 text-base font-semibold text-[#09264e] transition hover:bg-blue-50">{s.demo}<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f58220] text-[#101c35] transition group-hover:translate-x-1"><ArrowRight className="h-5 w-5" aria-hidden/></span></NextLink>
@@ -76,7 +76,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
       {bandeauEtablissements}
       <section className="bg-white py-14 text-[#101c35] md:py-20" data-testid="problem-questions">
         <div className={wide}>
-          <Reveal className="relative grid items-end gap-4 sm:grid-cols-[1fr_auto]"><div><p className="text-xs font-semibold uppercase tracking-widest text-[#0453cb]">{locale==="fr"?"Dans vos couloirs, chaque jour":"In your corridors, every day"}</p><h2 data-gsap-title className="mt-4 max-w-3xl font-sans text-[clamp(2.3rem,4.3vw,4rem)] font-semibold leading-tight tracking-tight" style={{color:"#101c35"}}>{locale==="fr"?"Ces questions vous sont familières ?":"Do these questions sound familiar?"}</h2></div>{editorialAssets.portrait&&<Image src={editorialAssets.portrait} alt="" width={300} height={416} className="h-40 w-auto justify-self-end object-contain object-bottom sm:h-60 lg:h-64"/>}</Reveal>
+          <Reveal className="relative grid items-end gap-4 sm:grid-cols-[1fr_auto]"><div><p className="text-xs font-semibold uppercase tracking-widest text-[#0453cb]">{locale==="fr"?"Dans vos couloirs, chaque jour":"In your corridors, every day"}</p><h2 data-gsap-title className="leading-display mt-4 max-w-3xl font-sans text-[clamp(2.3rem,4.3vw,4rem)] font-semibold tracking-tight" style={{color:"#101c35"}}>{locale==="fr"?"Ces questions vous sont familières ?":"Do these questions sound familiar?"}</h2></div>{editorialAssets.portrait&&<Image src={editorialAssets.portrait} alt="" width={300} height={416} className="h-40 w-auto justify-self-end object-contain object-bottom sm:h-60 lg:h-64"/>}</Reveal>
           <div className="mt-6 md:mt-7">
             <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-[.12em] text-[#101c35]" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif",fontWeight:600}}>{s.choose}</h2>
             <ProblemFolders locale={locale} selected={selected} onSelect={key=>{setSelected(key);track("home_situation_select",{situation:key,locale})}}/>
@@ -88,15 +88,15 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
           <Reveal className="mt-7 border-t border-[#d7e4f6] pt-7 md:mt-10 md:pt-9">
             <aside data-testid="home-administrative-cost-cta" aria-labelledby="administrative-cost-heading" className="grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_auto]">
               <div className="max-w-3xl">
-                <h3 id="administrative-cost-heading" data-gsap-title className="font-sans text-[clamp(1.5rem,2.65vw,2.35rem)] font-semibold leading-tight tracking-tight text-[#101c35]">
-                  {locale==="fr"?"Et si vous mesuriez ce que les tâches répétitives coûtent à votre établissement en temps ?":"What if you measured how much time repetitive tasks cost your institution?"}
+                <h3 id="administrative-cost-heading" data-gsap-title className="leading-display font-sans text-[clamp(1.5rem,2.65vw,2.35rem)] font-semibold tracking-tight text-[#101c35]">
+                  {locale==="fr"?"Combien d’heures perdez-vous chaque année à rechercher, ressaisir et vérifier les mêmes informations ?":"How many hours do you lose each year searching for, re-entering and checking the same information?"}
                 </h3>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#45536c]">
                   {locale==="fr"?"Estimez la charge annuelle de vos équipes et le temps qu’elles pourraient récupérer.":"Estimate your team's annual workload and how much time they could regain."}
                 </p>
               </div>
               <NextLink href={`/${locale}/outils/charge-administrative`} data-testid="home-administrative-cost-link" onClick={()=>track("cta_click",{location:"hub_administrative_cost",locale})} className="group inline-flex min-h-14 w-fit max-w-full items-center justify-between gap-4 rounded-full bg-[#0453cb] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0340a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0453cb]">
-                <span>{locale==="fr"?"Estimer ma charge administrative":"Estimate my administrative workload"}</span>
+                <span>{locale==="fr"?"Calculer mes heures perdues":"Calculate my lost hours"}</span>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f58220] text-[#101c35] transition-transform group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden><ArrowRight className="h-5 w-5"/></span>
               </NextLink>
             </aside>
@@ -114,12 +114,12 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
       <ClientTestimonial locale={locale}/>
 
       <LearnShowcase locale={locale}/>
-      <section className="border-y border-[#d7e4f6] bg-[#f0f5ff] py-12"><div className={wide+" grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center"}><div><p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0453cb]">Nanan · IA</p><h2 data-gsap-title className="mt-3 text-[clamp(1.8rem,3vw,3.2rem)] font-semibold leading-tight" style={{color:"#10233f"}}>{locale==="fr"?"Posez la question. Gardez la décision.":"Ask the question. Keep the decision."}</h2><p className="mt-3 max-w-xl leading-relaxed" style={{color:"#40536f"}}>{locale==="fr"?"Découvrez l’assistante de KLASSCI pour les équipes de l’enseignement supérieur. Elle vous aide à retrouver les informations et préparer vos opérations selon les droits de votre compte.":"Discover KLASSCI’s assistant for higher education teams. It helps retrieve information and prepare operations within your account permissions."}</p></div><NextLink href={`/${locale}/nanan`} className="inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#0453cb] px-5 text-sm font-semibold text-white">{locale==="fr"?"Découvrir Nanan":"Explore Nanan"}<ArrowRight className="size-4" aria-hidden/></NextLink></div></section>
+      <section className="border-y border-[#d7e4f6] bg-[#f0f5ff] py-12"><div className={wide+" grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center"}><div><p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0453cb]">Nanan · IA</p><h2 data-gsap-title className="leading-display mt-3 text-[clamp(1.8rem,3vw,3.2rem)] font-semibold " style={{color:"#10233f"}}>{locale==="fr"?"Posez la question. Gardez la décision.":"Ask the question. Keep the decision."}</h2><p className="mt-3 max-w-xl leading-relaxed" style={{color:"#40536f"}}>{locale==="fr"?"Découvrez l’assistante de KLASSCI pour les équipes de l’enseignement supérieur. Elle vous aide à retrouver les informations et préparer vos opérations selon les droits de votre compte.":"Discover KLASSCI’s assistant for higher education teams. It helps retrieve information and prepare operations within your account permissions."}</p></div><NextLink href={`/${locale}/nanan`} className="inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[#0453cb] px-5 text-sm font-semibold text-white">{locale==="fr"?"Découvrir Nanan":"Explore Nanan"}<ArrowRight className="size-4" aria-hidden/></NextLink></div></section>
 
       <section id="univers" className="scroll-mt-20 border-t border-border bg-bg-alt py-16 md:py-24" aria-labelledby="identity-heading">
         <div className={wide}>
           <p className="font-mono text-xs uppercase tracking-wider text-accent">{t("selector.eyebrow")}</p>
-          <h2 data-gsap-title id="identity-heading" className="mt-4 max-w-3xl font-sans text-[clamp(2.4rem,5vw,4.5rem)] font-semibold leading-tight">{s.identity}</h2>
+          <h2 data-gsap-title id="identity-heading" className="leading-display mt-4 max-w-3xl font-sans text-[clamp(2.4rem,5vw,4.5rem)] font-semibold ">{s.identity}</h2>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-text-secondary">{s.identityIntro}</p>
           <div className="mt-8">
             <HeroBento label={t("selector.eyebrow")} conceptLabel={s.vision} cards={DOORS.map(({key,href})=>({key,href:`/${locale}${href}`,label:t(`doors.${key}.name`),detail:t(`doors.${key}.desc`),conceptual:key==="lms"}))}/>
@@ -130,7 +130,7 @@ export function UniverseHub({bandeauEtablissements,whatsapp}:{bandeauEtablisseme
       <div className="border-t border-border bg-bg"><UniversityImpact scope="home"/></div>
 
       <section className={wide+" py-14 md:py-20"} aria-labelledby="optional-heading">
-        <h2 data-gsap-title id="optional-heading" className="font-sans text-3xl font-semibold md:text-4xl">{s.optional}</h2>
+        <h2 data-gsap-title id="optional-heading" className="leading-display font-sans text-3xl font-semibold md:text-4xl">{s.optional}</h2>
         <p className="mt-3 text-text-secondary">{s.optionalIntro}</p>
         <div className="mt-6 grid gap-3 md:grid-cols-3">
           {["/diagnostic","/outils/recettes","/outils/charge-administrative"].map((href,i)=><NextLink key={href} data-tool-scroll href={`/${locale}${href}`} className="flex min-h-16 items-center justify-between gap-3 rounded-xl border border-border bg-bg-card p-4 text-sm font-semibold text-accent dark:text-accent-hover hover:underline">{s.tools[i]}<span data-tool-arrow className="shrink-0" aria-hidden><ArrowRight className="h-4 w-4"/></span></NextLink>)}

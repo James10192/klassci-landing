@@ -35,7 +35,7 @@ export function ProblemDossier({story,locale,open,onClose,opener}:{story:StoryKe
      <button type="button" data-testid="problem-dossier-close" onClick={onClose} autoFocus aria-label={fr?"Fermer le dossier":"Close case"} className="grid size-11 shrink-0 place-items-center rounded-full border border-white/60 text-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><X className="size-5" aria-hidden/></button>
    </header>
    <div className="grid min-w-0 gap-6 p-4 sm:p-7 lg:grid-cols-[minmax(0,.92fr)_minmax(0,1.08fr)] lg:items-start">
-     <div className="min-w-0"><h2 id={titleId} data-dossier-reveal className="text-[clamp(1.75rem,3.4vw,2.95rem)] font-semibold leading-tight tracking-tight text-[#101c35]" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{scene.headline}</h2>
+     <div className="min-w-0"><h2 id={titleId} data-dossier-reveal className="leading-display text-[clamp(1.75rem,3.4vw,2.95rem)] font-semibold tracking-tight text-[#101c35]" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{scene.headline}</h2>
        <p data-dossier-reveal className="mt-4 text-sm leading-relaxed text-[#465a77]">{scene.pain}</p>
        <div data-dossier-reveal className="mt-5 border-l-4 border-[#f58220] pl-4"><span className="block text-xs font-semibold uppercase tracking-wide text-[#0340a0]">{s.after}</span><p className="mt-2 text-sm leading-relaxed text-[#101c35]">{scene.response}</p></div>
        <ul data-dossier-reveal className="mt-5 space-y-2">{scene.moves.map(item=><li key={item} className="flex items-start gap-2 text-sm font-semibold"><Check className="mt-0.5 size-4 shrink-0 text-[#0453cb]" aria-hidden/>{item}</li>)}</ul>

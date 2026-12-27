@@ -47,7 +47,7 @@ export function FeaturesBig() {
         </p>
         <h2
           id="features-big-title"
-          className="mt-4 font-sans font-semibold text-section-h2 text-accent"
+          className="leading-display mt-4 font-sans font-semibold text-section-h2 text-accent"
         >
           {t("title")}
         </h2>

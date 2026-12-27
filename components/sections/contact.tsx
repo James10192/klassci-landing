@@ -90,7 +90,7 @@ export function Contact() {
         </p>
         <h2
           id="contact-heading"
-          className="font-sans font-semibold text-section-h2 text-accent mb-3"
+          className="leading-display font-sans font-semibold text-section-h2 text-accent mb-3"
         >
           {t("title")}
         </h2>

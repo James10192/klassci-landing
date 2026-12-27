@@ -133,8 +133,8 @@ export function PerspectiveTextBridge({locale}:{locale:"fr"|"en"}){
   <div className="mx-auto w-full max-w-[74rem] text-center" style={{perspective:"680px",perspectiveOrigin:"50% 50%"}}>
    <div ref={text} data-testid="perspective-text-layer" className="mx-auto max-w-[62rem]" style={{transformStyle:"preserve-3d",backfaceVisibility:"hidden"}}>
    <p className="mb-5 inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[.15em] text-[#d6e4f6]"><span className="size-2 rounded-full bg-[#F58220]" aria-hidden="true"/>{t.kicker}</p>
-    <p className="font-sans text-[clamp(1.9rem,4.4vw,4rem)] font-semibold leading-[1.13] tracking-[-.04em] text-[#fff]" style={{color:"#fff"}}>{t.opening}</p>
-    <h2 className="mt-3 font-sans text-[clamp(2.1rem,4.8vw,4.4rem)] font-semibold leading-[1.09] tracking-[-.045em]" style={{color:"#FFC07C"}}>{t.closing}</h2>
+    <p className="font-sans text-[clamp(1.9rem,4.4vw,4rem)] font-semibold leading-display tracking-[-.04em] text-[#fff]" style={{color:"#fff"}}>{t.opening}</p>
+    <h2 className="leading-display mt-3 font-sans text-[clamp(2.1rem,4.8vw,4.4rem)] font-semibold tracking-[-.045em]" style={{color:"#FFC07C"}}>{t.closing}</h2>
    <p className="mx-auto mt-6 max-w-[42rem] text-sm leading-relaxed text-[#d6e4f6] sm:text-base" style={{color:"#d6e4f6"}}>{t.detail}</p>
    </div>
   </div>

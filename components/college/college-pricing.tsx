@@ -76,7 +76,7 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
         <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-text-muted">
           {t("eyebrow")}
         </p>
-        <h2 id="college-pricing-title" className="mt-4 font-sans text-4xl font-semibold leading-tight text-accent lg:text-5xl">
+        <h2 id="college-pricing-title" className="leading-display mt-4 font-sans text-4xl font-semibold text-accent lg:text-5xl">
           {t("title")}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-text-secondary">{t("subtitle")}</p>
@@ -99,7 +99,7 @@ export function CollegePricing({ onRequestQuote }: CollegePricingProps) {
 
         <div className="relative px-7 py-10 lg:px-14 lg:py-14">
           <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-white/70">{elite.eyebrow}</p>
-          <h3 className="mt-4 font-sans text-[2.25rem] font-semibold leading-none text-white lg:text-5xl">
+          <h3 className="leading-display mt-4 font-sans text-[2.25rem] font-semibold text-white lg:text-5xl">
             <span className="text-white/90">{elite.brand}</span>{" "}
             <span className="italic text-brand-orange">{elite.name}</span>
           </h3>

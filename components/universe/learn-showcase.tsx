@@ -59,7 +59,7 @@ function PreviewPage({mode,locale}:{mode:Mode;locale:Locale}){
   <div className="min-w-0">
    <div className="mb-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.14em] text-[#FFC665]"><span className="rounded-full border border-[#FFC665]/60 px-2 py-1">{t.chapter}</span><Video className="size-4 shrink-0" aria-hidden="true"/></div>
    <p className="text-xs font-medium text-[#F3EADB]">{fr?"Leçon":"Lesson"}</p>
-   <h3 className="mt-1 font-sans text-[clamp(1.5rem,2.8vw,2.45rem)] font-semibold leading-[1.04] tracking-tight" style={{color:"#FBF5E9"}}>{t.lesson}</h3>
+   <h3 className="leading-display mt-1 font-sans text-[clamp(1.5rem,2.8vw,2.45rem)] font-semibold tracking-tight" style={{color:"#FBF5E9"}}>{t.lesson}</h3>
    <p className="mt-5 font-mono text-sm text-[#FFC665]">f(x) = 2x + 1</p>
   </div>
   <LessonGraph/>
@@ -67,7 +67,7 @@ function PreviewPage({mode,locale}:{mode:Mode;locale:Locale}){
  </article>;
  if(mode==="resources") return <article className="relative isolate min-h-[17rem] rounded-tl-[2.4rem] rounded-tr-lg rounded-bl-lg rounded-br-[2.4rem] border border-[#D9CBB9] bg-[#FFFCF5] px-5 py-5 shadow-[0_18px_45px_#271b361a] sm:p-7">
   <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#594B62]">{fr?"Leçon · Bibliothèque":"Lesson · Library"}</p>
-  <h3 className="mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold leading-tight tracking-tight" style={{color:"#271B36"}}>{t.support}</h3>
+  <h3 className="leading-display mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold tracking-tight" style={{color:"#271B36"}}>{t.support}</h3>
   <ol className="mt-4 space-y-1.5">{t.docs.map((doc,i)=><li key={doc} className="flex min-w-0 items-center gap-3 border-b border-[#D9CBB9] py-2.5 last:border-b-0">
    <span className={"grid size-10 shrink-0 place-items-center rounded-[10px] "+(i===1?"bg-[#271B36] text-[#FFC665]":"bg-[#F6E5C4] text-[#271B36]")}><FileText className="size-5" aria-hidden="true"/></span>
    <div className="min-w-0"><p className="text-sm font-semibold leading-tight text-[#271B36]">{doc}</p><p className="mt-1 text-[11px] text-[#594B62]">{i===1?(fr?"Exercice":"Exercise"):(fr?"PDF · exemple":"PDF · example")}</p></div>
@@ -76,7 +76,7 @@ function PreviewPage({mode,locale}:{mode:Mode;locale:Locale}){
  </article>;
  return <article className="min-h-[17rem] rounded-tl-[2.4rem] rounded-tr-lg rounded-bl-lg rounded-br-[2.4rem] border border-[#D9CBB9] bg-[#FFFCF5] px-5 py-5 shadow-[0_18px_45px_#271b361a] sm:p-7">
   <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#594B62]">{fr?"Leçon · Suivi":"Lesson · Follow-up"}</p>
-  <h3 className="mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold leading-tight tracking-tight" style={{color:"#271B36"}}>{t.progress}</h3>
+  <h3 className="leading-display mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold tracking-tight" style={{color:"#271B36"}}>{t.progress}</h3>
   <ol className="relative mt-5 space-y-4 before:absolute before:bottom-5 before:left-[17px] before:top-5 before:w-px before:bg-[#D9CBB9] before:content-['']">
    {t.tasks.map((task,i)=><li className="relative flex min-w-0 items-center gap-3" key={task}>
     <span className={"grid size-9 shrink-0 place-items-center rounded-full border "+(i<2?"border-[#271B36] bg-[#271B36] text-[#FFC665]":"border-[#D9CBB9] bg-[#FBF5E9] text-[#594B62]")} aria-hidden="true">{i<2?<Check className="size-4"/>:<span className="font-mono text-xs">03</span>}</span>
@@ -99,7 +99,7 @@ export function LearnShowcase({locale}:{locale:Locale}){
    <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,.78fr)_minmax(0,1.22fr)] lg:items-center lg:gap-[7%]">
     <Reveal className="min-w-0">
      <p className="mb-5 flex w-fit items-center gap-3 border-b border-[#B89C6E] pb-2 font-mono text-xs font-bold uppercase tracking-wider text-[#594B62]"><span className="size-1.5 rounded-full bg-[#9B6920]"/>{fr?"Cours en ligne":"Online learning"}</p>
-     <h2 id="wewr-home-title" data-gsap-title className="font-sans text-[clamp(2.15rem,3.9vw,3.25rem)] font-semibold leading-[1.05] tracking-[-.045em]" style={{fontFamily:"var(--font-plex-sans),system-ui,sans-serif",color:"#271B36"}}>{fr?<><span className="block">La classe continue.</span><span className="block">Même à distance.</span></>:<><span className="block">The class continues.</span><span className="block">Even at a distance.</span></>}</h2>
+     <h2 id="wewr-home-title" data-gsap-title className="leading-display font-sans text-[clamp(2.15rem,3.9vw,3.25rem)] font-semibold tracking-[-.045em]" style={{fontFamily:"var(--font-plex-sans),system-ui,sans-serif",color:"#271B36"}}>{fr?<><span className="block">La classe continue.</span><span className="block">Même à distance.</span></>:<><span className="block">The class continues.</span><span className="block">Even at a distance.</span></>}</h2>
      <p className="mt-5 max-w-[42ch] text-base leading-relaxed text-[#594B62] sm:text-lg">{fr?"Un espace de cours en ligne pour que les établissements puissent organiser les séances, partager leurs supports et accompagner le parcours des étudiants.":"An online classroom for institutions to organise sessions, share learning materials and support each student's learning journey."}</p>
      <NextLink href={`/${locale}/lms`} className="mt-7 inline-flex min-h-12 items-center gap-5 rounded-full bg-[#271B36] py-2 pl-5 pr-2 text-sm font-semibold text-white transition-colors hover:bg-[#49395A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#271B36]">{fr?"Découvrir Wewr":"Explore Wewr"}<span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#FFC665] text-[#271B36]"><ArrowUpRight className="size-4" aria-hidden="true"/></span></NextLink>
     </Reveal>

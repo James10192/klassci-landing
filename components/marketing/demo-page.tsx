@@ -27,12 +27,12 @@ export function DemoPage({locale,whatsapp}:{locale:"fr"|"en";whatsapp?:string}){
      <span aria-hidden className="absolute -right-24 -top-28 -z-10 aspect-square w-[48%] rounded-full border border-[#8ab8fb]/40 bg-[#0453cb]/45"/>
      <div className="min-w-0">
       <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#ffc18a]">KLASSCI · {locale==="fr"?"Diagnostic gratuit":"Free consultation"}</span>
-      <h1 className="mt-4 text-[clamp(3rem,6vw,5.7rem)] font-semibold leading-[.99] tracking-[-.045em] text-white" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif",color:"#fff"}}>{t.title}</h1>
+      <h1 className="leading-display mt-4 text-[clamp(3rem,6vw,5.7rem)] font-semibold tracking-[-.045em] text-white" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif",color:"#fff"}}>{t.title}</h1>
       <p className="mt-5 max-w-lg text-base leading-relaxed text-[#e3ecff] sm:text-lg" style={{color:"#e3ecff"}}>{t.intro}</p>
       <NextLink href={`/${locale}/inscription`} className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-white underline underline-offset-4 hover:text-[#ffc18a]">{t.student}</NextLink>
      </div>
      <div id="prendre-rendez-vous" data-testid="demo-unavailable" data-gsap-stage className="mt-7 min-w-0 rounded-[1.5rem] bg-[#f5f8ff] p-5 text-[#101c35] shadow-xl sm:p-8 lg:mt-0">
-      <h2 className="font-sans text-2xl font-semibold text-[#101c35] sm:text-3xl" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{t.heading}</h2><p className="mt-3 text-sm leading-relaxed text-[#465a77]">{t.lead}</p>
+      <h2 className="leading-display font-sans text-2xl font-semibold text-[#101c35] sm:text-3xl" style={{fontFamily:"var(--font-plex-sans), system-ui, sans-serif"}}>{t.heading}</h2><p className="mt-3 text-sm leading-relaxed text-[#465a77]">{t.lead}</p>
       <div className="mt-5 flex flex-col gap-3">
        {whatsapp&&<a data-testid="demo-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-between gap-3 rounded-full bg-[#197344] px-4 py-3 text-sm font-semibold text-white hover:bg-[#115a34] sm:px-5"><span className="flex items-center gap-2"><MessageCircle className="size-5 shrink-0" aria-hidden/>{t.whatsapp}</span><ArrowUpRight className="size-4 shrink-0" aria-hidden/></a>}
        <a href={mail} className="flex min-h-12 items-center justify-between gap-2 rounded-full border border-[#b7cae4] bg-white px-4 py-3 text-sm font-semibold text-[#0340a0] hover:bg-[#e7efff]">{t.email}<ArrowUpRight className="size-4 shrink-0" aria-hidden/></a>

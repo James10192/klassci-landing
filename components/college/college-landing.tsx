@@ -144,7 +144,7 @@ export function CollegeLanding() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                 </span>
               </a>
-              <h1 className="max-w-[13ch] font-sans font-semibold text-[clamp(2.6rem,5.8vw,4.8rem)] leading-[1.03] tracking-[-.04em] text-[#0f3f8c] dark:text-white">
+              <h1 className="leading-display max-w-[13ch] font-sans font-semibold text-[clamp(2.6rem,5.8vw,4.8rem)] tracking-[-.04em] text-[#0f3f8c] dark:text-white">
                 {t("hero.title")}
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
@@ -285,7 +285,7 @@ export function CollegeLanding() {
           <div className="container">
             <header className="mb-10 max-w-3xl">
               <p className="text-sm text-text-muted">{t("impact.eyebrow")}</p>
-              <h2 id="college-impact-title" className="mt-4 font-sans text-4xl font-semibold text-accent">
+              <h2 id="college-impact-title" className="leading-display mt-4 font-sans text-4xl font-semibold text-accent">
                 {t("impact.title")}
               </h2>
               <p className="mt-4 leading-relaxed text-text-secondary">{t("impact.intro")}</p>
@@ -353,7 +353,7 @@ function SectionIntro({
   return (
     <header className="max-w-3xl">
       <p className="text-sm text-text-muted">{eyebrow}</p>
-      <h2 id={id} className="mt-4 font-sans text-4xl font-semibold text-accent">
+      <h2 id={id} className="leading-display mt-4 font-sans text-4xl font-semibold text-accent">
         {title}
       </h2>
       <p className="mt-4 leading-relaxed text-text-secondary">{intro}</p>

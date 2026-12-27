@@ -92,7 +92,7 @@ export default async function PageArticle({ params }: Params) {
             <p className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-accent">
               {LIBELLE_THEME[donnees.theme]}
             </p>
-            <h1 className="mt-3 font-sans text-[2.4rem] font-semibold leading-[1.15] text-accent sm:text-[2.9rem]">
+            <h1 className="leading-display mt-3 font-sans text-[2.4rem] font-semibold text-accent sm:text-[2.9rem]">
               {donnees.title}
             </h1>
 

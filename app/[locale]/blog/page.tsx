@@ -74,7 +74,7 @@ export default async function IndexBlog({
           <p className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-text-muted">
             Ressources
           </p>
-          <h1 className="mt-3 font-sans text-section-h2 font-semibold text-accent">
+          <h1 className="leading-display mt-3 font-sans text-section-h2 font-semibold text-accent">
             Ce que les textes disent vraiment
           </h1>
           <p className="mt-5 max-w-[46ch] leading-relaxed text-text-secondary">

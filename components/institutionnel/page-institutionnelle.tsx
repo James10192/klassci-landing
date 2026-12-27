@@ -134,7 +134,7 @@ export async function PageInstitutionnelle({
             <div className="grid min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-14">
               <div className="min-w-0">
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{color:about?"#0453cb":"#ffc18a"}}>{about?"ADC · Côte d’Ivoire":fr?"Confiance · KLASSCI":"Trust · KLASSCI"}</p>
-                <h1 className="mt-4 max-w-[17ch] font-sans text-[clamp(2.5rem,5.2vw,5.1rem)] font-semibold leading-[1.02] tracking-[-.045em]" style={{color:about?"#10233f":"#fff"}}>{donnees.title}</h1>
+                <h1 className="leading-display mt-4 max-w-[17ch] font-sans text-[clamp(2.5rem,5.2vw,5.1rem)] font-semibold tracking-[-.045em]" style={{color:about?"#10233f":"#fff"}}>{donnees.title}</h1>
                 <p className="mt-5 max-w-2xl text-base leading-relaxed sm:text-lg" style={{color:about?"#40536f":"#deebff"}}>{donnees.resume}</p>
                 <a href="#details-institutionnels" className={"mt-6 inline-flex min-h-12 items-center gap-3 rounded-full px-5 text-sm font-semibold "+(about?"bg-[#0453cb] text-white":"bg-white text-[#081b3d]")}>{fr?"Lire le détail":"Read the details"}<ArrowRight aria-hidden className="size-4"/></a>
               </div>
@@ -152,7 +152,7 @@ export async function PageInstitutionnelle({
           <article id="details-institutionnels" className="mx-auto mt-8 max-w-[46rem] scroll-mt-24">
             <header>
               {!editorial&&<>
-              <h1 className="font-sans text-[2.4rem] font-semibold leading-[1.15] text-accent sm:text-[2.9rem]">
+              <h1 className="leading-display font-sans text-[2.4rem] font-semibold text-accent sm:text-[2.9rem]">
                 {donnees.title}
               </h1>
               {donnees.resume&&<p className="mt-6 border-l-2 border-accent pl-5 text-[1.05rem] leading-relaxed text-text-secondary">{donnees.resume}</p>}</>}

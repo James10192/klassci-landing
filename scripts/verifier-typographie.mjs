@@ -29,7 +29,8 @@ for (const scenario of scenarios) {
         const first = el => getComputedStyle(el).fontFamily.split(",")[0].trim().replace(/['"]/g, "");
         const visible = el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden";
         const headings = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(visible).map(el => ({
-          text: el.textContent.trim().slice(0, 90), family: first(el), weight: Number(getComputedStyle(el).fontWeight)
+          text: el.textContent.trim().slice(0, 90), family: first(el), weight: Number(getComputedStyle(el).fontWeight),
+          tag:el.tagName, size:parseFloat(getComputedStyle(el).fontSize), leading:parseFloat(getComputedStyle(el).lineHeight)
         }));
         return { body: first(document.body), h1: first(document.querySelector("h1") || document.body), headings, overflow: document.documentElement.scrollWidth > innerWidth };
       });
@@ -39,6 +40,8 @@ for (const scenario of scenarios) {
       assert.ok(result.headings.length > 0, url + " headings");
       assert.deepEqual(result.headings.filter(h => h.family !== reference), [], url + " heading family");
       assert.deepEqual(result.headings.filter(h => h.weight < 400), [], url + " unsupported light weight");
+      const large=result.headings.filter(h=>h.tag==="H1"||h.size>=27);
+      assert.deepEqual(large.filter(h=>Math.abs(h.leading-h.size*1.25)>.15),[],url+" display titles must have 1.25 line-height");
       assert.equal(result.overflow, false, url + " horizontal overflow");
       if (["", "/college", "/diagnostic", "/nanan", "/lms"].includes(route)) {
         // Ensure the visible imagery has decoded before collecting visual evidence.

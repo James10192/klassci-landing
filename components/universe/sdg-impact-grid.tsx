@@ -117,7 +117,7 @@ function HeroImpactCard({ item, variant }: { item: SdgItem; variant: SdgVariant 
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent dark:text-accent-hover">
           ODD / SDG
         </p>
-        <h3 className="mt-3 max-w-[12ch] font-sans text-4xl font-semibold leading-none text-text md:text-5xl">
+        <h3 className="leading-display mt-3 max-w-[12ch] font-sans text-4xl font-semibold text-text md:text-5xl">
           {item.name}
         </h3>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-text-secondary">

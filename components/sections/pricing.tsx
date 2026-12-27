@@ -115,7 +115,7 @@ export function Pricing() {
         </p>
         <h2
           id="pricing-heading"
-          className="font-sans font-semibold text-[2rem] lg:text-[2.5rem] leading-[1.1] text-accent mb-3"
+          className="leading-display font-sans font-semibold text-[2rem] lg:text-[2.5rem] text-accent mb-3"
         >
           {t("title")}
         </h2>
@@ -220,7 +220,7 @@ function EliteHero({ elite, onPrimary, onTrial }: EliteHeroProps) {
           {elite.eyebrow}
         </p>
 
-        <h3 className="font-sans font-semibold text-[2.25rem] lg:text-[3rem] leading-[1.05] mb-5">
+        <h3 className="leading-display font-sans font-semibold text-[2.25rem] lg:text-[3rem] mb-5">
           <span className="text-white/85">{elite.brand}</span>{" "}
           <span className="text-brand-orange italic">{elite.name}</span>
         </h3>

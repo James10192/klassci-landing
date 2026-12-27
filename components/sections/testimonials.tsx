@@ -104,7 +104,7 @@ export function Testimonials() {
         </p>
         <h2
           id="testimonials-heading"
-          className="font-sans font-semibold text-section-h2 text-accent max-w-[40ch] mx-auto"
+          className="leading-display font-sans font-semibold text-section-h2 text-accent max-w-[40ch] mx-auto"
         >
           {t("title")}
         </h2>
