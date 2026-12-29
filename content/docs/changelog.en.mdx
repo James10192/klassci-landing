@@ -53,6 +53,14 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ### Improved
 
+- **Department setup.** For each academic year, find classes that still need a department and review changes before confirming them. You can prepare assignments before grouping examination boards by department.
+
+  <BeforeAfter avant="/img/changelog/2026-12/preparer-departements-telephone-avant.webp" apres="/img/changelog/2026-12/preparer-departements-telephone-apres.webp" format="telephone" alt="Department setup" caption="The page now shows the setup steps and how many classes still need a department. Sample data." />
+
+- **LMD examination boards.** Check for incomplete records before the session. If another member makes changes while you work, compare versions and choose which entries to keep. You can also switch classes without closing the projection window.
+
+  <BeforeAfter avant="/img/changelog/2026-12/preparer-jury-telephone-avant.webp" apres="/img/changelog/2026-12/preparer-jury-telephone-apres.webp" format="telephone" alt="LMD examination boards" caption="The board can now see how many records are incomplete as soon as it opens the session. Sample data." />
+
 - **Start-of-year and annual reports.** At the start of the year, filter classes to compare enrolments, teachers and timetables. The annual report reconciles headcounts and groups results with entries that need checking. Both PDFs use the institution’s letterhead.
 
   <AvantApres avant="/img/changelog/2026-12/dec19-annuel-avant.webp" apres="/img/changelog/2026-12/dec19-annuel-apres.webp" alt="Annual report" legende="The report brings enrolment and assessment counts together for the selected year. Fictional CI test data." libelleAvant="Before" libelleApres="After" />
@@ -177,6 +185,8 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ### Fixed
 
+- **Decimal entries.** When entering points, thresholds or limits, you can type 0.50 or 0,50. Both give the same value. The form rejects numbers that mix the two separators.
+
 - **Diploma requests and issuance.** Correcting a student ID preserves the student’s requests and staff replies. Duplicates are flagged. Two staff members can issue first certificates for different records at the same time.
 
 - **Availability and late arrivals.** Teacher availability reflects the selected time slot regardless of school opening hours. Attendance reports group both legacy late-arrival codes together and new late arrivals can be recorded without changing past entries.
@@ -190,6 +200,8 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.
 - **BTS results: cohort ranking** — rank uses the actual ranked cohort size, including subsequent pages and the all-classes view.
 
 ### Security
+
+- **Role management.** Editing a role preserves permissions you cannot manage. Accounts outside your list keep their role assignments.
 
 - **More resilient sign-in** — the form protection token refreshes on the visible tab or upon submission, without unnecessary background requests. The network wait for a refresh is bounded.
 
