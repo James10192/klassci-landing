@@ -53,6 +53,14 @@ Le format suit librement [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/
 
 ### Améliorations
 
+- **Préparation des départements.** Pour chaque année, repérez les classes à rattacher et vérifiez les changements avant de les confirmer. Vous pouvez préparer les rattachements avant d’activer le regroupement des jurys.
+
+  <AvantApres avant="/img/changelog/2026-12/preparer-departements-telephone-avant.webp" apres="/img/changelog/2026-12/preparer-departements-telephone-apres.webp" format="telephone" alt="Préparation des départements" legende="La page indique les étapes à suivre et le nombre de classes restantes. Données fictives." />
+
+- **Délibérations LMD.** Repérez les dossiers incomplets avant la séance. Si un autre membre intervient pendant votre saisie, comparez les versions et choisissez les éléments à reprendre. Vous pouvez aussi changer de classe en gardant la fenêtre de projection ouverte.
+
+  <AvantApres avant="/img/changelog/2026-12/preparer-jury-telephone-avant.webp" apres="/img/changelog/2026-12/preparer-jury-telephone-apres.webp" format="telephone" alt="Délibérations LMD" legende="Les contrôles du jury signalent les dossiers incomplets dès l’ouverture de la séance. Données fictives." />
+
 - **Bilan de rentrée et rapport annuel.** À la rentrée, filtrez les classes pour comparer inscriptions, enseignants et emplois du temps. Le rapport annuel rapproche les effectifs et regroupe les résultats et les saisies à vérifier. Les deux PDF reprennent l’en-tête de l’établissement.
 
   <AvantApres avant="/img/changelog/2026-12/dec19-annuel-avant.webp" apres="/img/changelog/2026-12/dec19-annuel-apres.webp" alt="Rapport annuel" legende="Le bilan annuel regroupe les effectifs et les évaluations de l’année choisie. Données fictives de recette CI." />
@@ -177,6 +185,8 @@ Le format suit librement [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/
 
 ### Corrections
 
+- **Décimales du jury.** Pour saisir des points, un seuil ou un plafond, vous pouvez écrire 0,50 ou 0.50. Les deux saisies donnent la même valeur. Le formulaire refuse les nombres qui mélangent les deux séparateurs.
+
 - **Demandes et émission de diplômes.** Une correction du matricule conserve les demandes de l’étudiant et les réponses de la scolarité. Les doublons sont signalés. Deux agents peuvent émettre les premières attestations de dossiers distincts en même temps.
 
 - **Disponibilités et retards.** La disponibilité d’un enseignant correspond au créneau choisi, quelle que soit l’heure d’ouverture de l’école. Les présences regroupent les deux anciens codes de retard et acceptent les nouveaux retards sans modifier l’historique.
@@ -190,6 +200,8 @@ Le format suit librement [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/
 - **Résultats BTS : rang de la cohorte** — le rang se rapporte à l'effectif réel de la cohorte classée, y compris sur les pages suivantes et dans la vue toutes classes.
 
 ### Sécurité
+
+- **Gestion des rôles.** Quand vous modifiez un rôle, les permissions que vous ne pouvez pas gérer sont conservées. Les comptes qui ne figurent pas dans votre liste restent affectés au rôle.
 
 - **Connexion plus robuste** — le renouvellement du jeton de protection des formulaires se fait sur l'onglet visible ou à la soumission, sans solliciter inutilement le serveur en arrière-plan. L'attente réseau du renouvellement est bornée.
 
