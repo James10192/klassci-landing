@@ -1,12 +1,12 @@
 export const lmsDiscovery = {
   "fr": {
-    "badge": "Wewr · KLASSCI Learn",
+    "badge": "EDUKWE",
     "title": "Apprendre. Transmettre. Grandir.",
-    "subtitle": "Wewr, l’espace d’apprentissage de KLASSCI, accompagne les établissements dans leurs cours en ligne et s’adresse aussi aux centres de formation, formateurs indépendants et apprenants. Organisez vos séances, partagez vos ressources et faites avancer vos parcours.",
+    "subtitle": "EDUKWE accompagne les établissements dans leurs cours en ligne et s’adresse aussi aux centres de formation, formateurs indépendants et apprenants. Organisez vos séances, partagez vos ressources et faites avancer vos parcours.",
     "preview": "Explorer la simulation",
     "contact": "Parler de mon projet",
     "profiles": "À chacun son parcours",
-    "profileIntro": "Choisissez votre profil pour découvrir comment Wewr accompagne votre parcours. Les modalités propres à votre établissement ou activité peuvent être précisées lors d’un échange.",
+    "profileIntro": "Choisissez votre profil pour découvrir comment EDUKWE accompagne votre parcours. Les modalités propres à votre établissement ou activité peuvent être précisées lors d’un échange.",
     "roles": {
       "etablissement": {
         "label": "Établissement",
@@ -90,19 +90,19 @@ export const lmsDiscovery = {
       "progress": "Progression de la simulation"
     },
     "roadmap": "Découvrez l’espace d’apprentissage",
-    "roadmapText": "Explorez Wewr et échangez avec notre équipe sur vos besoins de formation. La simulation ci-dessus est un exemple interactif : elle ne crée ni compte, ni inscription, ni paiement réel. Les modalités d’accès et d’accompagnement sont précisées selon votre profil.",
+    "roadmapText": "Explorez EDUKWE et échangez avec notre équipe sur vos besoins de formation. La simulation ci-dessus est un exemple interactif : elle ne crée ni compte, ni inscription, ni paiement réel. Les modalités d’accès et d’accompagnement sont précisées selon votre profil.",
     "docs": "Consulter la documentation",
-    "subject": "Wewr — contact",
-    "emailBody": "Bonjour, je souhaite échanger au sujet de Wewr (KLASSCI Learn). Mon profil : "
+    "subject": "EDUKWE — contact",
+    "emailBody": "Bonjour, je souhaite échanger au sujet de EDUKWE. Mon profil : "
   },
   "en": {
-    "badge": "Wewr · KLASSCI Learn",
+    "badge": "EDUKWE",
     "title": "Learn. Share. Grow.",
-    "subtitle": "Wewr, KLASSCI’s learning space, helps schools deliver courses online and also welcomes training centres, independent trainers and learners. Organise sessions, share resources and move learning pathways forward.",
+    "subtitle": "EDUKWE helps schools deliver courses online and also welcomes training centres, independent trainers and learners. Organise sessions, share resources and move learning pathways forward.",
     "preview": "Explore the simulation",
     "contact": "Discuss my project",
     "profiles": "A pathway for every profile",
-    "profileIntro": "Choose a profile to see how Wewr supports your learning pathway. Discuss arrangements specific to your institution or activity with our team.",
+    "profileIntro": "Choose a profile to see how EDUKWE supports your learning pathway. Discuss arrangements specific to your institution or activity with our team.",
     "roles": {
       "etablissement": {
         "label": "Institution",
@@ -186,10 +186,10 @@ export const lmsDiscovery = {
       "progress": "Simulation progress"
     },
     "roadmap": "Discover the learning space",
-    "roadmapText": "Explore Wewr and discuss your learning needs with our team. The simulation above is an interactive example: it creates no account, enrolment or actual payment. Access and support arrangements depend on your profile.",
+    "roadmapText": "Explore EDUKWE and discuss your learning needs with our team. The simulation above is an interactive example: it creates no account, enrolment or actual payment. Access and support arrangements depend on your profile.",
     "docs": "Read the documentation",
-    "subject": "Wewr — contact",
-    "emailBody": "Hello, I would like to discuss Wewr (KLASSCI Learn). My profile: "
+    "subject": "EDUKWE — contact",
+    "emailBody": "Hello, I would like to discuss EDUKWE. My profile: "
   }
 } as const;
 export type LmsRole = keyof typeof lmsDiscovery.fr.roles;

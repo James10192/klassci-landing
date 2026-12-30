@@ -203,7 +203,7 @@ try {
       assert.equal(await card.getAttribute("href"),"/"+locale+"/"+key);
       assert.ok(await card.isVisible());
     }
-    assert.match(await page.getByTestId("hero-bento-lms").innerText(),/KLASSCI Learn/);
+    assert.match(await page.getByTestId("hero-bento-lms").innerText(),/EDUKWE/);
     assert.match(await page.getByTestId("hero-bento-universite").innerText(),/LMD/);
     assert.match(await page.getByTestId("hero-bento-grande-ecole").innerText(),/BTS/);
     assert.doesNotMatch(await page.getByTestId("hero-bento-grande-ecole").innerText(),/LMD/);

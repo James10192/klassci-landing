@@ -25,7 +25,7 @@
       },
       "lms": {
         "tag": "Apprentissage en ligne",
-        "name": "Wewr · KLASSCI Learn",
+        "name": "EDUKWE",
         "desc": "Cours en ligne et ressources pédagogiques pour les établissements.",
         "cta": "Explorer"
       },
@@ -45,9 +45,9 @@
       "compatibleUniversity": "Enseignement supérieur",
       "compatibleCollege": "Enseignement secondaire",
       "virtualTag": "Cours en ligne",
-      "virtualTitle": "Wewr · KLASSCI Learn",
+      "virtualTitle": "EDUKWE",
       "virtualText": "Prolongez la salle de classe : cours et ressources en ligne.",
-      "virtualPrimary": "Découvrir Wewr"
+      "virtualPrimary": "Découvrir EDUKWE"
     },
     "demo": {
       "pilotage": "Pilotage LMD, notes et bulletins",

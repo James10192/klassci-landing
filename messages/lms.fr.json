@@ -1,13 +1,13 @@
 {
   "lms": {
     "meta": {
-      "title": "Wewr · KLASSCI Learn — apprentissage numérique",
-      "description": "Wewr : cours en ligne, ressources pédagogiques et parcours de formation pour établissements, formateurs et apprenants. Explorez un exemple interactif."
+      "title": "EDUKWE — apprentissage numérique",
+      "description": "EDUKWE : cours en ligne, ressources pédagogiques et parcours de formation pour établissements, formateurs et apprenants. Explorez un exemple interactif."
     },
-    "badge": "Wewr · KLASSCI Learn",
+    "badge": "EDUKWE",
     "title": "Apprendre. Transmettre. Grandir.",
     "subtitle": "Des cours en ligne, des ressources et le suivi des parcours d’apprentissage.",
-    "cta": "Découvrir Wewr",
+    "cta": "Découvrir EDUKWE",
     "docs": "Docs",
     "items": [
       {
