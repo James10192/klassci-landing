@@ -14,9 +14,14 @@ try{
     const response=await page.goto(site+"/"+locale+"/lms",{waitUntil:"domcontentloaded"});
     assert.equal(response.status(),200);
     assert.equal(await page.locator("h1").count(),1);
-    assert.equal(await page.getByTestId("wewr-logo").count(),1);
-    assert.ok(await page.locator("[data-wewr-mark]").count()>0);
-    assert.doesNotMatch(await page.getByTestId("wewr-page").innerText(),/en développement|in development|en préparation|product in development/i);
+    assert.equal(await page.getByTestId("edukwe-logo").count(),1);
+    assert.equal(await page.getByTestId("edukwe-logo").getAttribute("viewBox"),"0 0 676 168");
+    assert.equal(await page.getByTestId("edukwe-logo").getAttribute("aria-label"),"EDUKWE");
+    assert.doesNotMatch(await page.locator("body").innerText(),/wewr/i);
+    assert.match(await page.title(),/EDUKWE/);
+    assert.doesNotMatch(await page.title(),/wewr/i);
+    assert.ok(await page.locator("[data-edukwe-mark]").count()>0);
+    assert.doesNotMatch(await page.getByTestId("edukwe-page").innerText(),/en développement|in development|en préparation|product in development/i);
     await page.evaluate(()=>document.fonts.ready);
     for(const role of ["etablissement","centre","formateur","apprenant"]){
      const button=page.getByTestId("lms-role-"+role);
@@ -51,24 +56,38 @@ try{
  for(const [locale,width] of [["fr",1440],["en",390]]) {
    const page=await browser.newPage({viewport:{width,height:900},colorScheme:"light",reducedMotion:"reduce"});
    try {
-    await page.goto(site+"/"+locale+"/lms",{waitUntil:"domcontentloaded"});const main=page.getByTestId("wewr-page"),logo=page.getByTestId("wewr-logo");
+    await page.goto(site+"/"+locale+"/lms",{waitUntil:"domcontentloaded"});const main=page.getByTestId("edukwe-page"),logo=page.getByTestId("edukwe-logo");
     await logo.waitFor({state:"visible"});
-    assert.equal(await main.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(251, 245, 233)");
+    assert.equal(await main.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(248, 250, 255)");
+    assert.equal(await logo.locator(".horizon-arch").evaluate(el=>getComputedStyle(el).fill),"rgb(32, 57, 201)");
     await page.emulateMedia({colorScheme:"dark"});
     await page.waitForFunction(()=>document.documentElement.classList.contains("dark"));
-    assert.equal(await main.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(39, 27, 54)");
+    assert.equal(await main.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(23, 26, 48)");
+    assert.equal(await logo.locator(".horizon-arch").evaluate(el=>getComputedStyle(el).fill),"rgb(218, 228, 255)");
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    await page.screenshot({path:"audit-lms/"+locale+"-"+width+"-wewr-dark.png"});
+    await page.screenshot({path:"audit-lms/"+locale+"-"+width+"-edukwe-dark.png"});
     await page.emulateMedia({colorScheme:"light"});
     await page.waitForFunction(()=>!document.documentElement.classList.contains("dark"));
-    await page.screenshot({path:"audit-lms/"+locale+"-"+width+"-wewr-light.png"});
+    await page.screenshot({path:"audit-lms/"+locale+"-"+width+"-edukwe-light.png"});
     await page.goto(site+"/"+locale,{waitUntil:"domcontentloaded"});const home=page.getByTestId("home-learn");
     await home.scrollIntoViewIfNeeded();await page.evaluate(()=>document.fonts.ready);
-    assert.equal(await home.getByTestId("wewr-logo").count(),1);
+    assert.equal(await home.getByTestId("edukwe-logo").count(),1);
     assert.doesNotMatch(await home.innerText(),/en développement|in development|en préparation/i);
-    assert.ok((await page.getByTestId("hero-bento-lms").innerText()).includes("Wewr"));
-    await page.screenshot({path:"audit-lms/"+locale+"-"+width+"-wewr-home.png"});
-    console.log("PASS Wewr identity",locale,width);
+    assert.ok((await page.getByTestId("hero-bento-lms").innerText()).includes("EDUKWE"));
+    assert.doesNotMatch(await page.locator("body").innerText(),/wewr/i);
+    assert.equal(await home.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(248, 250, 255)");
+    await page.emulateMedia({colorScheme:"dark"});
+    await page.waitForFunction(()=>document.documentElement.classList.contains("dark"));
+    assert.equal(await home.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(23, 26, 48)");
+    assert.equal(await home.getByTestId("edukwe-logo").locator(".horizon-arch").evaluate(el=>getComputedStyle(el).fill),"rgb(218, 228, 255)");
+    await page.screenshot({path:"audit-lms/"+locale+"-"+width+"-edukwe-home-dark.png"});
+    await page.emulateMedia({colorScheme:"light"});
+    await page.waitForFunction(()=>!document.documentElement.classList.contains("dark"));
+    const og=await page.request.get(site+"/"+locale+"/lms/opengraph-image");
+    assert.equal(og.status(),200);
+    assert.match(og.headers()["content-type"],/image\/png/);
+    await page.screenshot({path:"audit-lms/"+locale+"-"+width+"-edukwe-home.png"});
+    console.log("PASS EDUKWE identity",locale,width);
    }finally{await page.close()}
  }
 }finally{await browser.close()}

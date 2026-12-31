@@ -55,7 +55,7 @@ const RUBRIQUES: Record<Locale, Record<Rubrique, string>> = {
     accueil: "Gestion scolaire",
     universite: "KLASSCI Université",
     college: "KLASSCI College",
-    lms: "Wewr · KLASSCI Learn",
+    lms: "EDUKWE",
     documentation: "Documentation",
     ressources: "Ressources",
     institutionnel: "KLASSCI",
@@ -66,7 +66,7 @@ const RUBRIQUES: Record<Locale, Record<Rubrique, string>> = {
     accueil: "School management",
     universite: "KLASSCI University",
     college: "KLASSCI College",
-    lms: "Wewr · KLASSCI Learn",
+    lms: "EDUKWE",
     documentation: "Documentation",
     ressources: "Resources",
     institutionnel: "KLASSCI",
@@ -440,13 +440,22 @@ export async function carteKlassci({
     visuel && visuel.type !== "document" ? lireVisuel(visuel.fichier) : Promise.resolve(null),
     visuel?.type === "ecran" && visuel.mobile ? lireVisuel(visuel.mobile) : Promise.resolve(null),
   ]);
+  // Keep the learning product's identity distinct from the other KLASSCI cards.
+  const edukwe = rubrique === "lms";
+  const productLogo = edukwe
+    ? `data:image/png;base64,${(await readFile(join(process.cwd(), "assets", "og", "edukwe-logo.png"))).toString("base64")}`
+    : logo;
+  const brandBlue = edukwe ? "#2039C9" : BLEU;
+  const brandAccent = edukwe ? "#FFC18B" : ORANGE;
+  const brandInk = edukwe ? "#171A30" : BLEU_NUIT;
+  const brandBackground = edukwe ? "#F8FAFF" : FOND;
   const etroit = Boolean(visuel);
   const titreCourt = couper(titre, etroit ? 80 : 110);
   const descriptionCourte = couper(description, etroit ? 130 : 170);
 
   return new ImageResponse(
     (
-      <div style={{ display: "flex", position: "relative", width: "100%", height: "100%", background: FOND, overflow: "hidden" }}>
+      <div style={{ display: "flex", position: "relative", width: "100%", height: "100%", background: brandBackground, overflow: "hidden" }}>
         {etroit ? (
           <div
             style={{
@@ -461,7 +470,7 @@ export async function carteKlassci({
             }}
           />
         ) : null}
-        <BarreMarque />
+        {edukwe ? <div style={{display:"flex", flexDirection:"column", width:14, height:630}}><div style={{display:"flex", flex:1,background:brandBlue}}/><div style={{display:"flex",height:110,background:brandAccent}}/></div> : <BarreMarque />}
         {visuel?.type === "ecran" && image ? <CadreEcran ecran={image} mobile={mobile} /> : null}
         {visuel?.type === "photo" && image ? <CadrePhoto photo={image} /> : null}
         {visuel?.type === "document" ? <CadreDocument logo={logo} mention={visuel.mention} /> : null}
@@ -475,8 +484,8 @@ export async function carteKlassci({
         >
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo} alt="" width={236} height={90} />
-            <Pastille texte={RUBRIQUES[locale][rubrique]} />
+            <img src={productLogo} alt="" width={edukwe ? 270 : 236} height={edukwe ? 67 : 90} />
+            <Pastille texte={RUBRIQUES[locale][rubrique]} couleur={brandBlue} />
           </div>
 
           <div
@@ -493,10 +502,11 @@ export async function carteKlassci({
               style={{
                 display: "flex",
                 width: "100%",
-                fontFamily: "Plex Serif",
+                fontFamily: edukwe ? "Plex Sans" : "Plex Serif",
+                fontWeight: 600,
                 fontSize: etroit ? tailleTitreEtroit(titreCourt) : tailleTitre(titreCourt),
                 lineHeight: 1.1,
-                color: BLEU_NUIT,
+                color: brandInk,
                 letterSpacing: -1,
               }}
             >
@@ -522,8 +532,8 @@ export async function carteKlassci({
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <div style={{ display: "flex", width: 44, height: 6, borderRadius: 3, background: BLEU }} />
-              <div style={{ display: "flex", width: 18, height: 6, borderRadius: 3, background: ORANGE }} />
+              <div style={{ display: "flex", width: 44, height: 6, borderRadius: 3, background: brandBlue }} />
+              <div style={{ display: "flex", width: 18, height: 6, borderRadius: 3, background: brandAccent }} />
               {etroit ? (
                 <div style={{ display: "flex", marginLeft: 14, fontFamily: "Plex Mono", fontSize: 24, color: ENCRE }}>
                   klassci.com

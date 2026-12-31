@@ -631,36 +631,45 @@ html.dark .gradient-text {
   :is([data-approach-line],[data-approach-inner],[data-close-tile],[data-journey-panel]) { transform:none!important; opacity:1!important; }
 }
 
-/* Wewr: the learning product's approved prune, honey and ivory identity.
-   Scope the tokens so the common KLASSCI navigation and other editions keep
-   their own theme, while the learning page remains legible in both themes. */
-.wewr-page {
-  --bg: #FBF5E9;
-  --bg-alt: #F3EADB;
-  --bg-card: #FFFCF5;
-  --text: #271B36;
-  --text-secondary: #594B62;
-  --text-muted: #66586D;
-  --border: #D8CCBE;
-  --border-strong: #B5A9B9;
-  --accent: #271B36;
-  --accent-hover: #49395A;
+/* EDUKWE Horizon (approved wordmark, cobalt, apricot and sky).
+   Scope this product identity: the remaining KLASSCI site keeps its palette and Plex typography. */
+.edukwe-page, .edukwe-showcase {
+  --bg: #F8FAFF;
+  --bg-alt: #EEF2FB;
+  --bg-card: #FFFFFF;
+  --text: #171A30;
+  --text-secondary: #49536B;
+  --text-muted: #586681;
+  --border: #CBD5ED;
+  --border-strong: #9BAAD0;
+  --accent: #2039C9;
+  --accent-hover: #1A2B9E;
+  --edukwe-mark-arch: #2039C9;
+  --edukwe-mark-pillar: #171A30;
 }
-html.dark .wewr-page {
-  --bg: #271B36;
-  --bg-alt: #30213D;
-  --bg-card: #392B48;
-  --text: #FBF5E9;
-  --text-secondary: #E1D8CA;
-  --text-muted: #C8BCCB;
-  --border: #5D4F68;
-  --border-strong: #8F8099;
-  --accent: #FFC665;
-  --accent-hover: #FFD58A;
+html.dark :is(.edukwe-page, .edukwe-showcase) {
+  --bg: #171A30;
+  --bg-alt: #20253E;
+  --bg-card: #272E49;
+  --text: #F8FAFF;
+  --text-secondary: #DAE4FF;
+  --text-muted: #BBC7E4;
+  --border: #49536B;
+  --border-strong: #7583A0;
+  --accent: #FFC18B;
+  --accent-hover: #FFD4AE;
+  --edukwe-mark-arch: #DAE4FF;
+  --edukwe-mark-pillar: #F8FAFF;
 }
-
-html.dark .wewr-page .wewr-logo-symbol { color: #FFC665; }
-
+.edukwe-page .learn-preview {
+  --edukwe-mark-arch: #2039C9;
+  --edukwe-mark-pillar: #171A30;
+}
+/* A light classroom mockup sits inside the dark marketing treatment. */
+html.dark .edukwe-showcase .edukwe-preview-light [data-testid="learn-mode-content"] {
+  --text: #171A30;
+  --text-secondary: #49536B;
+}
 /* useLayouts Gooey Navbar: the real SVG tangent arcs share KLASSCI's theme.
    The original links and dropdown controls stay above the decorative rail. */
 .gooey-nav-rail{--gooey-pill:color-mix(in srgb,var(--accent) 8%,var(--bg-card));padding-inline:9px;gap:3px;}
