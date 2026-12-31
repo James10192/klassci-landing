@@ -56,10 +56,17 @@ try{
  for(const [locale,width] of [["fr",1440],["en",390]]) {
    const page=await browser.newPage({viewport:{width,height:900},colorScheme:"light",reducedMotion:"reduce"});
    try {
-    await page.goto(site+"/"+locale+"/lms",{waitUntil:"domcontentloaded"});const main=page.getByTestId("edukwe-page"),logo=page.getByTestId("edukwe-logo");
+    await page.goto(site+"/"+locale+"/lms",{waitUntil:"domcontentloaded"});const main=page.getByTestId("edukwe-page"),hero=page.getByTestId("edukwe-hero"),logo=page.getByTestId("edukwe-logo");
     await logo.waitFor({state:"visible"});
     assert.equal(await main.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(248, 250, 255)");
-    assert.equal(await logo.locator(".horizon-arch").evaluate(el=>getComputedStyle(el).fill),"rgb(32, 57, 201)");
+    assert.equal(await hero.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(32, 57, 201)");
+    assert.equal(await logo.locator(".horizon-arch").evaluate(el=>getComputedStyle(el).fill),"rgb(218, 228, 255)");
+    assert.equal(await page.getByTestId("edukwe-hero-cta").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(255, 193, 139)");
+    await page.evaluate(()=>document.fonts.ready);
+    assert.match(await hero.locator("h1").evaluate(el=>getComputedStyle(el).fontFamily),/Manrope/);
+    assert.match(await hero.locator("p").first().evaluate(el=>getComputedStyle(el).fontFamily),/Montserrat/);
+    assert.equal(await page.locator(".learn-whiteboard").evaluate(el=>getComputedStyle(el).backgroundImage),"none");
+    assert.equal(await page.locator(".learn-whiteboard").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(23, 26, 48)");
     await page.emulateMedia({colorScheme:"dark"});
     await page.waitForFunction(()=>document.documentElement.classList.contains("dark"));
     assert.equal(await main.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(23, 26, 48)");
@@ -75,11 +82,12 @@ try{
     assert.doesNotMatch(await home.innerText(),/en développement|in development|en préparation/i);
     assert.ok((await page.getByTestId("hero-bento-lms").innerText()).includes("EDUKWE"));
     assert.doesNotMatch(await page.locator("body").innerText(),/wewr/i);
-    assert.equal(await home.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(248, 250, 255)");
+    assert.equal(await home.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(32, 57, 201)");
     await page.emulateMedia({colorScheme:"dark"});
     await page.waitForFunction(()=>document.documentElement.classList.contains("dark"));
-    assert.equal(await home.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(23, 26, 48)");
+    assert.equal(await home.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(32, 57, 201)");
     assert.equal(await home.getByTestId("edukwe-logo").locator(".horizon-arch").evaluate(el=>getComputedStyle(el).fill),"rgb(218, 228, 255)");
+    assert.equal(await home.locator(".edukwe-cta").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(255, 193, 139)");
     await page.screenshot({path:"audit-lms/"+locale+"-"+width+"-edukwe-home-dark.png"});
     await page.emulateMedia({colorScheme:"light"});
     await page.waitForFunction(()=>!document.documentElement.classList.contains("dark"));
