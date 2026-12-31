@@ -54,7 +54,7 @@ function LessonGraph(){
 
 function PreviewPage({mode,locale}:{mode:Mode;locale:Locale}){
  const t=copy[locale],fr=locale==="fr";
- if(mode==="live") return <article className="relative isolate grid min-h-[17rem] content-center items-center gap-3 overflow-hidden rounded-tl-[2.4rem] rounded-tr-lg rounded-bl-lg rounded-br-[2.4rem] bg-[#171A30] px-5 py-5 text-white shadow-[0_18px_45px_#171a3030] sm:grid-cols-[minmax(0,1fr)_minmax(0,.95fr)] sm:p-7">
+ if(mode==="live") return <article className="relative isolate grid min-h-[17rem] content-center items-center gap-3 overflow-hidden rounded-2xl bg-[#171A30] px-5 py-5 text-white shadow-[0_18px_45px_#171a3030] sm:grid-cols-[minmax(0,1fr)_minmax(0,.95fr)] sm:p-7">
   <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-16 -z-10 size-64 rounded-full border border-[#FFC18B]/[.35]"/>
   <div className="min-w-0">
    <div className="mb-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.14em] text-[#FFC18B]"><span className="rounded-full border border-[#FFC18B]/60 px-2 py-1">{t.chapter}</span><Video className="size-4 shrink-0" aria-hidden="true"/></div>
@@ -65,7 +65,7 @@ function PreviewPage({mode,locale}:{mode:Mode;locale:Locale}){
   <LessonGraph/>
   <p className="col-span-full flex items-center gap-2 border-t border-white/20 pt-3 text-xs leading-snug text-[#F8FAFF]"><span className="size-2 shrink-0 rounded-full bg-[#FFC18B]"/>{t.hint}</p>
  </article>;
- if(mode==="resources") return <article className="relative isolate min-h-[17rem] rounded-tl-[2.4rem] rounded-tr-lg rounded-bl-lg rounded-br-[2.4rem] border border-[#CBD5ED] bg-[#FFFFFF] px-5 py-5 shadow-[0_18px_45px_#171a301a] sm:p-7">
+ if(mode==="resources") return <article className="relative isolate min-h-[17rem] rounded-2xl border border-[#CBD5ED] bg-[#FFFFFF] px-5 py-5 shadow-[0_18px_45px_#171a301a] sm:p-7">
   <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#49536B]">{fr?"Leçon · Bibliothèque":"Lesson · Library"}</p>
   <h3 className="leading-display mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold tracking-tight" style={{color:"#171A30"}}>{t.support}</h3>
   <ol className="mt-4 space-y-1.5">{t.docs.map((doc,i)=><li key={doc} className="flex min-w-0 items-center gap-3 border-b border-[#CBD5ED] py-2.5 last:border-b-0">
@@ -74,7 +74,7 @@ function PreviewPage({mode,locale}:{mode:Mode;locale:Locale}){
    <span aria-hidden="true" className="ml-auto font-mono text-xs text-[#49536B]">0{i+1}</span>
   </li>)}</ol>
  </article>;
- return <article className="min-h-[17rem] rounded-tl-[2.4rem] rounded-tr-lg rounded-bl-lg rounded-br-[2.4rem] border border-[#CBD5ED] bg-[#FFFFFF] px-5 py-5 shadow-[0_18px_45px_#171a301a] sm:p-7">
+ return <article className="min-h-[17rem] rounded-2xl border border-[#CBD5ED] bg-[#FFFFFF] px-5 py-5 shadow-[0_18px_45px_#171a301a] sm:p-7">
   <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#49536B]">{fr?"Leçon · Suivi":"Lesson · Follow-up"}</p>
   <h3 className="leading-display mt-2 text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold tracking-tight" style={{color:"#171A30"}}>{t.progress}</h3>
   <ol className="relative mt-5 space-y-4 before:absolute before:bottom-5 before:left-[17px] before:top-5 before:w-px before:bg-[#CBD5ED] before:content-['']">
@@ -90,30 +90,28 @@ export function LearnShowcase({locale}:{locale:Locale}){
  const fr=locale==="fr",t=copy[locale];
  const [mode,setMode]=useState<Mode>("live");
  const modeIndex=modes.indexOf(mode);
- return <section id="learn" aria-labelledby="edukwe-home-title" data-testid="home-learn" className="edukwe-showcase relative isolate overflow-hidden border-y border-border bg-bg py-12 text-text sm:py-16 lg:py-20">
+ return <section id="learn" aria-labelledby="edukwe-home-title" data-testid="home-learn" className="edukwe-showcase relative isolate overflow-hidden py-10 sm:py-14 lg:py-16">
   <div className="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-12">
-   <div className="mb-9 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 sm:mb-12">
-    <EdukweLogo className="h-11 w-[9.5rem] max-w-full text-text sm:h-12 sm:w-[10.5rem]"/>
-    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-text-secondary"><span className="size-2 rounded-full bg-accent"/>{fr?"Cours en ligne":"Online learning"}</p>
+   <div className="edukwe-masthead mb-9 flex flex-wrap items-center justify-between gap-3 rounded-xl px-5 py-3 sm:mb-12">
+    <EdukweLogo className="h-11 w-[9.5rem] max-w-full sm:h-12 sm:w-[10.5rem]"/>
+    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.12em] text-[#DAE4FF]"><span className="size-2 rounded-full bg-[#FFC18B]"/>{fr?"Cours en ligne":"Online learning"}</p>
    </div>
    <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,.78fr)_minmax(0,1.22fr)] lg:items-center lg:gap-[7%]">
     <Reveal className="min-w-0">
-     <p className="mb-5 flex w-fit items-center gap-3 border-b border-border pb-2 font-mono text-xs font-bold uppercase tracking-wider text-text-secondary"><span className="size-1.5 rounded-full bg-[#2039C9]"/>{fr?"Cours en ligne":"Online learning"}</p>
-     <h2 id="edukwe-home-title" data-gsap-title className="leading-display font-sans text-[clamp(2.15rem,3.9vw,3.25rem)] font-semibold tracking-[-.045em]" style={{fontFamily:"var(--font-plex-sans),system-ui,sans-serif",color:"var(--text)"}}>{fr?<><span className="block">La classe continue.</span><span className="block">Même à distance.</span></>:<><span className="block">The class continues.</span><span className="block">Even at a distance.</span></>}</h2>
-     <p className="mt-5 max-w-[42ch] text-base leading-relaxed text-text-secondary sm:text-lg">{fr?"Un espace de cours en ligne pour que les établissements puissent organiser les séances, partager leurs supports et accompagner le parcours des étudiants.":"An online classroom for institutions to organise sessions, share learning materials and support each student's learning journey."}</p>
-     <NextLink href={`/${locale}/lms`} className="mt-7 inline-flex min-h-12 items-center gap-5 rounded-full bg-accent py-2 pl-5 pr-2 text-sm font-semibold text-white dark:text-[#171A30] transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">{fr?"Découvrir EDUKWE":"Explore EDUKWE"}<span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#FFC18B] text-[#171A30]"><ArrowUpRight className="size-4" aria-hidden="true"/></span></NextLink>
+     <p className="mb-4 flex w-fit items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#DAE4FF]"><span className="size-1.5 rounded-full bg-[#FFC18B]"/>{fr?"Cours en ligne":"Online learning"}</p>
+     <h2 id="edukwe-home-title" data-gsap-title className="edukwe-display font-sans text-[clamp(2.15rem,3.9vw,3.65rem)] font-bold">{fr?<><span className="block">La classe continue</span><span className="edukwe-highlight block">même à distance</span></>:<><span className="block">Class continues</span><span className="edukwe-highlight block">even at a distance</span></>}</h2>
+     <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#E8EEFF] sm:text-lg">{fr?"Un espace de cours en ligne pour que les établissements puissent organiser les séances, partager leurs supports et accompagner le parcours des étudiants.":"An online classroom for institutions to organise sessions, share learning materials and support each student's learning journey."}</p>
+     <NextLink href={`/${locale}/lms`} className="edukwe-cta mt-7">{fr?"Découvrir EDUKWE":"Explore EDUKWE"}<span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#171A30] text-[#FFC18B]"><ArrowUpRight className="size-4" aria-hidden="true"/></span></NextLink>
     </Reveal>
     <div data-gsap-stage className="relative isolate min-w-0 pt-5">
-     <div aria-hidden="true" className="pointer-events-none absolute -right-[4%] -top-[3%] -z-10 h-[65%] w-[64%] rounded-[50%_50%_12%_50%] border border-[#B8C7F1] bg-[#FFC18B]/[.45]" data-gsap-scrub="image"/>
-     <div aria-hidden="true" className="pointer-events-none absolute bottom-[24%] left-[-3%] -z-10 h-[55%] w-[65%] rotate-[-4deg] rounded-[25%_50%_50%_8%] border border-[#CBD5ED] bg-[#DAE4FF]"/>
      <div data-gsap-scrub="scale" data-testid="learn-scroll-scene" className="relative min-w-0">
-      <div data-testid="home-learning-vision" data-gsap-no-scroll className="edukwe-preview-light min-w-0">
+      <div data-testid="home-learning-vision" data-gsap-no-scroll className="edukwe-preview-light min-w-0 rounded-2xl border border-[#CBD5ED] bg-[#F8FAFF] p-4 text-[#171A30] sm:p-6">
        <div className="mb-3 flex min-w-0 items-end justify-between gap-3 px-1">
-        <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-wider text-text-secondary">{t.class}</p><p className="mt-1 font-sans text-lg font-bold leading-tight text-text sm:text-xl">{t.course}</p></div>
+        <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-wider text-[#49536B]">{t.class}</p><p className="mt-1 font-sans text-lg font-bold leading-tight text-[#171A30] sm:text-xl">{t.course}</p></div>
         <span className="shrink-0 rounded-full border border-[#B8C7F1] bg-[#F8FAFF] px-2.5 py-1.5 text-[10px] font-semibold text-[#49536B]">{t.example}</span>
        </div>
        <div className="relative isolate min-h-0">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-[5%] inset-y-[4%] -z-10 translate-x-1.5 translate-y-2 rotate-[3deg] rounded-[1.6rem] border border-[#B8C7F1] bg-[#DAE4FF]"/>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 rounded-2xl bg-[#DAE4FF]"/>
         <div data-testid="learn-mode-content" aria-live="polite" aria-atomic="true" className="min-w-0">
          <PreviewPage mode={mode} locale={locale}/>
         </div>
@@ -128,14 +126,14 @@ export function LearnShowcase({locale}:{locale:Locale}){
         })}
        </div>
        <div className="mt-3 flex flex-wrap items-start justify-between gap-3 border-t border-[#CBD5ED] pt-3">
-        <p className="max-w-[41ch] text-[11px] leading-relaxed text-text-secondary">{t.disclaimer}</p>
+        <p className="max-w-[41ch] text-[11px] leading-relaxed text-[#49536B]">{t.disclaimer}</p>
         <div aria-hidden="true" className="flex shrink-0 items-center gap-1.5 pt-1">{modes.map((key,i)=><span key={key} className={"h-1.5 rounded-full transition-[width] motion-reduce:transition-none "+(modeIndex===i?"w-7 bg-[#171A30]":"w-2 bg-[#B8C7F1]")}/>)}</div>
        </div>
       </div>
      </div>
     </div>
    </div>
-   <div aria-hidden="true" className="mt-8 flex items-center gap-3 border-t border-border pt-4 text-text-secondary sm:mt-12"><span className="h-px flex-1 bg-[#CBD5ED]"/><EdukweMark className="size-8 shrink-0 text-[#2039C9]"/><span className="h-px flex-1 bg-[#CBD5ED]"/></div>
+   <div aria-hidden="true" className="mt-8 flex items-center gap-3 border-t border-border pt-4 text-text-secondary sm:mt-12"><span className="h-px flex-1 bg-white/20"/><EdukweMark className="size-8 shrink-0 text-white"/><span className="h-px flex-1 bg-white/20"/></div>
   </div>
  </section>;
 }
